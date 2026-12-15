@@ -75,7 +75,9 @@ Search index.html for  XXXXXXXXXX  and replace all of them with the
 real number. WhatsApp links need the country code and no zero, like
 923001234567.
 
-Also still placeholders in index.html:
+Also still a placeholder in index.html:
   - [Street address], Nowshera Cantt
-  - order@khurak.co
+
+The email on the site is khwrkco@gmail.com. That is the only address;
+do not add another one.
 ```
