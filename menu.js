@@ -1,5 +1,5 @@
 /* ============================================================
-   KHWRK CO — MENU AND PRICES
+   KHURAK CO — MENU AND PRICES
    ============================================================
    This is the only file you need to edit to change the website.
    Edit it, save it, upload it to Hostinger. Nothing else changes.

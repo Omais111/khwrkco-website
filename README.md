@@ -1,15 +1,16 @@
-# Khwrk Co — website
+# Khurak Co — website
 
 Daily meal plans for companies in Nowshera Cantt.
-Static site: no database, no build step. Open `index.html` to view it locally.
+Static site: no database, no build step, no framework. Open `index.html` to view it locally.
 
-Deployed to Hostinger from this repository
-(hPanel -> your site -> Advanced -> Git, target `public_html`).
+Deploy on Hostinger with **File Manager** or **Dashboard -> Advanced -> Git**,
+target directory `public_html`. This is not a Node.js app, so it does not go
+through Hostinger's framework deployment screen.
 
 ---
 
 ```
-KHWRK CO WEBSITE — WHAT EACH FILE DOES
+KHURAK CO WEBSITE — WHAT EACH FILE DOES
 ======================================
 
 index.html      The website. You should not need to open this.
@@ -42,7 +43,7 @@ ADDING PHOTOS
 -------------
 Put the photo in the photos folder, named exactly as listed in
 photos/FILENAMES.txt. Nothing else to do — it appears by itself.
-Until a photo is there, the card shows the Khwrk Co logo instead,
+Until a photo is there, the card shows the Khurak Co logo instead,
 so the site never looks broken.
 
 
@@ -76,5 +77,5 @@ real number. WhatsApp links need the country code and no zero, like
 
 Also still placeholders in index.html:
   - [Street address], Nowshera Cantt
-  - order@khwrk.co
+  - order@khurak.co
 ```

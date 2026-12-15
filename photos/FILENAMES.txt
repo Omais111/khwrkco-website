@@ -2,7 +2,7 @@ Dish photos — exact file names
 ==============================
 
 Put one photo per dish in this folder, named exactly as below (all lowercase, .jpg).
-Until a file exists the card shows the Khwrk Co placeholder, so the site never looks broken.
+Until a file exists the card shows the Khurak Co placeholder, so the site never looks broken.
 
 Shoot them landscape, roughly 4:3, at least 1000 px wide. Same angle, same surface,
 same light for all 14 — a consistent set beats 14 pretty-but-mismatched shots.
