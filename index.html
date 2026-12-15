@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Khwrk Co — Daily meal plans for companies in Nowshera</title>
+<meta name="description" content="Khwrk Co delivers one lunch and one dinner a day to your staff in Nowshera Cantt. 60 meals a month per person from PKR 21,000, 14 dishes on a 7-day rotation, sealed containers.">
+<meta property="og:title" content="Khwrk Co — Daily meal plans for companies in Nowshera">
+<meta property="og:description" content="One lunch and one dinner a day for your team. 60 meals a month per person, sealed containers, delivered in Nowshera Cantt.">
+<meta property="og:type" content="website">
+<link rel="icon" href="logo-mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@1,800&family=Fraunces:opsz,wght@9..144,500;9..144,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout: phone-first single column; dish grid is the centre of the page, with a type filter above it. */
+:root{
+  --paper:#faf7f5; --surface:#ffffff; --ink:#1c1617; --muted:#6d5e5f; --line:#e8dedc;
+  --brand:#b81d22; --brand-deep:#8e1418; --brand-soft:#fbeceb;
+  --veg:#2f7d4f; --veg-soft:#e6f2ea;
+  --font-display:"Fraunces","Hoefler Text",Georgia,"Times New Roman",serif;
+  --font-body:"IBM Plex Sans","Segoe UI",system-ui,-apple-system,Arial,sans-serif;
+  --font-logo:"Archivo","Arial Black",Impact,system-ui,sans-serif;
+  --step-0:1rem; --step-1:1.15rem; --step-2:1.5rem; --step-3:2rem; --step-4:clamp(2.2rem,5.6vw,3.4rem);
+  --radius:14px;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --paper:#141011; --surface:#1e1718; --ink:#f1e9e8; --muted:#a99a9a; --line:#342829;
+    --brand:#ef5048; --brand-deep:#f2706a; --brand-soft:#2b1819;
+    --veg:#6cc48c; --veg-soft:#17271d;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#141011; --surface:#1e1718; --ink:#f1e9e8; --muted:#a99a9a; --line:#342829;
+  --brand:#ef5048; --brand-deep:#f2706a; --brand-soft:#2b1819;
+  --veg:#6cc48c; --veg-soft:#17271d;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+
+/* Motion: entrance on the hero, reveal on scroll, lift on hover. Nothing stays hidden without JS. */
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.hero .eyebrow,.hero h1,.hero .lede,.hero .cta-row,.hero .trust{animation:rise .55s cubic-bezier(.22,.8,.3,1) both}
+.hero h1{animation-delay:.06s}
+.hero .lede{animation-delay:.12s}
+.hero .cta-row{animation-delay:.18s}
+.hero .trust{animation-delay:.24s}
+.js-reveal [data-reveal] > .wrap{opacity:0;transform:translateY(18px)}
+.js-reveal [data-reveal].in > .wrap{opacity:1;transform:none;transition:opacity .6s ease,transform .6s cubic-bezier(.22,.8,.3,1)}
+.btn{transition:transform .16s ease,background .16s ease,border-color .16s ease,color .16s ease}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(0)}
+.card,.dish,.checks li{transition:transform .25s cubic-bezier(.22,.8,.3,1),box-shadow .25s ease,border-color .25s ease}
+.card:hover,.dish:hover{transform:translateY(-4px);box-shadow:0 10px 28px rgba(0,0,0,.08)}
+.checks li:hover{transform:translateY(-2px);border-color:var(--brand)}
+.dish-photo img{transition:transform .5s cubic-bezier(.22,.8,.3,1)}
+.dish:hover .dish-photo img{transform:scale(1.05)}
+.chip{transition:background .16s ease,color .16s ease,border-color .16s ease,transform .16s ease}
+.chip:hover{border-color:var(--brand);transform:translateY(-1px)}
+.dish{animation:rise .35s ease both}
+.chips li{transition:border-color .2s ease,transform .2s ease}
+.chips li:hover{border-color:var(--brand);transform:translateY(-1px)}
+details{transition:border-color .2s ease}
+details[open]{border-color:var(--brand)}
+tbody tr{transition:background .18s ease}
+tbody tr:hover{background:var(--brand-soft)}
+header{transition:box-shadow .22s ease}
+header.stuck{box-shadow:0 2px 16px rgba(0,0,0,.07)}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font-body);font-size:var(--step-0);line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{width:100%;max-width:1060px;margin:0 auto;padding:0 20px}
+.skip{position:absolute;left:-9999px;top:0;background:var(--brand);color:#fff;padding:10px 16px;z-index:50}
+.skip:focus{left:8px;top:8px}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--brand);outline-offset:2px;border-radius:4px}
+
+.wm{font-family:var(--font-logo);font-weight:800;font-style:italic;letter-spacing:-0.02em;display:inline-flex;align-items:center;gap:5px;line-height:1}
+.wm .k{color:var(--ink)}
+.wm .co{background:var(--brand);color:#fff;padding:2px 9px 3px;border-radius:7px}
+
+header{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:16px;padding:11px 0;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-size:1.3rem}
+.brand img{width:42px;height:30px;flex:none}
+nav{display:flex;gap:18px;margin-left:auto;flex-wrap:wrap}
+nav a{text-decoration:none;color:var(--muted);font-size:.95rem;font-weight:500}
+nav a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 18px;border-radius:999px;text-decoration:none;font-weight:600;font-size:.95rem;border:1px solid transparent;cursor:pointer;font-family:inherit}
+.btn-primary{background:var(--brand);color:#fff}
+.btn-primary:hover{background:var(--brand-deep)}
+.btn-ghost{border-color:var(--line);color:var(--ink);background:var(--surface)}
+.btn-ghost:hover{border-color:var(--brand);color:var(--brand)}
+.bar .btn{flex:none}
+
+.hero{padding:58px 0 46px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;background:var(--brand-soft);color:var(--brand);padding:6px 14px;border-radius:999px;font-size:.85rem;font-weight:600}
+h1{font-family:var(--font-display);font-size:var(--step-4);line-height:1.06;letter-spacing:-0.02em;margin:18px 0 0;text-wrap:balance;max-width:17ch}
+.lede{font-size:var(--step-1);color:var(--muted);max-width:60ch;margin:18px 0 0}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.trust{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:24px 32px;margin-top:44px;padding-top:28px;border-top:1px solid var(--line)}
+.trust dt{font-family:var(--font-display);font-size:var(--step-2);font-weight:700;color:var(--brand);font-variant-numeric:tabular-nums}
+.trust dd{margin:2px 0 0;color:var(--muted);font-size:.92rem}
+
+section{padding:54px 0}
+section+section{border-top:1px solid var(--line)}
+h2{font-family:var(--font-display);font-size:var(--step-3);line-height:1.15;letter-spacing:-0.015em;margin:0;text-wrap:balance}
+.sec-intro{color:var(--muted);max-width:60ch;margin:12px 0 0}
+h3{font-family:var(--font-body);font-size:var(--step-1);margin:0;font-weight:600}
+
+/* Plan cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:18px;margin-top:30px;max-width:740px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;display:flex;flex-direction:column;gap:14px}
+.card.featured{border-color:var(--brand);box-shadow:0 0 0 1px var(--brand)}
+.pill{align-self:flex-start;background:var(--brand-soft);color:var(--brand);font-size:.78rem;font-weight:600;padding:4px 11px;border-radius:999px;letter-spacing:.03em;text-transform:uppercase}
+.price{font-family:var(--font-display);font-size:var(--step-2);font-weight:700;font-variant-numeric:tabular-nums;margin:0}
+.price span{font-family:var(--font-body);font-size:.85rem;font-weight:400;color:var(--muted)}
+.per-meal{margin:-6px 0 0;font-size:.88rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.card ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:9px;font-size:.95rem;color:var(--muted)}
+.card li{padding-left:22px;position:relative}
+.card li::before{content:"";position:absolute;left:0;top:.55em;width:9px;height:9px;border-radius:50%;border:2px solid var(--brand)}
+.card .btn{margin-top:auto}
+.offer{margin:0;background:var(--brand-soft);border-left:3px solid var(--brand);border-radius:0 8px 8px 0;padding:11px 14px;font-size:.88rem;color:var(--muted);line-height:1.45}
+.offer strong{color:var(--brand);font-weight:600}
+
+/* Rotation table */
+.table-scroll{overflow-x:auto;margin-top:26px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:.95rem}
+th,td{text-align:left;padding:13px 18px;border-bottom:1px solid var(--line)}
+tbody tr:last-child td{border-bottom:none}
+th{font-weight:600;font-size:.82rem;text-transform:uppercase;letter-spacing:.05em;color:var(--brand);background:var(--brand-soft)}
+td:first-child{font-weight:600;white-space:nowrap}
+
+/* Filter + dish grid */
+.filter{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px;align-items:center}
+.chip{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:8px 16px;font-size:.92rem;font-weight:500;cursor:pointer;font-family:inherit}
+.chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+.count{color:var(--muted);font-size:.9rem;margin-left:4px}
+.dishes{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin-top:22px}
+.dish{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;display:flex;flex-direction:column;gap:10px}
+.dish[hidden]{display:none}
+.dish-photo{aspect-ratio:4/3;border-radius:10px;overflow:hidden;position:relative;background:var(--brand-soft) url(logo-mark.svg) center/46px no-repeat}
+.dish-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.dish-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.served{font-size:.78rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.type{font-size:.76rem;font-weight:600;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.type-chicken{background:var(--brand-soft);color:var(--brand)}
+.type-veg{background:var(--veg-soft);color:var(--veg)}
+.dish h3{font-size:1.05rem;line-height:1.3}
+.dish-desc{margin:0;color:var(--muted);font-size:.93rem}
+.dish-meta{margin:4px 0 0;display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:.86rem;border-top:1px solid var(--line);padding-top:12px}
+.dish-meta dt{color:var(--muted);font-weight:600;font-size:.76rem;text-transform:uppercase;letter-spacing:.04em;padding-top:2px}
+.dish-meta dd{margin:0;color:var(--ink)}
+.portion{font-variant-numeric:tabular-nums}
+.allergens{display:flex;flex-wrap:wrap;gap:5px}
+.allergen{background:var(--brand-soft);color:var(--brand);border-radius:5px;padding:1px 7px;font-size:.78rem;font-weight:500}
+.allergen.none{background:var(--veg-soft);color:var(--veg)}
+
+/* Steps + quality */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px;margin-top:30px;counter-reset:s;list-style:none;padding:0}
+.steps li{counter-increment:s}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--brand);color:#fff;font-weight:600;font-size:.9rem;margin-bottom:12px}
+.steps p{margin:6px 0 0;color:var(--muted);font-size:.95rem}
+.checks{list-style:none;padding:0;margin:28px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.checks li{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;font-size:.95rem;color:var(--muted)}
+.checks strong{display:block;color:var(--ink);font-weight:600;margin-bottom:3px}
+
+.area-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:32px;margin-top:26px}
+.times{list-style:none;padding:0;margin:14px 0 0;display:flex;flex-direction:column;gap:10px}
+.times li{display:flex;justify-content:space-between;gap:16px;border-bottom:1px dashed var(--line);padding-bottom:8px;font-size:.95rem}
+.times span{color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+
+details{border:1px solid var(--line);background:var(--surface);border-radius:var(--radius);padding:16px 18px;margin-top:12px}
+summary{cursor:pointer;font-weight:600;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";float:right;color:var(--brand);font-weight:700}
+details[open] summary::after{content:"\2013"}
+details p{margin:10px 0 0;color:var(--muted);font-size:.95rem}
+
+.contact{background:var(--brand);color:#fff;border-radius:var(--radius);padding:40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:32px}
+.contact h2,.contact h3{color:#fff}
+.contact p{color:rgba(255,255,255,.84)}
+.contact a.line{display:block;color:#fff;text-decoration:none;font-size:var(--step-1);font-weight:600;margin-top:8px}
+.contact a.line:hover{text-decoration:underline}
+.contact .btn-primary{background:#fff;color:var(--brand)}
+.contact .btn-primary:hover{background:#f6e7e6}
+.contact small{color:rgba(255,255,255,.72);display:block;margin-top:6px;font-size:.85rem}
+.contact :focus-visible{outline-color:#fff}
+
+footer{border-top:1px solid var(--line);padding:40px 0}
+.lockup{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.lockup img{width:92px;height:64px}
+.lockup .wm{font-size:2.1rem}
+.rule{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:.8rem;letter-spacing:.22em;text-transform:uppercase}
+.rule::before,.rule::after{content:"";height:1px;width:34px;background:var(--line)}
+.foot-note{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:32px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:.88rem}
+
+.action-bar{position:fixed;left:0;right:0;bottom:0;z-index:45;display:none;gap:10px;padding:10px 14px;background:var(--surface);border-top:1px solid var(--line)}
+.action-bar .btn{flex:1}
+@media (max-width:560px){.action-bar{display:flex}body{padding-bottom:74px}}
+@media (max-width:460px){
+  .hero{padding:40px 0 34px}
+  .contact{padding:26px}
+  nav{display:none}
+  .dishes{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#top" aria-label="Khwrk Co home">
+      <img src="logo-mark.svg" alt="" width="42" height="30">
+      <span class="wm"><span class="k">khwrk</span><span class="co">co</span></span>
+    </a>
+    <nav aria-label="Main">
+      <a href="#plan">The plan</a>
+      <a href="#rotation">Weekly menu</a>
+      <a href="#dishes">Dishes</a>
+      <a href="#quality">Quality</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="btn btn-primary" href="#contact">Get a quote</a>
+  </div>
+</header>
+
+<main id="main">
+<div id="top"></div>
+
+<section class="hero">
+  <div class="wrap">
+    <span class="eyebrow">Company meal plans · Nowshera Cantt</span>
+    <h1>One lunch and one dinner, at your office every day.</h1>
+    <p class="lede">Khwrk Co runs a daily meal plan for companies in Nowshera Cantt. Fourteen dishes on a fixed seven-day rotation, cooked fresh each morning and packed in sealed, food-grade containers — one lunch and one dinner per person, 60 meals a month. We have been in the food business in Nowshera for 18 years.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="#contact">Get a quote for your team</a>
+      <a class="btn btn-ghost" href="#rotation">See the weekly menu</a>
+    </div>
+    <dl class="trust">
+      <div><dt>60 meals</dt><dd>Per person, per month — lunch and dinner every day</dd></div>
+      <div><dt>14 dishes</dt><dd>A fixed 7-day rotation, so no week repeats itself</dd></div>
+      <div><dt>18 years</dt><dd>Cooking in Nowshera, from our own kitchen</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section id="plan" data-reveal>
+  <div class="wrap">
+    <h2>The plan</h2>
+    <p class="sec-intro">Priced per person, per month, and billed to the company. Staff get the same meal at the same time every day — no ordering, no collecting money, no one leaving the office to find lunch.</p>
+    <div class="cards">
+
+      <article class="card">
+        <span class="pill">Lunch only</span>
+        <h3>One meal a day</h3>
+        <p class="price"><span id="price-lunch">PKR 12,000</span> <span id="unit-lunch">/ person / month</span></p>
+        <p class="per-meal" id="note-lunch">30 meals · PKR 400 a meal</p>
+        <ul>
+          <li>One lunch per person, every day</li>
+          <li>Follows the same 7-day rotation</li>
+          <li>Sealed container per meal</li>
+          <li>Delivered 12:30 pm – 2:30 pm</li>
+        </ul>
+        <a class="btn btn-ghost" href="https://wa.me/92XXXXXXXXXX?text=Assalam%20o%20Alaikum%2C%20I%20want%20the%20lunch-only%20plan%20for%20my%20company.%20Headcount%3A%20">Order on WhatsApp</a>
+      </article>
+
+      <article class="card featured">
+        <span class="pill">Full plan</span>
+        <h3>Lunch and dinner</h3>
+        <p class="price"><span id="price-full">PKR 21,000</span> <span id="unit-full">/ person / month</span></p>
+        <p class="per-meal" id="note-full">60 meals · PKR 350 a meal — save PKR 50 on every meal</p>
+        <p class="offer" id="offer-full"><strong>PKR 15,000 for your first month</strong> when you pay in advance. New companies only, starting month.</p>
+        <ul>
+          <li>One lunch and one dinner per person, every day</li>
+          <li>All 14 dishes across the week</li>
+          <li>Separate sealed container for each meal</li>
+          <li>Two deliveries a day, at fixed times</li>
+        </ul>
+        <a class="btn btn-primary" href="https://wa.me/92XXXXXXXXXX?text=Assalam%20o%20Alaikum%2C%20I%20want%20the%20lunch%20and%20dinner%20plan%20for%20my%20company.%20Headcount%3A%20">Order on WhatsApp</a>
+      </article>
+
+    </div>
+    <p class="sec-intro" style="margin-top:22px">Vegetarian-only, no-beef or milder portions can be set per person when you sign up. Tell us the headcount and we will confirm the rate and the delivery window for your office.</p>
+  </div>
+</section>
+
+<section id="rotation" data-reveal>
+  <div class="wrap">
+    <h2>The weekly menu</h2>
+    <p class="sec-intro">One main meal per slot, two slots a day, the same rotation every week. Your staff know on Monday what Thursday looks like. No day repeats a base: if lunch is rice, dinner is bread, pasta, noodles or fries.</p>
+    <div class="table-scroll">
+      <table>
+        <caption style="position:absolute;left:-9999px">Seven-day lunch and dinner rotation</caption>
+        <thead>
+          <tr><th scope="col">Day</th><th scope="col">Lunch</th><th scope="col">Dinner</th></tr>
+        </thead>
+        <tbody id="rotation-body"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="dishes" data-reveal>
+  <div class="wrap">
+    <h2>Every dish on the plan</h2>
+    <p class="sec-intro">All fourteen, with what is in them, what they contain and how much food you get. Filter by type if you are checking the vegetarian side for your staff.</p>
+    <div class="filter" role="group" aria-label="Filter dishes by type">
+      <button class="chip" type="button" data-filter="all" aria-pressed="true">All 14</button>
+      <button class="chip" type="button" data-filter="chicken" aria-pressed="false">Chicken (8)</button>
+      <button class="chip" type="button" data-filter="veg" aria-pressed="false">Vegetarian (6)</button>
+      <span class="count" id="count" role="status">Showing all 14 dishes</span>
+    </div>
+    <div class="dishes" id="grid"></div>
+  </div>
+</section>
+
+<section id="faq" data-reveal>
+  <div class="wrap">
+    <h2>Questions companies ask</h2>
+    <details>
+      <summary>Can some of our staff be on vegetarian meals?</summary>
+      <p>Yes. Six of the fourteen dishes are already vegetarian. Tell us at sign-up which staff want vegetarian only and we send them a vegetarian dish in every slot.</p>
+    </details>
+    <details>
+      <summary>What if our headcount changes during the month?</summary>
+      <p>Give us a day's notice and we adjust the next day's delivery. The month is settled on the headcount actually delivered.</p>
+    </details>
+    <details>
+      <summary>Do you handle allergies?</summary>
+      <p>Every dish lists what it contains on this page. For a specific allergy, speak to us before starting so we can tell you honestly whether we can keep that staff member safe in our kitchen.</p>
+    </details>
+    <details>
+      <summary>Can we try it before committing to a month?</summary>
+      <p>Yes. We can run a few days for a small group so your staff can judge the food first. Call us and we will set a daily rate.</p>
+    </details>
+    <details>
+      <summary>How do we place the order?</summary>
+      <p>On WhatsApp or by phone. Message us the headcount, the plan and your office address, and we confirm the rate and start date in the same conversation. Changes to headcount go through the same WhatsApp thread.</p>
+    </details>
+    <details>
+      <summary>How does the company pay?</summary>
+      <p>Monthly in advance, by bank transfer or Easypaisa, against an invoice to the company. We send the invoice before the month starts.</p>
+    </details>
+  </div>
+</section>
+
+<section id="contact" data-reveal>
+  <div class="wrap">
+    <div class="contact">
+      <div>
+        <h2>Get a quote for your team</h2>
+        <p>Send us your headcount and office location and we will come back the same day with a rate and a delivery window. We answer from 8:00 am to 10:00 pm, every day.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://wa.me/92XXXXXXXXXX">Message on WhatsApp</a>
+        </div>
+      </div>
+      <div>
+        <h3>Reach us</h3>
+        <a class="line" href="tel:+92XXXXXXXXXX">03XX XXXXXXX</a>
+        <small>Phone and WhatsApp</small>
+        <a class="line" href="mailto:order@khwrk.co">order@khwrk.co</a>
+        <small>Email for quotes and invoices</small>
+        <p style="margin-top:18px">Kitchen<br><strong style="color:#fff;font-weight:600">[Street address], Nowshera Cantt, Khyber Pakhtunkhwa</strong></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<div class="action-bar">
+  <a class="btn btn-ghost" href="tel:+92XXXXXXXXXX">Call us</a>
+  <a class="btn btn-primary" href="https://wa.me/92XXXXXXXXXX?text=Assalam%20o%20Alaikum%2C%20I%20want%20a%20quote%20for%20my%20company.">WhatsApp order</a>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="lockup">
+      <img src="logo-mark.svg" alt="" width="92" height="64">
+      <span class="wm"><span class="k">khwrk</span><span class="co">co</span></span>
+      <span class="rule">Cafe &amp; meal delivery</span>
+      <span class="rule">Nowshera</span>
+    </div>
+    <div class="foot-note">
+      <span>© <span id="yr">2026</span> Khwrk Co, Nowshera Cantt. Daily meal plans for companies.</span>
+      <span>60 meals a month · 14 dishes · Sealed containers</span>
+    </div>
+  </div>
+</footer>
+
+<script src="menu.js"></script>
+<script>
+(function () {
+  'use strict';
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var esc = function (t) {
+    return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  };
+
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  /* ---- prices, from PLANS in menu.js ---- */
+  function setText(id, value) { var el = document.getElementById(id); if (el && value) el.textContent = value; }
+  if (window.PLANS) {
+    setText('price-lunch', PLANS.lunch.price);
+    setText('unit-lunch', PLANS.lunch.unit);
+    setText('note-lunch', PLANS.lunch.note);
+    setText('price-full', PLANS.full.price);
+    setText('unit-full', PLANS.full.unit);
+    setText('note-full', PLANS.full.note);
+    var offer = document.getElementById('offer-full');
+    if (offer && PLANS.full.offer) {
+      offer.innerHTML = '<strong>' + esc(PLANS.full.offer) + '</strong>' + esc(PLANS.full.offerRest || '');
+    }
+  }
+
+  /* ---- weekly rotation table and dish cards, from MENU in menu.js ---- */
+  var dishes = window.MENU || [];
+  var body = document.getElementById('rotation-body');
+  var grid = document.getElementById('grid');
+
+  if (body && dishes.length) {
+    var days = [];
+    dishes.forEach(function (d) { if (days.indexOf(d.day) === -1) days.push(d.day); });
+    body.innerHTML = days.map(function (day) {
+      var find = function (slot) {
+        var hit = dishes.filter(function (d) { return d.day === day && d.slot === slot; })[0];
+        return hit ? esc(hit.name) : '—';
+      };
+      return '<tr><td>' + esc(day) + '</td><td>' + find('lunch') + '</td><td>' + find('dinner') + '</td></tr>';
+    }).join('');
+  }
+
+  function allergenHTML(contains) {
+    if (!contains || /^none$/i.test(contains.trim())) {
+      return '<span class="allergen none">No listed allergens</span>';
+    }
+    return contains.split(',').map(function (a) {
+      a = a.trim();
+      return '<span class="allergen">' + esc(a.charAt(0).toUpperCase() + a.slice(1)) + '</span>';
+    }).join('');
+  }
+
+  function cardHTML(d, i) {
+    var label = d.label || (d.type === 'veg' ? 'Vegetarian' : 'Chicken');
+    var served = esc(d.day).slice(0, 3) + ' ' + esc(d.slot);
+    var photo = d.photo
+      ? '<img src="photos/' + esc(d.photo) + '" alt="' + esc(d.name) + '" loading="lazy" onerror="this.remove()">'
+      : '';
+    return '<article class="dish" data-type="' + esc(d.type) + '" style="animation-delay:' + Math.min(i * 30, 300) + 'ms">' +
+      '<div class="dish-photo">' + photo + '</div>' +
+      '<div class="dish-top"><span class="served">' + served + '</span>' +
+      '<span class="type type-' + esc(d.type) + '">' + esc(label) + '</span></div>' +
+      '<h3>' + esc(d.name) + '</h3>' +
+      '<p class="dish-desc">' + esc(d.desc) + '</p>' +
+      '<dl class="dish-meta">' +
+      '<dt>Ingredients</dt><dd>' + esc(d.ingredients) + '</dd>' +
+      '<dt>Portion</dt><dd class="portion">' + esc(d.portion) + '</dd>' +
+      '<dt>Contains</dt><dd class="allergens">' + allergenHTML(d.contains) + '</dd>' +
+      '</dl></article>';
+  }
+
+  if (grid && dishes.length) {
+    grid.innerHTML = dishes.map(cardHTML).join('');
+  }
+
+  /* ---- filter ---- */
+  var total = dishes.length;
+  var nChicken = dishes.filter(function (d) { return d.type === 'chicken'; }).length;
+  var nVeg = dishes.filter(function (d) { return d.type === 'veg'; }).length;
+  var chips = document.querySelectorAll('.chip');
+  var count = document.getElementById('count');
+  var labelFor = { all: 'All ' + total, chicken: 'Chicken (' + nChicken + ')', veg: 'Vegetarian (' + nVeg + ')' };
+
+  chips.forEach(function (chip) {
+    var key = chip.dataset.filter;
+    if (labelFor[key]) chip.textContent = labelFor[key];
+    chip.addEventListener('click', function () {
+      chips.forEach(function (c) { c.setAttribute('aria-pressed', String(c === chip)); });
+      var shown = 0;
+      document.querySelectorAll('.dish').forEach(function (card, i) {
+        var match = key === 'all' || card.dataset.type === key;
+        card.hidden = !match;
+        if (match) {
+          shown++;
+          if (!reduce) {
+            card.style.animation = 'none';
+            void card.offsetWidth;
+            card.style.animation = '';
+            card.style.animationDelay = Math.min(shown * 25, 250) + 'ms';
+          }
+        }
+      });
+      count.textContent = key === 'all'
+        ? 'Showing all ' + total + ' dishes'
+        : 'Showing ' + shown + ' of ' + total + ' dishes';
+    });
+  });
+  if (count) count.textContent = 'Showing all ' + total + ' dishes';
+
+  /* ---- reveal on scroll (only when JS runs, so nothing is ever stuck hidden) ---- */
+  if (!reduce && 'IntersectionObserver' in window) {
+    document.documentElement.classList.add('js-reveal');
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.04 });
+    document.querySelectorAll('[data-reveal]').forEach(function (el) { io.observe(el); });
+  }
+
+  /* ---- counting numbers in the hero ---- */
+  if (!reduce) {
+    document.querySelectorAll('.trust dt').forEach(function (dt) {
+      var m = dt.textContent.match(/^([\d,]+)(.*)$/);
+      if (!m) return;
+      var target = parseInt(m[1].replace(/,/g, ''), 10);
+      var suffix = m[2], start = null, dur = 900;
+      function step(ts) {
+        if (start === null) start = ts;
+        var p = Math.min((ts - start) / dur, 1);
+        var eased = 1 - Math.pow(1 - p, 3);
+        dt.textContent = Math.round(target * eased).toLocaleString('en-US') + suffix;
+        if (p < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    });
+  }
+
+  /* ---- shadow under the header once the page scrolls ---- */
+  var header = document.querySelector('header');
+  var onScroll = function () { header.classList.toggle('stuck', window.scrollY > 8); };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+})();
+</script>
+</body>
+</html>

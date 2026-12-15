@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 140" width="200" height="140" role="img" aria-label="Khwrk Co">
+  <g fill="#b81d22">
+    <!-- motion lines -->
+    <rect x="2" y="46" width="58" height="10" rx="5"/>
+    <rect x="12" y="66" width="44" height="10" rx="5"/>
+    <rect x="22" y="86" width="30" height="10" rx="5"/>
+    <!-- chef hat puff -->
+    <circle cx="92" cy="56" r="26"/>
+    <circle cx="126" cy="42" r="31"/>
+    <circle cx="160" cy="56" r="26"/>
+    <rect x="88" y="56" width="76" height="30"/>
+    <!-- hat band -->
+    <path d="M84 82 H168 L172 112 C146 121 106 121 80 112 Z"/>
+  </g>
+  <!-- band separation and fold crease -->
+  <path d="M81 83 C108 91 144 91 171 83" stroke="#ffffff" stroke-width="6" stroke-linecap="round" fill="none"/>
+  <path d="M153 95 L157 113" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+</svg>

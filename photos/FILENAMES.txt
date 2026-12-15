@@ -1,0 +1,23 @@
+Dish photos — exact file names
+==============================
+
+Put one photo per dish in this folder, named exactly as below (all lowercase, .jpg).
+Until a file exists the card shows the Khwrk Co placeholder, so the site never looks broken.
+
+Shoot them landscape, roughly 4:3, at least 1000 px wide. Same angle, same surface,
+same light for all 14 — a consistent set beats 14 pretty-but-mismatched shots.
+
+ 1. peshawari-chicken-pulao-bowl.jpg            Peshawari Chicken Pulao Bowl
+ 2. crispy-zinger-stack-fries.jpg               Crispy Zinger Stack + Fries
+ 3. chicken-tikka-paratha-roll.jpg              Chicken Tikka Paratha Roll
+ 4. creamy-pink-sauce-veggie-pasta.jpg          Creamy Pink Sauce Veggie Pasta
+ 5. tadka-daal-rice-bowl.jpg                    Tadka Daal Rice Bowl
+ 6. chapli-chicken-wrap.jpg                     Chapli Chicken Wrap
+ 7. peshawari-chicken-karahi-roti.jpg           Peshawari Chicken Karahi + Roti
+ 8. dragon-chilli-potato-egg-fried-rice.jpg     Dragon Chilli Potato + Egg Fried Rice
+ 9. dum-chicken-biryani-box.jpg                 Dum Chicken Biryani Box
+10. spicy-chana-rice-bowl.jpg                   Spicy Chana Rice Bowl
+11. wok-tossed-egg-chowmein.jpg                 Wok-Tossed Egg Chowmein
+12. loaded-cheesy-fries-chicken-popcorn.jpg     Loaded Cheesy Fries + Chicken Popcorn
+13. kabuli-chana-pulao-bowl.jpg                 Kabuli Chana Pulao Bowl
+14. garlic-mayo-chicken-shawarma-fries.jpg      Garlic Mayo Chicken Shawarma + Fries
