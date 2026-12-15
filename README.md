@@ -68,12 +68,8 @@ into public_html they will not show.
 
 BEFORE THE SITE GOES LIVE
 -------------------------
-The phone number is still a placeholder: 92XXXXXXXXXX
-It appears in index.html in five places — both plan buttons, the
-sticky bar at the bottom on phones, and twice in the contact block.
-Search index.html for  XXXXXXXXXX  and replace all of them with the
-real number. WhatsApp links need the country code and no zero, like
-923001234567.
+Phone and WhatsApp: 0323-3338936  (links use 923233338936)
+Email: khwrkco@gmail.com
 
 Also still a placeholder in index.html:
   - [Street address], Nowshera Cantt
