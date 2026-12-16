@@ -16,6 +16,23 @@
 <link rel="alternate" type="text/markdown" href="/index.md" title="Markdown version">
 <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt summary">
 <link rel="icon" href="logo-mark.svg" type="image/svg+xml">
+<!-- ADD TO HOME SCREEN ------------------------------------------------
+     These five lines are what let someone keep Khurak Co on their phone
+     like an app. On Android Chrome the manifest alone does it. On an
+     iPhone there is no install prompt at all: Safari only offers
+     Share > Add to Home Screen, and it reads apple-touch-icon and the
+     apple-mobile-web-app-* lines, not the manifest. Both are here. -->
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/app-icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<!-- "default" and not "black-translucent": translucent lets the page run
+     under the clock, and the sticky header would sit behind it. -->
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Khurak Co">
+<meta name="application-name" content="Khurak Co">
+<meta name="theme-color" content="#b81d22" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141011" media="(prefers-color-scheme: dark)">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <!-- Fonts load without holding up the page: the text appears straight away
@@ -23,7 +40,7 @@
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@1,800&family=Barlow+Condensed:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@1,800&family=Barlow+Condensed:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" media="print" onload="this.media='all';this.onload=null">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@1,800&family=Barlow+Condensed:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap"></noscript>
-<link rel="stylesheet" href="styles.css?v=8d1701a6">
+<link rel="stylesheet" href="styles.css?v=e35020b7">
 <!-- JSONLD:START -->
 <script type="application/ld+json">
 {
@@ -808,7 +825,7 @@
           "name": "How do we place the order?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "On WhatsApp or by phone. Message us how many people, the plan and the address, and we confirm the rate and start date in the same conversation. Any change later goes through the same WhatsApp thread."
+            "text": "Three ways. Fill in the order form on this site — plan, how many people, start date, address — and it ends with the bank transfer details and a reference. Or send the same on WhatsApp, or ring us. Any change later goes through the same WhatsApp thread."
           }
         },
         {
@@ -843,9 +860,10 @@
       <a href="#group">Our brands</a>
       <a href="/about">About</a>
       <a href="#contact">Contact</a>
-      <a class="nav-cta btn btn-primary" href="#contact">Get a quote</a>
+      <a href="/order">Order</a>
+      <a class="nav-cta btn btn-primary" href="/order">Order a plan</a>
     </nav>
-    <a class="btn btn-primary" href="#contact">Get a quote</a>
+    <a class="btn btn-primary" href="/order">Order a plan</a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mainnav" aria-label="Menu">
       <span></span><span></span><span></span>
     </button>
@@ -874,15 +892,15 @@
   <div class="wrap">
     <span class="eyebrow">Daily meal plans · Nowshera Cantt</span>
     <h1>One lunch and one dinner, at your door every day.</h1>
-    <p class="lede">A daily meal plan for anyone in Nowshera Cantt who would rather not cook — NMC students and hostelites, people working long shifts, a new mother at home, and offices feeding a whole floor. Fourteen dishes on a fixed seven-day rotation, cooked fresh each morning and packed in sealed, food-grade containers: one lunch and one dinner per person, 60 meals a month. One person is enough to start. We have been cooking in Nowshera for 18 years.</p>
+    <p class="lede">Cooked fresh each morning, packed in sealed containers, delivered twice a day.<span class="lede-rest"> A plan for anyone in Nowshera Cantt who would rather not cook — NMC students and hostelites, people working long shifts, a new mother at home, and offices feeding a whole floor.</span> Fourteen dishes on a fixed seven-day rotation, 60 meals a month. One person is enough to start.<span class="lede-rest"> We have been cooking in Nowshera for 18 years.</span></p>
     <div class="cta-row">
-      <a class="btn btn-primary" href="#contact">Get your rate</a>
+      <a class="btn btn-primary" href="/order">Order a plan</a>
       <a class="btn btn-ghost" href="#rotation">See the weekly menu</a>
     </div>
     <dl class="trust">
-      <div><dt>60 meals</dt><dd>Per person, per month — lunch and dinner every day</dd></div>
-      <div><dt>14 dishes</dt><dd>A fixed 7-day rotation, so no week repeats itself</dd></div>
-      <div><dt>18 years</dt><dd>Cooking in Nowshera, from our own kitchen</dd></div>
+      <div><dt>60 meals</dt><dd>A month<span class="dd-rest">, per person — lunch and dinner every day</span></dd></div>
+      <div><dt>14 dishes</dt><dd>On rotation<span class="dd-rest">, a fixed 7-day cycle, so no week repeats itself</span></dd></div>
+      <div><dt>18 years</dt><dd>In Nowshera<span class="dd-rest">, cooking from our own kitchen</span></dd></div>
     </dl>
   </div>
 </section>
@@ -916,7 +934,7 @@
       <article class="card">
         <span class="pill">Lunch only</span>
         <h3>One meal a day</h3>
-        <p class="price"><span id="price-lunch">PKR 12,000</span> <span id="unit-lunch">/ person / month</span></p>
+        <p class="price"><span id="price-lunch">PKR 12,000</span> <span class="unit" id="unit-lunch">/ person / month</span></p>
         <p class="per-meal" id="note-lunch">30 meals · PKR 400 a meal</p>
         <ul>
           <li>One lunch per person, every day</li>
@@ -924,13 +942,14 @@
           <li>Sealed container per meal</li>
           <li>Delivered 12:30 pm – 2:30 pm</li>
         </ul>
-        <a class="btn btn-ghost" href="https://wa.me/923233338936?text=Assalam%20o%20Alaikum%2C%20I%20want%20the%20lunch-only%20plan.%20How%20many%20people%3A%20">Order on WhatsApp</a>
+        <a class="btn btn-primary" href="/order?plan=lunch">Order lunch only</a>
+        <a class="btn btn-ghost card-alt" href="https://wa.me/923233338936?text=Assalam%20o%20Alaikum%2C%20I%20want%20the%20lunch-only%20plan.%20How%20many%20people%3A%20">or order on WhatsApp</a>
       </article>
 
       <article class="card featured">
         <span class="pill">Full plan</span>
         <h3>Lunch and dinner</h3>
-        <p class="price"><span id="price-full">PKR 21,000</span> <span id="unit-full">/ person / month</span></p>
+        <p class="price"><span id="price-full">PKR 21,000</span> <span class="unit" id="unit-full">/ person / month</span></p>
         <p class="per-meal" id="note-full">60 meals · PKR 350 a meal — save PKR 50 on every meal</p>
         <p class="offer" id="offer-full"><strong>PKR 15,000 for your first month</strong> when you pay in advance. Anyone starting a new plan, first month only.</p>
         <ul>
@@ -939,7 +958,8 @@
           <li>Separate sealed container for each meal</li>
           <li>Two deliveries a day, at fixed times</li>
         </ul>
-        <a class="btn btn-primary" href="https://wa.me/923233338936?text=Assalam%20o%20Alaikum%2C%20I%20want%20the%20lunch%20and%20dinner%20plan.%20How%20many%20people%3A%20">Order on WhatsApp</a>
+        <a class="btn btn-primary" href="/order?plan=full">Order the full plan</a>
+        <a class="btn btn-ghost card-alt" href="https://wa.me/923233338936?text=Assalam%20o%20Alaikum%2C%20I%20want%20the%20lunch%20and%20dinner%20plan.%20How%20many%20people%3A%20">or order on WhatsApp</a>
       </article>
 
     </div>
@@ -981,7 +1001,8 @@
       <button class="chip" type="button" data-filter="veg" aria-pressed="false">Vegetarian (6)</button>
       <span class="count" id="count" role="status">Showing all 14 dishes</span>
     </div>
-    <div class="dishes" id="grid"></div>
+    <div class="dishes collapsed" id="grid"></div>
+    <button class="btn btn-ghost dish-more" type="button" id="dish-more" hidden>Show all 14 dishes</button>
   </div>
 </section>
 
@@ -1000,7 +1021,7 @@
       <figcaption>Our chef, in our own kitchen. The same hands cook every plan meal, every day.</figcaption>
     </figure>
     <ul class="checks">
-      <li><strong>Premium branded ingredients</strong>Sealed branded oil, branded dairy, sauces and bakery, fresh-dressed chicken and fresh vegetables bought for the day.</li>
+      <li><strong>Named brands, not loose stock</strong>Shan and National masala, Shangrila and Sabroso sauces, Adam’s cheese, Cannon — named below — plus sealed branded oil, fresh-dressed chicken and vegetables bought for the day.</li>
       <li><strong>Cooked fresh every day</strong>Never held over from the day before.</li>
       <li><strong>Sealed, food-grade containers</strong>Every meal is packed in its own container.</li>
       <li><strong>Raw and ready-to-eat kept apart</strong>Raw chicken never shares a surface with food that is ready to serve.</li>
@@ -1009,6 +1030,24 @@
       <li><strong>Priced below a normal meal out</strong>Restaurant-quality food at a plan price below what a single meal costs in Nowshera.</li>
     </ul>
     </div>
+
+    <!-- WHAT GOES IN THE FOOD
+         Named brands, because "quality ingredients" means nothing on its
+         own and anyone in Nowshera knows what these cost. Plain text and
+         no logos: these are other companies' trademarks. -->
+    <div class="brands-used">
+      <h3>What goes in the food</h3>
+      <p class="sec-intro">We buy the same brands you would buy yourself. No loose masala, no unbranded sauce.</p>
+      <ul class="ingredient-brands">
+        <li><b>Shan</b><span>Masala</span></li>
+        <li><b>National</b><span>Masala</span></li>
+        <li><b>Shangrila</b><span>Ketchup and sauces</span></li>
+        <li><b>Sabroso</b><span>Sauces and mayo</span></li>
+        <li><b>Adam’s</b><span>Cheese</span></li>
+        <li><b>Cannon</b><span>Store cupboard</span></li>
+      </ul>
+      <p class="brands-foot">Brand names are the property of their owners. We buy their products; we are not connected to them.</p>
+    </div>
   </div>
 </section>
 
@@ -1016,9 +1055,9 @@
   <div class="wrap">
     <h2>Starting a plan</h2>
     <ol class="steps">
-      <li><h3>WhatsApp or call us</h3><p>Message or ring the number below with how many people, the plan you want and the address in Nowshera Cantt — an office, a hostel room or a house. There is no form to fill: we take every order on WhatsApp or by phone.</p></li>
-      <li><h3>We confirm rate and timing</h3><p>You get the monthly rate per person and the two delivery windows for your address. Paid in advance — on an invoice if a company is paying, by Easypaisa or bank transfer if you are paying for yourself.</p></li>
-      <li><h3>Food arrives daily</h3><p>Sealed containers in covered crates, at the same time every day. Numbers go up or down with a day's notice.</p></li>
+      <li><h3>Order, however suits you</h3><p>Fill in the short order form on this site — the plan, how many people, when to start and where to deliver. Or send the same on WhatsApp, or ring the number below. An office, a hostel room or a house: it is the same plan either way.</p></li>
+      <li><h3>Pay by bank transfer</h3><p>The order gives you the amount, the account details and a reference. Transfer and send the receipt on WhatsApp, and we confirm the same day. A company can have an invoice first instead; Easypaisa works too.</p></li>
+      <li><h3>Food arrives daily</h3><p>Sealed containers in covered crates, at the same time every day, from the start date you chose. Numbers go up or down with a day's notice.</p></li>
     </ol>
     <div class="area-grid">
       <div>
@@ -1154,7 +1193,7 @@
     </details>
     <details>
       <summary>How do we place the order?</summary>
-      <p>On WhatsApp or by phone. Message us how many people, the plan and the address, and we confirm the rate and start date in the same conversation. Any change later goes through the same WhatsApp thread.</p>
+      <p>Three ways. Fill in the <a href="/order">order form on this site</a> — plan, how many people, start date, address — and it ends with the bank transfer details and a reference. Or send the same on WhatsApp, or ring us. Any change later goes through the same WhatsApp thread.</p>
     </details>
     <details>
       <summary>How do I pay?</summary>
@@ -1170,7 +1209,8 @@
         <h2>Start your plan</h2>
         <p>Tell us how many people and where to deliver — one person is enough — and we will come back the same day with a rate and a delivery window. We answer from 8:00 am to 10:00 pm, every day.</p>
         <div class="cta-row">
-          <a class="btn btn-primary" href="https://wa.me/923233338936?text=Assalam%20o%20Alaikum%2C%20I%20want%20to%20start%20a%20meal%20plan.%20How%20many%20people%3A%20">Message on WhatsApp</a>
+          <a class="btn btn-primary" href="/order">Order on the website</a>
+          <a class="btn btn-ghost" href="https://wa.me/923233338936?text=Assalam%20o%20Alaikum%2C%20I%20want%20to%20start%20a%20meal%20plan.%20How%20many%20people%3A%20">Message on WhatsApp</a>
         </div>
       </div>
       <div>
@@ -1188,7 +1228,14 @@
 </main>
 
 <button class="bot-fab" type="button" id="bot-open" aria-expanded="false" aria-controls="bot">
-  <span class="dot" aria-hidden="true"></span> Quick answers
+  <span class="dot" aria-hidden="true"></span>
+  <!-- On a phone the wide pill landed on top of whatever button happened
+       to be at the bottom of the screen. There it shrinks to this icon;
+       the words stay in the markup for screen readers and for desktop. -->
+  <svg class="fab-icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">
+    <path fill="currentColor" d="M12 3C6.9 3 2.8 6.4 2.8 10.6c0 2.3 1.2 4.3 3.2 5.7-.1 1-.6 2.3-1.6 3.4 1.9-.3 3.4-1.1 4.4-1.8 1 .3 2 .4 3.2.4 5.1 0 9.2-3.4 9.2-7.7S17.1 3 12 3z"/>
+  </svg>
+  <span class="fab-text">Quick answers</span>
 </button>
 
 <aside class="bot" id="bot" role="dialog" aria-modal="false" aria-label="Quick answers about the meal plan">
@@ -1206,8 +1253,8 @@
 </aside>
 
 <div class="action-bar">
-  <a class="btn btn-ghost" href="tel:+923233338936">Call us</a>
-  <a class="btn btn-primary" href="https://wa.me/923233338936?text=Assalam%20o%20Alaikum%2C%20I%20want%20a%20quote%20for%20my%20company.">WhatsApp order</a>
+  <a class="btn btn-ghost" href="https://wa.me/923233338936?text=Assalam%20o%20Alaikum%2C%20I%20want%20a%20quote.">WhatsApp</a>
+  <a class="btn btn-primary" href="/order">Order a plan</a>
 </div>
 
 <footer>
@@ -1226,7 +1273,7 @@
   </div>
 </footer>
 
-<script src="menu.js?v=a7f6b3ca"></script>
+<script src="menu.js?v=bf0101ed"></script>
 <script>
 (function () {
   'use strict';
@@ -1282,11 +1329,14 @@
   function cardHTML(d, i) {
     var label = d.label || (d.type === 'veg' ? 'Vegetarian' : 'Chicken');
     var served = esc(d.day).slice(0, 3) + ' ' + esc(d.slot);
+    /* Until real photos exist, no frame at all. An empty grey box with the
+       logo in it, fourteen times over, read as a broken image and added
+       about 3,000px of scrolling on a phone for nothing. */
     var photo = (window.PHOTOS_UPLOADED && d.photo)
-      ? '<img src="photos/' + esc(d.photo) + '" alt="' + esc(d.name) + '" loading="lazy" onerror="this.remove()">'
+      ? '<div class="dish-photo"><img src="photos/' + esc(d.photo) + '" alt="' + esc(d.name) + '" loading="lazy" onerror="this.parentNode.remove()"></div>'
       : '';
     return '<article class="dish" data-type="' + esc(d.type) + '" style="animation-delay:' + Math.min(i * 30, 300) + 'ms">' +
-      '<div class="dish-photo">' + photo + '</div>' +
+      photo +
       '<div class="dish-top"><span class="served">' + served + '</span>' +
       '<span class="type type-' + esc(d.type) + '">' + esc(label) + '</span></div>' +
       '<h3>' + esc(d.name) + '</h3>' +
@@ -1302,6 +1352,25 @@
     grid.innerHTML = dishes.map(cardHTML).join('');
   }
 
+  /* ---- on a phone, six dishes and a button for the rest ----
+     Fourteen cards run to about 27 screenfuls. The button only appears
+     where the CSS actually collapses the grid (phones), and the first
+     filter click opens everything so a filtered set is never cut short. */
+  var moreBtn = document.getElementById('dish-more');
+  function expandDishes() {
+    if (!grid) return;
+    grid.classList.remove('collapsed');
+    if (moreBtn) moreBtn.setAttribute('hidden', '');
+  }
+  if (grid && moreBtn && dishes.length > 6) {
+    grid.classList.add('collapsed');
+    moreBtn.removeAttribute('hidden');
+    moreBtn.textContent = 'Show all ' + dishes.length + ' dishes';
+    moreBtn.addEventListener('click', expandDishes);
+  } else if (moreBtn) {
+    moreBtn.setAttribute('hidden', '');
+  }
+
   /* ---- filter ---- */
   var total = dishes.length;
   var nChicken = dishes.filter(function (d) { return d.type === 'chicken'; }).length;
@@ -1315,6 +1384,7 @@
     if (labelFor[key]) chip.textContent = labelFor[key];
     chip.addEventListener('click', function () {
       chips.forEach(function (c) { c.setAttribute('aria-pressed', String(c === chip)); });
+      expandDishes();
       var shown = 0;
       document.querySelectorAll('.dish').forEach(function (card, i) {
         var match = key === 'all' || card.dataset.type === key;
@@ -1541,9 +1611,13 @@
         'Offices, hostels and homes alike. If you sit a little outside, call us — we usually find a way.';
     },
     order: function () {
-      return 'On WhatsApp or by phone, no forms. Send how many people, which plan, and the address — office, hostel room or house, ' +
-        'and we confirm the rate and start date in the same chat.<br><br>' +
-        waLink('Assalam o Alaikum, I want to start a meal plan. How many people: ', 'Start on WhatsApp') +
+      return 'Three ways, whichever suits you:<ul>' +
+        '<li><b>On this website</b> — four short steps: the plan, how many people and when to start, ' +
+        'where to deliver, then the bank transfer details and your order reference.</li>' +
+        '<li><b>On WhatsApp</b> — send how many people, which plan and the address, and we confirm in the same chat.</li>' +
+        '<li><b>By phone</b> — we take it down ourselves.</li></ul>' +
+        '<a class="bot-cta" href="/order">Order on the website</a><br><br>' +
+        waLink('Assalam o Alaikum, I want to start a meal plan. How many people: ', 'Order on WhatsApp') +
         ' &nbsp;·&nbsp; <a href="tel:+923233338936">0323-3338936</a>';
     },
     trial: function () {
@@ -1551,8 +1625,12 @@
         'We set a daily rate for the trial.<br><br>' + waLink('Assalam o Alaikum, I would like a trial. How many people: ', 'Arrange a trial');
     },
     pay: function () {
-      return 'Monthly in advance, by bank transfer or Easypaisa. A company gets an invoice before the month starts; if you are paying for yourself you simply pay for the month and we begin the next working day. ' +
-        'Either way the month is settled on what we actually delivered.';
+      return '<b>Bank transfer</b>, monthly in advance. Order on the website and the last step gives you the ' +
+        'account details and an order reference — transfer the amount, send us the receipt on WhatsApp with ' +
+        'that reference, and the first delivery goes out on the date you chose. Easypaisa works too if you ' +
+        'prefer it. A company gets an invoice before the month starts. Either way the month is settled on ' +
+        'what we actually delivered.<br><br>' +
+        '<a class="bot-cta" href="/order">Start an order</a>';
     },
     who: function () {
       return 'The plan is not only for offices. It is for anyone in Nowshera Cantt ' +
@@ -1619,7 +1697,10 @@
       return 'One kitchen, three businesses:<ul>' +
         '<li><b>Khurak Co</b> — the daily meal plan, for one person or a whole office. This site.</li>' +
         '<li><b>HFC Nowshera</b> — Hot Fried Chicks. The fryers and breading line, which is why the plan can carry a zinger, popcorn chicken and loaded fries.</li>' +
-        '<li><b>Leaguer Cafe</b> — established 2019. Cafe service and contract catering, including tea break and Ramzan menus.</li></ul>';
+        '<li><b>Leaguer Cafe</b> — established 2019. Cafe service and contract catering, including tea break and Ramzan menus.</li></ul>' +
+        'As for what goes in the food: <b>Shan</b> and <b>National</b> masala, <b>Shangrila</b> and <b>Sabroso</b> ' +
+        'sauces, <b>Adam\u2019s</b> cheese and <b>Cannon</b>, with sealed branded oil, fresh-dressed chicken and ' +
+        'vegetables bought the same day. No loose masala and no unbranded sauce.';
     },
     greet: function () {
       return 'Wa alaikum assalam. I can tell you the prices, what is cooking on any day, what is in any dish, ' +
@@ -1673,7 +1754,7 @@
     [/spicy|spice|mirch|chilli|chili|hot food|mild|teekha/i, 'spice'],
     [/container|packag|packing|box|tiffin|disposable|plate|crate|hygien|sealed/i, 'packing'],
     [/hygiene|clean|fresh|stale|same day|quality|how do you cook|standard|visit|kitchen|safe food/i, 'quality'],
-    [/hfc|leaguer|other business|brands|cater|wedding|event|function|fried chicken/i, 'brands'],
+    [/hfc|leaguer|other business|brands?|cater|wedding|event|function|fried chicken|shan\b|national\b|shangrila|shangri|sabroso|adams?\b|cannons?\b|masala|ketchup|which (oil|cheese|sauce)|what (oil|cheese|sauce|masala)|ingredient brand/i, 'brands'],
     [/who are you|about you|how long|experience|since when|years|history|established|tajurba/i, 'about'],
     [/price|cost|rate|how much|kitna|kitne|charge|budget|quote|discount|cheap|expensive|per meal|per head|per person|includ|how many meals|meals (in|a) (a )?month|\b(30|60) meals\b|plans?\b/i, 'price'],
     [/vegetarian|\bveg\b|meat.?free|no chicken|without chicken|sabzi/i, 'veg'],
@@ -1690,7 +1771,8 @@
                ['What is on today?', 'day'], ['Vegetarian options', 'veg'], ['Allergens', 'allergy'],
                ['Delivery areas', 'delivery'], ['If the number changes', 'headcount'],
                ['Can I try it first?', 'trial'], ['How the food is cooked', 'quality'],
-               ['How do I order?', 'order'], ['Payment', 'pay']];
+               ['How do I order?', 'order'], ['Payment', 'pay'],
+               ['Which brands?', 'brands']];
 
   function respond(key, text) { think(answers[key](text)); }
 
@@ -1768,5 +1850,6 @@
 })();
 </script>
 <script src="nav.js?v=454f6227"></script>
+<script src="app.js?v=dde2518d" defer></script>
 </body>
 </html>

@@ -200,9 +200,11 @@ container inside a covered crate. Customers can visit during cooking hours.
 
 ## How to start
 
-1. Message how many people, the plan and the address on WhatsApp or by phone.
-2. We confirm the rate and the delivery window the same day.
-3. Pay for the first month in advance and delivery starts the next working day.
+1. Order at https://khurak.co/order, or send the same details on WhatsApp, or call.
+2. Pay the first month by bank transfer in advance and send the receipt with
+   the order reference.
+3. We confirm the same day and the first delivery goes out on the start date
+   chosen.
 
 ## Our brands
 
@@ -236,7 +238,7 @@ Yes. We can run a few days first so you can judge the food before paying for a m
 
 **How do we place the order?**
 
-On WhatsApp or by phone. Message us how many people, the plan and the address, and we confirm the rate and start date in the same conversation. Any change later goes through the same WhatsApp thread.
+Three ways. Fill in the order form on this site — plan, how many people, start date, address — and it ends with the bank transfer details and a reference. Or send the same on WhatsApp, or ring us. Any change later goes through the same WhatsApp thread.
 
 **How do I pay?**
 
@@ -244,6 +246,7 @@ Monthly in advance, by bank transfer or Easypaisa. A company gets an invoice bef
 
 ## Other pages
 
+- [Order a plan](https://khurak.co/order)
 - [About](https://khurak.co/about)
 - [Contact](https://khurak.co/contact)
 - [Terms and privacy](https://khurak.co/terms)

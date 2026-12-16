@@ -1,0 +1,26 @@
+{
+  "name": "Khurak Co — Daily meal plans",
+  "short_name": "Khurak Co",
+  "description": "One lunch and one dinner a day, at your door in Nowshera Cantt. Order a plan, see the weekly menu, pay by bank transfer.",
+  "id": "/",
+  "start_url": "/?from=app",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#faf7f5",
+  "theme_color": "#b81d22",
+  "lang": "en-PK",
+  "dir": "ltr",
+  "categories": ["food", "lifestyle", "shopping"],
+  "icons": [
+    { "src": "/app-icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/app-icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/app-icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "/logo-mark.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ],
+  "shortcuts": [
+    { "name": "Order a plan", "short_name": "Order", "url": "/order", "icons": [{ "src": "/app-icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "This week's menu", "short_name": "Menu", "url": "/#rotation" },
+    { "name": "Call the kitchen", "short_name": "Call", "url": "tel:+923233338936" }
+  ]
+}

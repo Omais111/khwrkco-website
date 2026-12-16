@@ -110,6 +110,15 @@ DirectoryIndex index.html
     Header always set Cache-Control "public, max-age=0, must-revalidate"
   </FilesMatch>
 
+  # --- the service worker is never cached -------------------------------
+  # sw.js has no ?v= stamp on it (the browser asks for it by that exact
+  # name), so if it were cached for a week an installed phone would run a
+  # week-old worker. The manifest is small and changes rarely, but the
+  # same reasoning applies.
+  <FilesMatch "^(sw\.js|manifest\.webmanifest)$">
+    Header always set Cache-Control "public, max-age=0, must-revalidate"
+  </FilesMatch>
+
   # --- basic hardening --------------------------------------------------
   Header always set X-Content-Type-Options "nosniff"
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
@@ -132,6 +141,7 @@ DirectoryIndex index.html
   ExpiresByType image/jpeg "access plus 30 days"
   ExpiresByType image/webp "access plus 30 days"
   ExpiresByType image/svg+xml "access plus 30 days"
+  ExpiresByType image/png "access plus 30 days"
   ExpiresByType text/markdown "access plus 1 hour"
   ExpiresByType application/json "access plus 1 hour"
 </IfModule>

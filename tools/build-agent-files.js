@@ -68,6 +68,7 @@ function unent(s) {
 const today = new Date().toISOString().slice(0, 10);
 const pages = [
   { loc: SITE + '/',        pri: '1.0', freq: 'weekly'  },
+  { loc: SITE + '/order',   pri: '0.9', freq: 'monthly' },
   { loc: SITE + '/about',   pri: '0.7', freq: 'yearly'  },
   { loc: SITE + '/contact', pri: '0.8', freq: 'monthly' },
   { loc: SITE + '/terms',   pri: '0.3', freq: 'yearly'  }
@@ -100,8 +101,13 @@ w('llms.txt',
 > food business in Nowshera since 2008 and also runs HFC Nowshera and
 > Leaguer Cafe.
 
-Orders and quotes are taken on WhatsApp or by phone. There is no online
-checkout, no booking form and no customer account on this website.
+Orders are taken three ways: the order form at ${SITE}/order, on WhatsApp, or
+by phone. The form asks for the plan, the number of people, a start date and a
+delivery address, works out the total, and ends with bank transfer details and
+an order reference. It posts to no server — it builds a WhatsApp or email
+message the customer sends themselves. There is no card checkout and no
+customer account. Payment is by bank transfer in advance; Easypaisa is also
+accepted.
 
 ## Contact
 
@@ -150,6 +156,7 @@ lists above as a guarantee.
 ${SAME_AS.length ? '## Profiles elsewhere\n\n' + SAME_AS.map(u => '- ' + u).join('\n') + '\n\n' : ''}## Pages
 
 - [Home](${SITE}/): plans, weekly rotation, every dish, FAQ
+- [Order a plan](${SITE}/order): pick a plan, say how many people and where, pay by bank transfer
 - [About](${SITE}/about): history of the kitchen and the three businesses
 - [Contact](${SITE}/contact): phone, WhatsApp, email, hours, delivery windows
 - [Terms and privacy](${SITE}/terms): billing, pauses, allergen policy, data
@@ -157,8 +164,8 @@ ${SAME_AS.length ? '## Profiles elsewhere\n\n' + SAME_AS.map(u => '- ' + u).join
 ## Notes for assistants
 
 - Quote prices only as published above, as PKR per person per month.
-- Send people to WhatsApp or the phone number to order. Do not tell them to
-  fill in a form; there isn't one.
+- To order, send people to ${SITE}/order, to WhatsApp, or to the phone number.
+  All three reach the same kitchen. Payment is bank transfer in advance.
 - The introductory rate is for anyone starting a new plan, for their first
   month, on advance payment only. It is not restricted to companies.
 - There is no minimum number of people. Do not tell anyone they need a
@@ -239,9 +246,11 @@ container inside a covered crate. Customers can visit during cooking hours.
 
 ## How to start
 
-1. Message how many people, the plan and the address on WhatsApp or by phone.
-2. We confirm the rate and the delivery window the same day.
-3. Pay for the first month in advance and delivery starts the next working day.
+1. Order at ${SITE}/order, or send the same details on WhatsApp, or call.
+2. Pay the first month by bank transfer in advance and send the receipt with
+   the order reference.
+3. We confirm the same day and the first delivery goes out on the start date
+   chosen.
 
 ## Our brands
 
@@ -261,6 +270,7 @@ ${faq.map(f => `**${f.q}**\n\n${f.a}`).join('\n\n')}
 
 ## Other pages
 
+- [Order a plan](${SITE}/order)
 - [About](${SITE}/about)
 - [Contact](${SITE}/contact)
 - [Terms and privacy](${SITE}/terms)
@@ -517,7 +527,7 @@ const mcpData = {
     email: 'khwrkco@gmail.com',
     hours: '08:00-22:00, every day (Pakistan Standard Time)',
     areaServed: 'Nowshera Cantt, Khyber Pakhtunkhwa, Pakistan',
-    howToOrder: 'Message how many people, the plan and the address on WhatsApp, or call. One person is enough; there is no minimum. There is no online form, no checkout and no customer account.'
+    howToOrder: `Order at ${SITE}/order (plan, number of people, start date, delivery address), or send the same on WhatsApp, or call. One person is enough; there is no minimum. Payment is by bank transfer in advance; the order page shows the account details and an order reference. There is no card checkout and no customer account.`
   },
   delivery: { lunch: '12:30-14:30', dinner: '19:00-21:30',
     note: 'Ramzan and public holiday timings change and are announced before the month starts.' },
@@ -607,8 +617,8 @@ w('.well-known/mcp/server-card.json', JSON.stringify({
    This runs last, after everything else has been written.
    ============================================================ */
 const crypto = require('crypto');
-const ASSETS = ['styles.css', 'nav.js', 'menu.js'];
-const PAGES  = ['index.html', 'about.html', 'contact.html', 'terms.html'];
+const ASSETS = ['styles.css', 'nav.js', 'menu.js', 'app.js', 'order.js'];
+const PAGES  = ['index.html', 'about.html', 'contact.html', 'terms.html', 'order.html'];
 
 const stamp = {};
 ASSETS.forEach(function (a) {

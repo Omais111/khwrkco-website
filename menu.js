@@ -26,6 +26,21 @@
    -------------------------------------------------------------- */
 var PHOTOS_UPLOADED = false;
 
+/* ----------------------------------------------------------------------
+   BANK DETAILS FOR ORDERS
+   Fill these four lines in and the order page shows them on the last step,
+   so a customer can transfer straight away. While they are empty the page
+   says the details will be sent with the confirmation instead — it never
+   shows a made-up account number. Nothing else needs changing.
+   ---------------------------------------------------------------------- */
+var BANK = {
+  bank:    "",   /* e.g. "Meezan Bank" */
+  title:   "",   /* the account title, exactly as the bank has it */
+  account: "",   /* account number */
+  iban:    "",   /* IBAN, if you want to show one */
+  note:    "Send the transfer receipt on WhatsApp and we start the next day."
+};
+
 var PLANS = {
   lunch: {
     price: "PKR 12,000",

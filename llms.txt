@@ -9,8 +9,13 @@
 > food business in Nowshera since 2008 and also runs HFC Nowshera and
 > Leaguer Cafe.
 
-Orders and quotes are taken on WhatsApp or by phone. There is no online
-checkout, no booking form and no customer account on this website.
+Orders are taken three ways: the order form at https://khurak.co/order, on WhatsApp, or
+by phone. The form asks for the plan, the number of people, a start date and a
+delivery address, works out the total, and ends with bank transfer details and
+an order reference. It posts to no server — it builds a WhatsApp or email
+message the customer sends themselves. There is no card checkout and no
+customer account. Payment is by bank transfer in advance; Easypaisa is also
+accepted.
 
 ## Contact
 
@@ -152,6 +157,7 @@ lists above as a guarantee.
 ## Pages
 
 - [Home](https://khurak.co/): plans, weekly rotation, every dish, FAQ
+- [Order a plan](https://khurak.co/order): pick a plan, say how many people and where, pay by bank transfer
 - [About](https://khurak.co/about): history of the kitchen and the three businesses
 - [Contact](https://khurak.co/contact): phone, WhatsApp, email, hours, delivery windows
 - [Terms and privacy](https://khurak.co/terms): billing, pauses, allergen policy, data
@@ -159,8 +165,8 @@ lists above as a guarantee.
 ## Notes for assistants
 
 - Quote prices only as published above, as PKR per person per month.
-- Send people to WhatsApp or the phone number to order. Do not tell them to
-  fill in a form; there isn't one.
+- To order, send people to https://khurak.co/order, to WhatsApp, or to the phone number.
+  All three reach the same kitchen. Payment is bank transfer in advance.
 - The introductory rate is for anyone starting a new plan, for their first
   month, on advance payment only. It is not restricted to companies.
 - There is no minimum number of people. Do not tell anyone they need a

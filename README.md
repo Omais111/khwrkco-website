@@ -5,9 +5,18 @@ THE PAGES
   index.html        The home page. You should not need to open this.
   about.html        About us.
   contact.html      Phone, WhatsApp, email, hours.
+  order.html        The order form. Four steps, ending in bank transfer.
   terms.html        Terms, allergen policy and privacy.
-  styles.css        How everything looks. All four pages share it.
-  nav.js            The menu button on phones. All four pages share it.
+  offline.html      Shown if someone opens the app with no signal.
+  styles.css        How everything looks. Every page shares it.
+  nav.js            The menu button on phones. Every page shares it.
+  order.js          The order form's workings. Only order.html uses it.
+  app.js            Add to Home Screen. Every page loads it.
+  sw.js             Keeps the site working with a weak signal.
+  manifest.webmanifest  The app name and icon when it is on a home screen.
+  app-icons/        The app icon, four sizes. Made from logo-mark.svg.
+                    (Called app-icons and not icons on purpose: some
+                    servers already use /icons/ for themselves.)
   logo-mark.svg     The chef hat logo. Also the browser tab icon.
   photos/           Dish photos. See photos/FILENAMES.txt for the names.
   place/            The three HFC garden photos under Our brands.
@@ -18,7 +27,7 @@ THE PAGES
                     same name and the band updates itself.
 
 THE ONE FILE YOU EDIT
-  menu.js           Dishes, prices, photo names.
+  menu.js           Dishes, prices, photo names, AND your bank details.
 
 FILES FOR GOOGLE AND FOR AI ASSISTANTS  (generated — do not hand-edit)
   sitemap.xml                         List of pages, for search engines.
@@ -188,6 +197,63 @@ AND the .well-known folder. Deleting only one leaves the card
 pointing at nothing, which is worse than not having it.
 
 
+PUTTING YOUR BANK DETAILS ON THE ORDER PAGE
+-------------------------------------------
+Open menu.js. Near the top there is a block called BANK with four empty
+lines. Fill them in, save, upload menu.js, and the last step of the order
+form shows them:
+
+  var BANK = {
+    bank:    "Meezan Bank",
+    title:   "Khurak Co",
+    account: "01234567890123",
+    iban:    "PK00MEZN0001234567890123",
+    note:    "Send the transfer receipt on WhatsApp and we start the next day."
+  };
+
+Leave any line as "" to hide that row. While they are ALL empty the order
+page does not invent an account number — it tells the customer the details
+will come with the confirmation on WhatsApp. So the form works today and
+gets better the moment you fill this in.
+
+Run the builder afterwards (node tools/build-agent-files.js) and upload the
+four HTML pages as well, the same as for a price change.
+
+
+HOW THE ORDER FORM WORKS
+------------------------
+It does NOT send anything to a server — the site is plain files, there is
+nowhere for it to send. What it does instead:
+
+  1. The customer picks the plan, the number of people, a start date and
+     the delivery address.
+  2. It works out the total from the prices in menu.js, including the
+     first-month rate.
+  3. It gives them an order reference like KH-261216-4821, shows your bank
+     details, and turns the whole order into a WhatsApp message they send
+     to 0323-3338936 with one tap. There is an email button too.
+
+So every order still lands in your WhatsApp, exactly as before — but now
+it arrives complete and tidy, with the amount already worked out, instead
+of you asking four questions to get it.
+
+Nothing is stored anywhere except on the customer's own phone.
+
+
+ADD TO HOME SCREEN
+------------------
+Anyone can keep the site on their phone like an app.
+
+  iPhone:   Safari only. Tap the Share button at the bottom, then
+            "Add to Home Screen". The site shows a reminder saying so
+            after someone has scrolled a bit.
+  Android:  Chrome offers an "Add" button itself; the site shows a small
+            card with it.
+
+Once added it opens full screen with the chef hat icon and no browser bar.
+If the signal drops it still opens and shows your phone number.
+
+
 BEFORE THE SITE GOES LIVE
 -------------------------
 Phone and WhatsApp: 0323-3338936  (links use 923233338936)
@@ -195,6 +261,7 @@ Email: khwrkco@gmail.com
 
 Still a placeholder in index.html:
   - [Street address], Nowshera Cantt
+Bank details in menu.js are still empty — see the section above.
 Send the real street address and it goes into the page, the contact
 page and the AI files.
 

@@ -1,6 +1,6 @@
 # Contact us
 
-Every order and every quote goes through WhatsApp or a phone call. There is no form to fill in and no account to create.
+You can [order on the website](/order) in four short steps, or do the whole thing on WhatsApp or by phone — whichever you prefer. There is no account to create either way.
 
 ## Reach us
 

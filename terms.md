@@ -36,7 +36,9 @@ Plain terms for the meal plan, whether you are one person or a company. Anything
 
 ## Privacy
 
-- This website sets no cookies, runs no analytics and no advertising, and collects nothing from visitors. There is no form on it.
+- This website sets no cookies, runs no analytics and no advertising.
+- The order form does not send anything to a server. What you type stays in your own browser; the last step turns it into a WhatsApp or email message that you send, so you can see exactly what is going and to whom. A copy of your last order is kept in your own browser so you can find the reference again — clearing your browser data removes it.
+- Once you send us an order we hold what it contains — your name, phone number, delivery address and any note about allergies — for as long as the plan runs, so we can cook and deliver it. We do not sell it or pass it to anyone outside the kitchen and the delivery rider.
 - What we hold is what you send us: a name (your own or a company&rsquo;s), a contact number, a delivery address and how many people. We use it to cook and deliver your order and to bill you.
 - We do not sell or share it. Order conversations happen on WhatsApp, which is operated by its own provider under its own terms.
 - Ask us to delete your details at any time and we will, except what tax rules require us to keep on invoices.
