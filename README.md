@@ -247,28 +247,34 @@ Nothing is stored anywhere except on the customer's own phone.
 
 CHANGING THE VIDEO ON THE HOME PAGE
 -----------------------------------
-The "See it for yourself" section plays an Instagram reel. Which reel
-it plays is one line near the top of menu.js:
+The "See it for yourself" section plays our own film. The file lives in
+the video folder of this website -- it is not a link to Instagram or
+YouTube, so nobody else is involved in it and nobody else can take it
+down.
 
-    var REEL = "DhAHQQcofEu";
+Which file plays is one line near the top of menu.js:
 
-That is the piece of the Instagram address between /reel/ and the next
-slash. For
+    var VIDEO = "video/khurak-ad.mp4";
 
-    https://www.instagram.com/reel/DhAHQQcofEu/
+To put up a new film:
 
-the id is DhAHQQcofEu. Paste a different id in to show a different
-video. Set it to "" (nothing between the quotes) and the whole section
-disappears from the page.
+  1. Save it as an MP4. Every phone and computer can play an MP4.
+     Keep it tall (portrait), the same shape as the one there now.
+  2. Put it in the video folder with a new name, e.g.
+     video/khurak-ramzan.mp4
+  3. Write that name in the line above.
+  4. Ask whoever made the film for one still picture out of it, and save
+     it over video/khurak-ad-poster.jpg. That still is what people see
+     before they press play, so pick a good moment -- ideally one with
+     the price on screen.
 
-Two things to know:
+To take the section off the page entirely, set it to "" (nothing between
+the quotes).
 
-  * The reel has to be PUBLIC. If the account is private, or the reel
-    is deleted, Instagram shows nothing to anyone who is not logged in
-    and the box stays empty.
-  * The video does not load until somebody presses play. That is on
-    purpose: it keeps the page fast on a phone, and nobody's visit goes
-    to Instagram unless they asked for the video.
+A note on size: the film on the site is about 5 MB. It is not downloaded
+at all until somebody presses play, so it costs a visitor nothing to have
+it there. Keep a new one under about 10 MB all the same, or people on a
+weak signal will give up waiting.
 
 
 TURNING THE OFFER POP-UP OFF

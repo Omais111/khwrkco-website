@@ -495,6 +495,28 @@ const graph = [
       itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: SITE + '/' }]
     }
   },
+  // The film on the home page. Every figure here is measured off the file
+  // itself (42 seconds, 720x1280), not guessed, so a search engine that
+  // shows a video result is showing the truth.
+  {
+    '@type': 'VideoObject',
+    '@id': `${SITE}/#video`,
+    name: 'Khurak Co — two meals a day in Nowshera',
+    description: 'What the Khurak Co meal plan is and what it costs: 30 days of ' +
+      'lunch and dinner, PKR 700 a day, and PKR 15,000 instead of PKR 21,000 for ' +
+      'a first month. Spoken in Urdu with captions.',
+    thumbnailUrl: [SITE + '/video/khurak-ad-poster.jpg'],
+    contentUrl: SITE + '/video/khurak-ad.mp4',
+    encodingFormat: 'video/mp4',
+    width: 720,
+    height: 1280,
+    duration: 'PT42S',
+    uploadDate: today,
+    inLanguage: 'ur-PK',
+    isFamilyFriendly: true,
+    publisher: { '@id': `${SITE}/#org` },
+    about: { '@id': `${SITE}/#org` }
+  },
   {
     '@type': 'FAQPage',
     '@id': `${SITE}/#faq`,

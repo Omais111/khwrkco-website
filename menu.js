@@ -26,15 +26,19 @@
    -------------------------------------------------------------- */
 /* ----------------------------------------------------------------------
    THE VIDEO ON THE HOME PAGE
-   This is the id of the Instagram reel, the part of its address between
-   /reel/ and the next slash. For
-   https://www.instagram.com/reel/DhAHQQcofEu/ the id is DhAHQQcofEu.
-   Put a different id here to show a different video. Leave it empty ("")
-   and the whole "See it for yourself" section disappears from the page.
-   The reel has to be public, or Instagram shows nothing to anyone who is
-   not logged in.
+   The film that plays in the "See it for yourself" section. It is our own
+   file, sitting in the video folder of this website, not a link to
+   Instagram or YouTube.
+
+   To show a different film: put the new file in the video folder and write
+   its name here. An MP4 is what every phone and computer can play.
+   To take the section off the page: set this to "" (nothing between the
+   quotes).
+
+   Whoever makes the new file should also give you a still picture from it
+   for the poster, saved over video/khurak-ad-poster.jpg at the same size.
    ---------------------------------------------------------------------- */
-var REEL = "DhAHQQcofEu";
+var VIDEO = "video/khurak-ad.mp4";
 
 var PHOTOS_UPLOADED = false;
 

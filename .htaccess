@@ -52,6 +52,7 @@ DirectoryIndex index.html
 # File types
 # ======================================================================
 <IfModule mod_mime.c>
+  AddType video/mp4 .mp4
   AddType text/markdown .md
   AddType text/javascript .js
   AddType application/json .json
@@ -142,6 +143,9 @@ DirectoryIndex index.html
   ExpiresByType image/webp "access plus 30 days"
   ExpiresByType image/svg+xml "access plus 30 days"
   ExpiresByType image/png "access plus 30 days"
+  # the film is 5 MB and never changes under the same name, so a phone
+  # that has watched it once should not fetch it again
+  ExpiresByType video/mp4 "access plus 30 days"
   ExpiresByType text/markdown "access plus 1 hour"
   ExpiresByType application/json "access plus 1 hour"
 </IfModule>
