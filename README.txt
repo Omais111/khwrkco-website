@@ -7,6 +7,7 @@ THE PAGES
   contact.html      Phone, WhatsApp, email, hours.
   terms.html        Terms, allergen policy and privacy.
   styles.css        How everything looks. All four pages share it.
+  nav.js            The menu button on phones. All four pages share it.
   logo-mark.svg     The chef hat logo. Also the browser tab icon.
   photos/           Dish photos. See photos/FILENAMES.txt for the names.
 
@@ -89,6 +90,7 @@ UPLOADING TO HOSTINGER
        contact.html
        terms.html
        styles.css
+       nav.js
        menu.js
        logo-mark.svg
        index.md
