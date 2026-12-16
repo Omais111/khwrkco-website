@@ -83,10 +83,30 @@ nav a:hover{color:var(--ink)}
 .btn-ghost:hover{border-color:var(--brand);color:var(--brand)}
 .bar .btn{flex:none}
 
-.hero{padding:62px 0 54px;background:var(--band);color:var(--band-ink);border-bottom:5px solid var(--brand)}
-.hero .lede{color:var(--band-muted)}
+.hero{position:relative;isolation:isolate;overflow:hidden;padding:62px 0 54px;background:var(--band);color:var(--band-ink);border-bottom:5px solid var(--brand)}
+/* The Taj photo sits behind the hero. The dark wash over it is not
+   decoration: white body text needs it to stay readable over the bright
+   sky, so if the wash is ever lightened, check the contrast again. */
+.hero-photo{position:absolute;inset:0;z-index:-2;display:block}
+.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:52% 38%}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(100deg,rgba(19,16,16,.95) 0%,rgba(19,16,16,.92) 38%,rgba(19,16,16,.78) 72%,rgba(19,16,16,.66) 100%)}
+@media (max-width:899px){
+  /* A narrow screen crops a 4:3 photo hard, so framing it on the carved
+     name and the sky keeps it recognisable instead of a slab of wall.
+     Below the headline the photo fades into the flat black the rest of
+     the hero already was, which also keeps the long lede easy to read. */
+  .hero-photo img{object-position:50% 22%}
+  .hero::before{background:linear-gradient(180deg,
+    rgba(19,16,16,.70) 0%,rgba(19,16,16,.80) 24%,rgba(19,16,16,.93) 46%,
+    rgba(19,16,16,.99) 64%,#131010 78%)}
+}
+/* A shade lighter than the muted grey used elsewhere on black: over the
+   photo the backdrop is not pure black, so the usual grey falls just
+   under the 4.5:1 the body text needs. Measured, not guessed. */
+.hero .lede,.hero .trust dd{color:#bdb3b3}
 .hero .trust{border-top-color:var(--band-line)}
-.hero .trust dd{color:var(--band-muted)}
+
 .hero .eyebrow{background:var(--brand);color:#fff}
 .hero .btn-ghost{background:transparent;border-color:#4a4040;color:#fff}
 .hero .btn-ghost:hover{border-color:#fff;color:#fff}

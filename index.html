@@ -23,7 +23,7 @@
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@1,800&family=Barlow+Condensed:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@1,800&family=Barlow+Condensed:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" media="print" onload="this.media='all';this.onload=null">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@1,800&family=Barlow+Condensed:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap"></noscript>
-<link rel="stylesheet" href="styles.css?v=f1e9d754">
+<link rel="stylesheet" href="styles.css?v=935d0368">
 <!-- JSONLD:START -->
 <script type="application/ld+json">
 {
@@ -846,6 +846,15 @@
 <div id="top"></div>
 
 <section class="hero">
+  <!-- A phone gets the 760px copy (107 KB), not the desktop one: the
+       photo sits under a dark wash there and fades out below the
+       headline, so the detail would be paid for and never seen. -->
+  <picture class="hero-photo">
+    <source media="(max-width:899px)" srcset="hero/taj-760.jpg">
+    <source type="image/webp" srcset="hero/taj-1440.webp">
+    <img src="hero/taj-1440.jpg" alt="" width="1440" height="1080"
+         decoding="async">
+  </picture>
   <div class="wrap">
     <span class="eyebrow">Company meal plans · Nowshera Cantt</span>
     <h1>One lunch and one dinner, at your office every day.</h1>
