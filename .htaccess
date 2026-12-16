@@ -101,6 +101,14 @@ DirectoryIndex index.html
     Header always set Access-Control-Allow-Origin "*"
   </FilesMatch>
 
+  # --- pages are re-checked every visit -------------------------------
+  # The CSS and JS carry a ?v= code made from their contents, so they can
+  # be cached hard. The pages that point at them must not be, or a phone
+  # keeps showing an old page for an hour after every fix.
+  <FilesMatch "\.html$">
+    Header always set Cache-Control "public, max-age=0, must-revalidate"
+  </FilesMatch>
+
   # --- basic hardening --------------------------------------------------
   Header always set X-Content-Type-Options "nosniff"
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
@@ -122,7 +130,6 @@ DirectoryIndex index.html
   ExpiresByType text/javascript "access plus 7 days"
   ExpiresByType image/jpeg "access plus 30 days"
   ExpiresByType image/svg+xml "access plus 30 days"
-  ExpiresByType text/html "access plus 1 hour"
   ExpiresByType text/markdown "access plus 1 hour"
   ExpiresByType application/json "access plus 1 hour"
 </IfModule>

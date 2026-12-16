@@ -565,3 +565,41 @@ w('.well-known/mcp/server-card.json', JSON.stringify({
     'co.khurak/contact': 'khwrkco@gmail.com'
   }
 }, null, 2) + '\n');
+
+/* ============================================================
+   7. Cache busting
+   ============================================================
+   styles.css, nav.js and menu.js are cached by visitors' phones
+   for a week. Their file names never change, so a phone has no
+   way to know a new version exists and keeps showing the old
+   site for days.
+
+   So every page links to them with a short code made from the
+   file's own contents, e.g. styles.css?v=a1b2c3d4. Change the
+   file and the code changes, so the phone fetches it at once.
+   Change nothing and the code stays, so it stays cached.
+
+   This runs last, after everything else has been written.
+   ============================================================ */
+const crypto = require('crypto');
+const ASSETS = ['styles.css', 'nav.js', 'menu.js'];
+const PAGES  = ['index.html', 'about.html', 'contact.html', 'terms.html'];
+
+const stamp = {};
+ASSETS.forEach(function (a) {
+  stamp[a] = crypto.createHash('sha1').update(fs.readFileSync(path.join(ROOT, a))).digest('hex').slice(0, 8);
+});
+
+PAGES.forEach(function (page) {
+  const file = path.join(ROOT, page);
+  if (!fs.existsSync(file)) return;
+  let html = fs.readFileSync(file, 'utf8');
+  const before = html;
+  ASSETS.forEach(function (a) {
+    // matches href="styles.css", href="styles.css?v=old", src="nav.js", ...
+    const re = new RegExp('((?:href|src)=")' + a.replace('.', '\\.') + '(?:\\?v=[0-9a-f]+)?(")', 'g');
+    html = html.replace(re, '$1' + a + '?v=' + stamp[a] + '$2');
+  });
+  if (html !== before) { fs.writeFileSync(file, html); console.log('stamped', page); }
+});
+console.log('asset versions:', JSON.stringify(stamp));

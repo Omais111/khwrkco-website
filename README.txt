@@ -119,6 +119,26 @@ The folders must stay folders. If you drop their contents loose into
 public_html, nothing in them works.
 
 
+WHY A CHANGE SHOWS UP STRAIGHT AWAY NOW
+---------------------------------------
+Phones keep a copy of a website so it loads faster. That used to
+mean a change could take up to a WEEK to appear on a phone that had
+visited before.
+
+The builder now puts a short code on the end of each file name in
+the pages, like  styles.css?v=36f0fbc3  . The code is made from the
+file's own contents, so the moment you change a file the code
+changes and every phone fetches the new one at once.
+
+This is why you must run
+
+    node tools/build-agent-files.js
+
+after editing menu.js, and upload the four .html pages as well as
+menu.js. If you upload menu.js on its own, phones that visited
+before will keep showing the old menu.
+
+
 IF THE SITE BREAKS RIGHT AFTER UPLOADING
 ----------------------------------------
 It will be .htaccess. Rename it to  .htaccess-off  in the File
