@@ -15,6 +15,17 @@
    under the last one, put a comma between them, and edit it.
    ============================================================ */
 
+/* --------------------------------------------------------------
+   PHOTOS
+   Leave this as  false  until the dish photos are actually in the
+   photos folder. While it is false the cards show the Khurak Co
+   logo instead, and the website does not go looking for pictures
+   that are not there.
+   When every photo in photos/FILENAMES.txt is uploaded, change
+   false to true and upload this file again.
+   -------------------------------------------------------------- */
+var PHOTOS_UPLOADED = false;
+
 var PLANS = {
   lunch: {
     price: "PKR 12,000",
