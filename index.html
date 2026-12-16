@@ -40,7 +40,7 @@
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@1,800&family=Barlow+Condensed:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@1,800&family=Barlow+Condensed:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" media="print" onload="this.media='all';this.onload=null">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@1,800&family=Barlow+Condensed:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap"></noscript>
-<link rel="stylesheet" href="styles.css?v=ebf02e31">
+<link rel="stylesheet" href="styles.css?v=81687fdc">
 <!-- JSONLD:START -->
 <script type="application/ld+json">
 {
@@ -987,35 +987,44 @@
 
 <!-- THE VIDEO
      Our own file on our own server, not an embed, so there is no third party
-     in it at all. preload="none" means the browser fetches the poster picture
-     and nothing else: the 5 MB of video is only downloaded once somebody
-     presses play, which matters on a phone on a weak signal.
+     in it at all. It starts itself when it scrolls into view and stops when
+     it scrolls away.
+
+     It starts MUTED, and that is not a choice: no browser will begin a video
+     with sound on its own, and one that tried would simply be refused and
+     play nothing. So the film runs silently and a button offers the sound.
+
+     preload="none" holds the 5 MB back until the browser is told to play, so
+     a visitor who never reaches this section never pays for it.
      The path is VIDEO in menu.js, so the film can be swapped there. -->
 <section id="watch" data-reveal>
   <div class="wrap">
     <h2>See it for yourself</h2>
-    <p class="sec-intro">Forty seconds on what the plan is and what it costs. It has sound. Nothing downloads until you press play.</p>
+    <p class="sec-intro">Forty seconds on what the plan is and what it costs. It starts on its own — tap it for the sound.</p>
     <div class="reel" id="reel">
-      <video id="reel-video" controls playsinline preload="none" width="720" height="1280"
+      <video id="reel-video" controls playsinline muted preload="none" width="720" height="1280"
              poster="video/khurak-ad-poster.jpg"
-             aria-label="Khurak Co \u2014 what the plan is and what it costs">
+             aria-label="Khurak Co — what the plan is and what it costs">
         <source src="video/khurak-ad.mp4" type="video/mp4">
         <p class="reel-noplay">Your browser cannot play this video.
           <a href="video/khurak-ad.mp4" download>Download it instead</a>.</p>
       </video>
-      <!-- Sits on the poster so the first tap is ours and looks like the rest
-           of the site. No words on it: the poster frame already carries the
-           film's own caption, and a second line of text over the top of that
-           was two things shouting at once. It takes itself away the moment
-           the video starts. -->
-      <!-- hidden until the script turns it on: with no JavaScript it could
-           not play anything, and it would sit on top of the browser's own
-           controls, which in that case are the only way in. -->
+      <!-- Shown only where the film will NOT start by itself: a visitor who
+           has asked for less motion, a phone in data-saver mode, or a browser
+           too old to tell us the section is on screen. -->
       <button class="reel-play" type="button" id="reel-start" hidden>
         <span class="reel-ring" aria-hidden="true">
           <svg viewBox="0 0 24 24" width="32" height="32" focusable="false"><path fill="currentColor" d="M8 5.1v13.8L19.2 12z"/></svg>
         </span>
         <span class="vh">Play the video</span>
+      </button>
+      <!-- The way back to the sound. It goes once the sound is on. -->
+      <button class="reel-sound" type="button" id="reel-sound" hidden>
+        <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" focusable="false">
+          <path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4z"/>
+          <path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/>
+        </svg>
+        Tap for sound
       </button>
     </div>
     <p class="reel-foot">Urdu, with captions on screen &middot; 40 seconds</p>
@@ -1504,10 +1513,22 @@
   if (count) count.textContent = 'Showing all ' + total + ' dishes';
 
   /* ---- the video ----
-     The markup already carries the real file, so this works with JavaScript
-     switched off: the browser just shows its own player. All this adds is our
-     own play button over the poster, and the ability to point VIDEO in
-     menu.js at a different film (or at nothing, to take the section away). */
+     It plays itself when it scrolls into view and stops when it scrolls out,
+     so nobody has to press anything.
+
+     It starts muted because every browser refuses a video that tries to
+     begin with sound on its own; asking anyway gets the whole thing blocked
+     and the visitor sees a frozen frame. So it runs silent and a button
+     offers the sound. Turning the sound on also stops the looping, because
+     hearing a 40-second voiceover start again from the top is irritating.
+
+     Three kinds of visitor are left to press play themselves: anyone who has
+     asked their phone for less motion, anyone with data-saver on (5 MB they
+     did not ask for is not a kindness on a weak signal), and any browser too
+     old to tell us the section is on screen. They get the red play button.
+
+     The markup already carries the file and the browser's own controls, so
+     with JavaScript switched off this is still a working player. */
   (function () {
     var box = document.getElementById('reel');
     var vid = document.getElementById('reel-video');
@@ -1522,27 +1543,86 @@
       }
     }
     var start = document.getElementById('reel-start');
-    if (!start) return;
-    /* The markup carries controls so the player still works with no
-       JavaScript. With JavaScript, our own button is the way in, and the
-       browser's control bar would otherwise show through the poster. It
-       comes back the moment the film starts. */
+    var sound = document.getElementById('reel-sound');
+
+    /* the browser's control bar would otherwise show through the poster */
     vid.removeAttribute('controls');
-    start.hidden = false;
-    var go = function () {
+    vid.muted = true;            /* the property, not just the attribute */
+    vid.loop = true;
+
+    var started = false;
+    var showPicture = function () {
+      if (started) return;
+      started = true;
       box.className = 'reel playing';
       vid.setAttribute('controls', '');
-      if (start.parentNode) start.parentNode.removeChild(start);
+      if (start && start.parentNode) start.parentNode.removeChild(start);
     };
-    start.addEventListener('click', function () {
-      go();
-      var played = vid.play();
-      /* an older browser returns nothing here, and some refuse to play with
-         sound without a gesture it recognises; either way the native controls
-         are now exposed, so the visitor can press play themselves. */
-      if (played && played.catch) played.catch(function () {});
-    });
-    vid.addEventListener('play', go);
+    var tryPlay = function () {
+      var p = vid.play();
+      if (p && p.catch) p.catch(function () {
+        /* refused after all: hand it back to the visitor rather than leave
+           a dead frame sitting there */
+        if (start) start.hidden = false;
+        if (sound) sound.hidden = true;
+      });
+    };
+    vid.addEventListener('play', showPicture);
+
+    /* Pressing either button is a gesture the browser accepts, so from here
+       the sound is allowed. Somebody who deliberately presses play wants to
+       watch it properly, not silently. */
+    var withSound = function () {
+      vid.muted = false;
+      vid.loop = false;
+      vid.volume = 1;
+      if (sound) sound.hidden = true;
+    };
+    if (sound) {
+      sound.addEventListener('click', function () {
+        withSound();
+        if (vid.paused) tryPlay();
+      });
+    }
+
+    var conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+    var thrifty = !!(conn && conn.saveData);
+    var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (!window.IntersectionObserver || thrifty || calm) {
+      if (start) {
+        start.hidden = false;
+        start.addEventListener('click', function () { withSound(); showPicture(); tryPlay(); });
+      }
+      return;
+    }
+
+    /* fetch it a little before it is needed, so it starts without a stall */
+    new IntersectionObserver(function (rows, self) {
+      if (rows[0].isIntersecting) { vid.preload = 'auto'; self.disconnect(); }
+    }, { rootMargin: '400px 0px' }).observe(box);
+
+    /* whether the visitor stopped it themselves: a pause while the video is
+       on screen is theirs, a pause we cause as it leaves is not */
+    var theirs = false, onScreen = false;
+    vid.addEventListener('pause', function () { if (onScreen) theirs = true; });
+    vid.addEventListener('play', function () { theirs = false; });
+
+    new IntersectionObserver(function (rows) {
+      rows.forEach(function (row) {
+        onScreen = row.isIntersecting && row.intersectionRatio >= 0.45;
+        if (onScreen) {
+          if (!theirs && vid.paused) {
+            tryPlay();
+            if (sound && vid.muted) sound.hidden = false;
+          }
+        } else if (!vid.paused) {
+          var was = theirs;
+          vid.pause();
+          theirs = was;        /* leaving the screen is not their decision */
+        }
+      });
+    }, { threshold: [0, 0.45, 0.75] }).observe(box);
   })();
 
   /* ---- the three hero numbers count up once, on load ----

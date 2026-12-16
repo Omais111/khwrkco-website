@@ -271,10 +271,24 @@ To put up a new film:
 To take the section off the page entirely, set it to "" (nothing between
 the quotes).
 
-A note on size: the film on the site is about 5 MB. It is not downloaded
-at all until somebody presses play, so it costs a visitor nothing to have
-it there. Keep a new one under about 10 MB all the same, or people on a
-weak signal will give up waiting.
+HOW IT PLAYS
+The film starts on its own when somebody scrolls down to it, and stops
+when they scroll past. It starts SILENT, and that is not a choice we
+made: no phone or computer will let a website start a video with sound
+by itself. A "Tap for sound" button sits in the corner of the picture,
+and one tap turns the sound on.
+
+While it is silent it loops. The moment somebody turns the sound on, it
+stops looping, so a voice does not start again from the beginning.
+
+Three kinds of visitor get a red play button instead, and the film waits
+for them: anyone whose phone is in data-saver mode, anyone who has asked
+their phone to reduce motion, and anyone on a very old browser.
+
+A note on size: the film is about 5 MB, and it is downloaded when
+somebody reaches that part of the page -- not when the page opens. So
+reading the rest of the site costs nothing. Keep a new one under about
+10 MB all the same, or people on a weak signal will give up waiting.
 
 
 TURNING THE OFFER POP-UP OFF

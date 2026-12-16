@@ -37,7 +37,7 @@ Plain terms for the meal plan, whether you are one person or a company. Anything
 ## Privacy
 
 - This website sets no cookies, runs no analytics and no advertising.
-- The video on the home page is our own file on our own server. There is no YouTube, no Instagram and no other company involved in playing it, so watching it tells nobody but us. The video itself is not downloaded until you press play.
+- The video on the home page is our own file on our own server. There is no YouTube, no Instagram and no other company involved in playing it, so watching it tells nobody but us. It starts by itself, without sound, when you scroll down to it, and stops when you scroll past; it is downloaded at that point and not before, so reading the rest of the page costs you nothing. If your phone is in data-saver mode, or you have asked it to reduce motion, it waits for you to press play instead.
 - The order form does not send anything to a server. What you type stays in your own browser; the last step turns it into a WhatsApp or email message that you send, so you can see exactly what is going and to whom. A copy of your last order is kept in your own browser so you can find the reference again — clearing your browser data removes it.
 - Once you send us an order we hold what it contains — your name, phone number, delivery address and any note about allergies — for as long as the plan runs, so we can cook and deliver it. We do not sell it or pass it to anyone outside the kitchen and the delivery rider.
 - What we hold is what you send us: a name (your own or a company&rsquo;s), a contact number, a delivery address and how many people. We use it to cook and deliver your order and to bill you.
