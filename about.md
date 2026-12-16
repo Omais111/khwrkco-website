@@ -24,7 +24,7 @@ Any customer can walk into the kitchen during cooking hours and look. We would r
 
 ## Who we cook for
 
-Anyone in Nowshera Cantt and the areas around it who would rather not cook twice a day: NMC students and hostelites, people on long shifts, new mothers, families taking a month off the kitchen, and offices feeding a whole floor. The plan is sold per person per month, with no minimum — one person can take it on the same terms as a company of forty. A company pays on one invoice; an individual pays for themselves. Vegetarian-only, no-beef and milder portions are set per person at sign-up.
+Students first. Nowshera is a student town, and the plan goes to Nowshera Medical College (NMC), Northern University, Government Degree College and Government Postgraduate College — hostelites and day scholars alike, including roommates who split one delivery. Then everyone else who would rather not cook twice a day: people on long shifts, new mothers, families taking a month off the kitchen, and offices feeding a whole floor. The plan is sold per person per month, with no minimum — one person can take it on the same terms as a company of forty. A company pays on one invoice; an individual pays for themselves. Vegetarian-only, no-beef and milder portions are set per person at sign-up.
 
 ---
 

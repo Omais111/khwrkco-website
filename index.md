@@ -1,20 +1,26 @@
 # Khurak Co — daily lunch and dinner in Nowshera Cantt
 
 Khurak Co delivers a daily lunch and dinner plan in Nowshera Cantt, Khyber
-Pakhtunkhwa, Pakistan — to offices, hostels and homes. NMC students and
-hostelites, people working long shifts, new mothers, families and companies.
+Pakhtunkhwa, Pakistan — to student hostels, offices and homes. Students are
+the main audience: Nowshera Medical College (NMC), Northern University
+Nowshera, Government Degree College Nowshera and Government Postgraduate
+College Nowshera. Also people on long shifts, new mothers, families and
+companies.
 14 dishes on a fixed seven-day rotation, cooked the same morning, delivered in
 sealed containers. One person is enough to start; there is no minimum.
 Eighteen years in the food business in Nowshera.
 
 ## Who the plan is for
 
-- NMC students and hostelites
-- People working long shifts
+- Students at Nowshera Medical College (NMC)
+- Students at Northern University, Nowshera campus
+- Students at Government Degree College Nowshera
+- Students at Government Postgraduate College Nowshera
+- Hostelites and day scholars, including roommates sharing one delivery
+- People working long shifts and night duty
 - New mothers
 - Anyone living away from home
 - Offices and companies
-- Families who want a month off the kitchen
 
 - Phone: [+92 323 3338936](tel:+923233338936)
 - WhatsApp: <https://wa.me/923233338936>
@@ -214,7 +220,7 @@ container inside a covered crate. Customers can visit during cooking hours.
 
 ## Nowshera
 
-Khurak Co has cooked in Nowshera since 2007, from the years when no one
+Khurak Co has cooked in Nowshera since 2008, from the years when no one
 else was doing it here. The kitchen, the brands and the offices, hostels
 and houses we deliver to are all in Nowshera Cantt and the areas around it.
 
@@ -232,9 +238,9 @@ Give us a day's notice and we adjust the next day's delivery. The month is settl
 
 Every dish lists what it contains on this page. For a specific allergy, speak to us before starting so we can tell you honestly whether we can keep that person safe in our kitchen.
 
-**Can we try it before committing to a month?**
+**Can I try it before paying for a whole month?**
 
-Yes. We can run a few days first so you can judge the food before paying for a month. Call us and we will set a daily rate.
+Yes — and you should. Run it a few days first and judge the food yourself before any month is paid for. Call us and we will set a daily rate.
 
 **How do we place the order?**
 

@@ -104,7 +104,7 @@ nav a:hover{color:var(--ink)}
 /* A shade lighter than the muted grey used elsewhere on black: over the
    photo the backdrop is not pure black, so the usual grey falls just
    under the 4.5:1 the body text needs. Measured, not guessed. */
-.hero .lede,.hero .trust dd{color:#bdb3b3}
+.hero .lede,.hero .trust dd{color:#ded6d6}
 .hero .trust{border-top-color:var(--band-line)}
 
 .hero .eyebrow{background:var(--brand);color:#fff}
@@ -879,3 +879,229 @@ header[data-nav="open"] .nav-toggle span:nth-child(3){transform:translateY(-7px)
   font-family:var(--font-display);font-size:1rem;font-weight:700;
   text-transform:uppercase;letter-spacing:.03em;text-decoration:none}
 .bot-cta:hover{background:var(--brand-deep);color:#fff}
+
+/* ======================================================================
+   HERO: TWO COLUMNS
+   The copy used to sit in the left half and the right half was bare
+   photo — about 540px of nothing on a 1440px screen, which is what read
+   as lopsided. The offer card fills it and does the selling at the same
+   time. On a phone the card drops under the buttons.
+   ====================================================================== */
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(300px,380px);
+  gap:48px;align-items:center}
+.hero-copy{min-width:0}
+.hero-copy h1{max-width:21ch}
+/* Two sentences, so on a wide screen each gets its own line rather than
+   breaking at "DAY. ZERO". The space before the <br> is what keeps them
+   apart on a phone, where the break itself is off. */
+.h1-br{display:none}
+@media (min-width:1041px){.h1-br{display:inline}}
+.hero-copy .lede{max-width:48ch}
+
+/* "For <the place that changes>". The box is as tall as one line and the
+   names are stacked in it, so nothing below moves while they swap. */
+.hero-for{margin:16px 0 0;font-family:var(--font-display);font-weight:700;
+  font-size:clamp(1.1rem,2.1vw,1.45rem);text-transform:uppercase;
+  letter-spacing:.03em;color:var(--band-muted);line-height:1.2}
+
+/* A green dot that breathes, so the eyebrow reads as "open now". */
+.live-dot{display:inline-block;width:8px;height:8px;border-radius:50%;
+  background:#7ae0a3;margin-right:7px;vertical-align:1px;
+  box-shadow:0 0 0 0 rgba(122,224,163,.75);animation:pulse 2.2s infinite}
+
+/* The word that changes: lunch / dinner / khana. Each is laid on top of
+   the others in the same box, so nothing reflows while they swap. */
+/* Brand red is too dark to read at speed over a night photo; this is the
+   same red lightened, the one the dark theme already uses. */
+.hl-swap{display:inline-grid;vertical-align:bottom;color:#ff6a60;
+  text-shadow:0 2px 18px rgba(0,0,0,.5)}
+.hl-swap > span{grid-area:1/1;opacity:0;white-space:nowrap;
+  animation:wordswap 16.8s infinite}
+.hl-swap > span:nth-child(2){animation-delay:2.4s}
+.hl-swap > span:nth-child(3){animation-delay:4.8s}
+.hl-swap > span:nth-child(4){animation-delay:7.2s}
+.hl-swap > span:nth-child(5){animation-delay:9.6s}
+.hl-swap > span:nth-child(6){animation-delay:12s}
+.hl-swap > span:nth-child(7){animation-delay:14.4s}
+/* Seven words, 2.4s apart, over 16.8s — so one word's slot is 14.28%.
+   The handover is deliberately tight: a word holds at full opacity from
+   0.15s to 2.25s after its own delay and is gone at 2.4s, exactly as the
+   next one starts. Overlap for longer and the two words, which share one
+   grid cell, print on top of each other and smear; leave a gap and the line
+   goes blank, which is what read as a glitch. 0.15s each way is neither. */
+@keyframes wordswap{
+  0%{opacity:0;transform:translateY(.3em)}
+  0.9%,13.4%{opacity:1;transform:none}
+  14.28%,100%{opacity:0;transform:translateY(-.28em)}
+}
+
+/* --- the offer card --------------------------------------------------- */
+.hero-offer{position:relative;padding:26px 24px 22px;border-radius:18px;
+  background:rgba(22,18,18,.82);border:1px solid rgba(255,255,255,.14);
+  backdrop-filter:blur(14px) saturate(130%);
+  box-shadow:0 26px 60px rgba(0,0,0,.45);
+  animation:cardIn .7s cubic-bezier(.22,.8,.3,1) .3s both}
+@keyframes cardIn{from{opacity:0;transform:translateY(26px) scale(.97)}to{opacity:1;transform:none}}
+/* a slow red glow behind the card, so the eye lands there second */
+.hero-offer::before{content:"";position:absolute;inset:-2px;border-radius:20px;z-index:-1;
+  background:radial-gradient(60% 60% at 70% 0%,rgba(184,29,34,.75),transparent 70%);
+  animation:glow 5s ease-in-out infinite alternate}
+@keyframes glow{from{opacity:.45}to{opacity:1}}
+.ho-flag{display:inline-block;padding:5px 12px;border-radius:4px;background:var(--brand);
+  color:#fff;font-family:var(--font-display);font-size:.92rem;font-weight:700;
+  text-transform:uppercase;letter-spacing:.07em}
+.ho-lead{margin:14px 0 0;color:#e7dcdc;font-size:1rem;line-height:1.4}
+.ho-lead em{font-style:normal;color:#fff;font-weight:600}
+.ho-price{margin:9px 0 0;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.ho-price s{color:#9b8d8d;font-size:1.15rem;text-decoration-thickness:2px}
+.ho-price strong{font-family:var(--font-display);font-size:2.9rem;font-weight:800;
+  line-height:1;color:#fff;font-variant-numeric:tabular-nums;letter-spacing:.01em}
+.ho-save{margin:10px 0 0;font-size:.95rem;color:#e7dcdc}
+.ho-save b{color:#7ae0a3}
+.ho-list{list-style:none;padding:0;margin:16px 0 0;display:flex;flex-direction:column;gap:7px}
+.ho-list li{position:relative;padding-left:21px;font-size:.9rem;color:#bdb3b3;line-height:1.4}
+.ho-list li::before{content:"";position:absolute;left:0;top:.42em;width:9px;height:9px;
+  border-radius:50%;border:2px solid var(--brand)}
+.hero-offer .btn{width:100%;justify-content:center;margin-top:18px;min-height:52px}
+.ho-fine{margin:12px 0 0;font-size:.78rem;line-height:1.45;color:#9b8d8d}
+/* 12.5px is too small to read on a phone held at arm's length, and the card
+   has the room there, so the fine print grows rather than shrinks. */
+@media (max-width:1040px){.ho-fine{font-size:.85rem}}
+
+/* A light sweep across the primary buttons, every few seconds. */
+.btn-shine{position:relative;overflow:hidden;isolation:isolate}
+.btn-shine::after{content:"";position:absolute;top:-60%;left:-70%;width:42%;height:220%;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.4),transparent);
+  transform:skewX(-18deg);animation:shine 4.2s ease-in-out infinite}
+@keyframes shine{0%,58%{left:-70%}85%,100%{left:130%}}
+
+@media (max-width:1040px){
+  .hero-grid{grid-template-columns:1fr;gap:30px}
+  .hero-copy h1,.hero-copy .lede{max-width:none}
+  .hero-offer{max-width:460px}
+}
+@media (max-width:560px){
+  .hero-offer{padding:20px 18px 18px;border-radius:15px}
+  .ho-price strong{font-size:2.4rem}
+  .hero-grid{gap:24px}
+}
+@media (prefers-reduced-motion:reduce){
+  .live-dot,.hero-offer,.hero-offer::before,.btn-shine::after{animation:none}
+  .hl-swap > span{animation:none;opacity:0}
+  .hl-swap > span:first-child{opacity:1}
+}
+
+/* ======================================================================
+   THE OFFER POP-UP
+   Every class is "offerpop", not "offer": .offer is already the
+   first-month note in the plan card, and reusing it made that paragraph
+   a full-screen overlay.
+   Shows once a week per visitor, never on the order page. The page behind
+   it is frozen while it is open so a phone cannot scroll underneath.
+   ====================================================================== */
+html.offerpop-open,html.offerpop-open body{overflow:hidden}
+.offerpop{position:fixed;inset:0;z-index:70;display:flex;align-items:center;
+  justify-content:center;padding:18px}
+.offerpop-back{position:absolute;inset:0;background:rgba(10,7,7,.72);
+  backdrop-filter:blur(3px);opacity:0;transition:opacity .26s ease}
+.offerpop.in .offerpop-back{opacity:1}
+.offerpop-card{position:relative;width:min(420px,100%);max-height:calc(100dvh - 36px);
+  overflow-y:auto;padding:30px 26px 24px;border-radius:20px;text-align:center;
+  background:var(--surface);border:1px solid var(--line);
+  box-shadow:0 30px 80px rgba(0,0,0,.5);
+  opacity:0;transform:translateY(26px) scale(.96);
+  transition:opacity .3s ease,transform .34s cubic-bezier(.22,.8,.3,1)}
+.offerpop.in .offerpop-card{opacity:1;transform:none}
+/* a red wash behind the top of the card, so the eye starts at the price */
+.offerpop-card::before{content:"";position:absolute;left:0;right:0;top:0;height:160px;
+  border-radius:20px 20px 0 0;pointer-events:none;
+  background:linear-gradient(180deg,var(--brand-soft),transparent)}
+.offerpop-card > *{position:relative}
+.offerpop-x{position:absolute;top:8px;right:8px;width:40px;height:40px;z-index:2;
+  border:0;background:none;cursor:pointer;border-radius:50%;
+  font-size:1.6rem;line-height:1;color:var(--muted)}
+.offerpop-x:hover{background:var(--line);color:var(--ink)}
+.offerpop-flag{display:inline-block;padding:5px 13px;border-radius:4px;
+  background:var(--brand);color:#fff;font-family:var(--font-display);
+  font-size:.9rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em}
+.offerpop-card h2{margin:16px 0 0;font-size:1.5rem;line-height:1.15;color:var(--muted)}
+.offerpop-card h2 span{display:block;margin-top:4px;font-size:3.1rem;color:var(--brand);
+  font-variant-numeric:tabular-nums;letter-spacing:.01em;
+  animation:pricePop .5s cubic-bezier(.22,1.4,.4,1) .3s both}
+@keyframes pricePop{from{opacity:0;transform:scale(.72)}to{opacity:1;transform:none}}
+.offerpop-was{margin:8px 0 0;font-size:.95rem;color:var(--muted)}
+.offerpop-was s{text-decoration-thickness:2px}
+.offerpop-was b{color:#17864c;font-weight:700}
+.offerpop-say{margin:14px 0 0;font-size:.97rem;line-height:1.55;color:var(--ink)}
+.offerpop-say em{font-style:normal;font-weight:700}
+.offerpop-say b{color:var(--brand)}
+.offerpop-list{list-style:none;padding:0;margin:16px 0 0;text-align:left;
+  display:flex;flex-direction:column;gap:8px}
+.offerpop-list li{position:relative;padding-left:24px;font-size:.92rem;
+  line-height:1.4;color:var(--muted)}
+.offerpop-list li::before{content:"\2713";position:absolute;left:0;top:-1px;
+  color:var(--brand);font-weight:700}
+.offerpop-card .btn-primary{display:flex;width:100%;justify-content:center;
+  margin-top:20px;min-height:54px;font-size:1.2rem}
+.offerpop-no{display:block;width:100%;margin-top:10px;padding:11px 8px;min-height:44px;
+  border:0;background:none;cursor:pointer;font-family:inherit;font-size:.9rem;
+  color:var(--muted);text-decoration:underline;text-underline-offset:3px}
+.offerpop-no:hover{color:var(--ink)}
+@media (max-width:420px){
+  .offerpop-card{padding:26px 18px 20px}
+  .offerpop-card h2 span{font-size:2.6rem}
+}
+@media (prefers-reduced-motion:reduce){
+  .offerpop-back,.offerpop-card,.offerpop-card h2 span{transition:none;animation:none;
+    opacity:1;transform:none}
+}
+
+/* A link inside a sentence: vertical padding on an inline element widens the
+   area a thumb can hit without changing the line box, so the paragraph is
+   laid out exactly as it was before. */
+.steps p a,#faq details p a,.sec-intro a,.page p a{padding:9px 0;margin:-9px 0}
+
+/* ======================================================================
+   THE CAMPUSES (#who)
+   Named, because a student should find their own college on the page.
+   ====================================================================== */
+.campus{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:12px;
+  grid-template-columns:repeat(auto-fit,minmax(215px,1fr))}
+.campus li{position:relative;overflow:hidden;padding:16px 18px;border-radius:var(--radius);
+  background:var(--surface);border:1px solid var(--line);
+  transition:border-color .22s ease,transform .22s cubic-bezier(.22,.8,.3,1),box-shadow .22s ease}
+.campus li:hover{border-color:var(--brand);transform:translateY(-3px);
+  box-shadow:0 12px 28px rgba(0,0,0,.09)}
+/* a red edge that slides in on hover, so the row feels alive */
+.campus li::after{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;
+  background:var(--brand);transform:translateX(-3px);transition:transform .22s ease}
+.campus li:hover::after{transform:none}
+.campus b{display:block;font-family:var(--font-display);font-size:1.25rem;
+  font-weight:800;text-transform:uppercase;letter-spacing:.01em;color:var(--ink);line-height:1.1}
+.campus span{display:block;margin-top:5px;font-size:.87rem;color:var(--muted)}
+.campus-note{margin:16px 0 0;font-size:.95rem;line-height:1.6;color:var(--muted)}
+@media (max-width:560px){
+  .campus{grid-template-columns:1fr 1fr;gap:10px}
+  .campus li{padding:13px 12px}
+  .campus b{font-size:1.05rem}
+  .campus span{font-size:.85rem}
+}
+
+/* ======================================================================
+   STAGGER
+   Set by the script on the cards inside a revealing section. The delay
+   comes from --stagger so the CSS does not need to know how many there
+   are. Everything here is additive: with no JavaScript nothing is hidden.
+   ====================================================================== */
+.js-reveal [data-reveal] .stagger{opacity:0;transform:translateY(14px)}
+.js-reveal [data-reveal].in .stagger{opacity:1;transform:none;
+  transition:opacity .5s ease var(--stagger,0ms),
+             transform .5s cubic-bezier(.22,.8,.3,1) var(--stagger,0ms)}
+
+/* The hero numbers are counting while this runs, so they get fixed width
+   and do not shove the words under them sideways. */
+.trust dt{font-variant-numeric:tabular-nums}
+
+@media (prefers-reduced-motion:reduce){
+  .js-reveal [data-reveal] .stagger{opacity:1;transform:none;transition:none}
+}

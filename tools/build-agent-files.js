@@ -93,8 +93,11 @@ w('llms.txt',
 `# Khurak Co
 
 > Khurak Co delivers a daily lunch and dinner plan in Nowshera Cantt, Khyber
-> Pakhtunkhwa, Pakistan, to offices, hostels and homes alike: NMC students and
-> hostelites, people on long shifts, new mothers, families and companies.
+> Pakhtunkhwa, Pakistan, to student hostels, offices and homes alike. Nowshera
+> is a student town and students are the main audience: Nowshera Medical
+> College (NMC), Northern University Nowshera, Government Degree College
+> Nowshera and Government Postgraduate College Nowshera, hostelites and day
+> scholars. Also people on long shifts, new mothers, families and companies.
 > Priced per person per month, with no minimum — one person can take a plan on
 > the same terms as a company. ${MENU.length} dishes on a fixed seven-day rotation, cooked the same
 > morning and delivered in sealed containers. The same kitchen has been in the
@@ -179,20 +182,26 @@ w('index.md',
 `# Khurak Co — daily lunch and dinner in Nowshera Cantt
 
 Khurak Co delivers a daily lunch and dinner plan in Nowshera Cantt, Khyber
-Pakhtunkhwa, Pakistan — to offices, hostels and homes. NMC students and
-hostelites, people working long shifts, new mothers, families and companies.
+Pakhtunkhwa, Pakistan — to student hostels, offices and homes. Students are
+the main audience: Nowshera Medical College (NMC), Northern University
+Nowshera, Government Degree College Nowshera and Government Postgraduate
+College Nowshera. Also people on long shifts, new mothers, families and
+companies.
 ${MENU.length} dishes on a fixed seven-day rotation, cooked the same morning, delivered in
 sealed containers. One person is enough to start; there is no minimum.
 Eighteen years in the food business in Nowshera.
 
 ## Who the plan is for
 
-- NMC students and hostelites
-- People working long shifts
+- Students at Nowshera Medical College (NMC)
+- Students at Northern University, Nowshera campus
+- Students at Government Degree College Nowshera
+- Students at Government Postgraduate College Nowshera
+- Hostelites and day scholars, including roommates sharing one delivery
+- People working long shifts and night duty
 - New mothers
 - Anyone living away from home
 - Offices and companies
-- Families who want a month off the kitchen
 
 - Phone: [+92 323 3338936](tel:+923233338936)
 - WhatsApp: <https://wa.me/923233338936>
@@ -260,7 +269,7 @@ container inside a covered crate. Customers can visit during cooking hours.
 
 ## Nowshera
 
-Khurak Co has cooked in Nowshera since 2007, from the years when no one
+Khurak Co has cooked in Nowshera since 2008, from the years when no one
 else was doing it here. The kitchen, the brands and the offices, hostels
 and houses we deliver to are all in Nowshera Cantt and the areas around it.
 
@@ -376,8 +385,8 @@ const graph = [
     telephone: '+92-323-3338936',
     foundingDate: '2008',
     ...(SAME_AS.length ? { sameAs: SAME_AS } : {}),
-    slogan: 'Eighteen years cooking in Nowshera. Now at your door.',
-    description: 'Khurak Co delivers a daily lunch and dinner meal plan in Nowshera Cantt, Khyber Pakhtunkhwa, to students, hostelites, working people, new mothers, families and companies. No minimum: one person can take a plan.',
+    slogan: 'Two hot meals a day. Zero cooking.',
+    description: 'Khurak Co delivers a daily lunch and dinner meal plan in Nowshera Cantt, Khyber Pakhtunkhwa, mainly to students at Nowshera Medical College, Northern University, Government Degree College and Government Postgraduate College, and to hostelites, working people, new mothers, families and companies. No minimum: one person can take a plan.',
     address: address,
     areaServed: { '@type': 'City', name: 'Nowshera Cantt', containedInPlace: { '@type': 'AdministrativeArea', name: 'Khyber Pakhtunkhwa' } },
     contactPoint: [{
@@ -439,8 +448,10 @@ const graph = [
     provider: { '@id': `${SITE}/#org` },
     areaServed: { '@type': 'City', name: 'Nowshera Cantt' },
     audience: [
-      { '@type': 'Audience', name: 'Students and hostelites in Nowshera Cantt, including NMC' },
-      { '@type': 'Audience', name: 'Working people, new mothers and families in Nowshera Cantt' },
+      { '@type': 'EducationalAudience', educationalRole: 'student',
+        name: 'Students at Nowshera Medical College (NMC), Northern University Nowshera, Government Degree College Nowshera and Government Postgraduate College Nowshera' },
+      { '@type': 'Audience', name: 'Hostelites and day scholars living away from home in Nowshera Cantt' },
+      { '@type': 'Audience', name: 'Working people on long shifts, new mothers and families in Nowshera Cantt' },
       { '@type': 'BusinessAudience', name: 'Companies and offices in Nowshera Cantt' }
     ],
     hasOfferCatalog: {
@@ -516,7 +527,7 @@ const mcpData = {
   generated: today,
   business: {
     name: 'Khurak Co',
-    description: 'Daily lunch and dinner meal plans delivered in Nowshera Cantt, Khyber Pakhtunkhwa, Pakistan, to students, hostelites, working people, new mothers, families and companies. No minimum number of people.',
+    description: 'Daily lunch and dinner meal plans delivered in Nowshera Cantt, Khyber Pakhtunkhwa, Pakistan, mainly to students of the four campuses in Nowshera, and to hostelites, working people, new mothers, families and companies. No minimum number of people.',
     url: SITE + '/',
     founded: '2008',
     sisterBrands: ['HFC Nowshera (Hot Fried Chicks)', 'Leaguer Cafe (est. 2019)']
@@ -617,7 +628,7 @@ w('.well-known/mcp/server-card.json', JSON.stringify({
    This runs last, after everything else has been written.
    ============================================================ */
 const crypto = require('crypto');
-const ASSETS = ['styles.css', 'nav.js', 'menu.js', 'app.js', 'order.js'];
+const ASSETS = ['styles.css', 'nav.js', 'menu.js', 'app.js', 'order.js', 'offer.js'];
 const PAGES  = ['index.html', 'about.html', 'contact.html', 'terms.html', 'order.html'];
 
 const stamp = {};

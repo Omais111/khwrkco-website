@@ -12,7 +12,7 @@ You can [order on the website](/order) in four short steps, or do the whole thin
 
 ## Getting a quote
 
-Send us three things and we come back the same day with a rate and a delivery window: how many people, which plan, and the address — an office, a hostel room or a house. One person is enough.
+Send us three things and we come back the same day with a rate and a delivery window: how many people, which plan, and the address — a hostel block and room number, an office floor or a house. One person is enough. We deliver to Nowshera Medical College, Northern University, Government Degree College and Government Postgraduate College, and to everywhere else in the Cantt.
 
 ## Delivery windows
 

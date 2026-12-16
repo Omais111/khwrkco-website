@@ -45,6 +45,11 @@
 
   function build(bodyHTML, actionHTML) {
     if (sheet || document.querySelector('.a2hs')) return;
+    /* Never two panels at once. The first-month pop-up is the thing we most
+       want read; if it is still on screen, wait and offer the home screen
+       after it has gone. */
+    if (document.querySelector('.offerpop')) { setTimeout(function () {
+      build(bodyHTML, actionHTML); }, 4000); return; }
     sheet = document.createElement('div');
     sheet.className = 'a2hs';
     sheet.setAttribute('role', 'dialog');
@@ -99,7 +104,7 @@
       );
     };
     var onScroll = function () {
-      if (window.scrollY > 600) { show(); window.removeEventListener('scroll', onScroll); }
+      if (window.scrollY > 900) { show(); window.removeEventListener('scroll', onScroll); }
     };
     window.addEventListener('scroll', onScroll, { passive: true });
     setTimeout(show, 25000);

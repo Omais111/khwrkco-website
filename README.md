@@ -12,6 +12,11 @@ THE PAGES
   nav.js            The menu button on phones. Every page shares it.
   order.js          The order form's workings. Only order.html uses it.
   app.js            Add to Home Screen. Every page loads it.
+  offer.js          The first-month offer pop-up that appears a couple
+                    of seconds after the home page opens. It reads the
+                    prices out of menu.js, so changing them there
+                    changes the pop-up too. It shows once a week per
+                    visitor and never on the order page.
   sw.js             Keeps the site working with a weak signal.
   manifest.webmanifest  The app name and icon when it is on a home screen.
   app-icons/        The app icon, four sizes. Made from logo-mark.svg.
@@ -238,6 +243,34 @@ it arrives complete and tidy, with the amount already worked out, instead
 of you asking four questions to get it.
 
 Nothing is stored anywhere except on the customer's own phone.
+
+
+TURNING THE OFFER POP-UP OFF
+----------------------------
+When the first-month offer ends, delete this one line from the bottom
+of index.html, about.html, contact.html and terms.html, and the pop-up
+stops appearing:
+
+    <script src="offer.js" defer></script>
+
+(The version stamp after offer.js changes every time the builder runs,
+so look for the file name, not the whole line.) Leave the file itself
+alone — put the line back and the pop-up returns.
+
+While it is running, the wording and the prices come from menu.js:
+whatever PKR figures are in PLANS.full are the ones the pop-up shows.
+
+
+THE STUDENT SECTIONS
+--------------------
+"Students first. Everyone else too." on the home page names four
+campuses by hand: Nowshera Medical College, Northern University,
+Government Degree College and Government Postgraduate College. They
+are plain text in index.html, in the list with class "campus". If you
+start delivering to another campus, copy one of those four lines and
+change the two pieces of text in it. The same four names also appear
+in about.html, contact.html and in the files the builder writes, so
+run the builder afterwards.
 
 
 ADD TO HOME SCREEN

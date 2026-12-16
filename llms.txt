@@ -1,8 +1,11 @@
 # Khurak Co
 
 > Khurak Co delivers a daily lunch and dinner plan in Nowshera Cantt, Khyber
-> Pakhtunkhwa, Pakistan, to offices, hostels and homes alike: NMC students and
-> hostelites, people on long shifts, new mothers, families and companies.
+> Pakhtunkhwa, Pakistan, to student hostels, offices and homes alike. Nowshera
+> is a student town and students are the main audience: Nowshera Medical
+> College (NMC), Northern University Nowshera, Government Degree College
+> Nowshera and Government Postgraduate College Nowshera, hostelites and day
+> scholars. Also people on long shifts, new mothers, families and companies.
 > Priced per person per month, with no minimum — one person can take a plan on
 > the same terms as a company. 14 dishes on a fixed seven-day rotation, cooked the same
 > morning and delivered in sealed containers. The same kitchen has been in the
