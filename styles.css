@@ -448,3 +448,17 @@ header[data-nav="open"] .nav-toggle span:nth-child(3){transform:translateY(-7px)
   .day-card header{font-size:1.2rem;padding:8px 14px;letter-spacing:.02em}
   .day-card .slot{padding:12px 14px}
 }
+
+/* --- the quick-answers panel on a phone ----------------------------- */
+@media (max-width:560px){
+  /* the suggestions scroll sideways in one row, so the conversation
+     keeps the space instead of eleven buttons filling the panel */
+  .bot-chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;
+    -webkit-overflow-scrolling:touch;padding:10px 12px}
+  .bot-chips::-webkit-scrollbar{display:none}
+  .bot-chips button{flex:0 0 auto;white-space:nowrap;min-height:40px}
+  .bot-log{min-height:180px}
+  .bot-head{padding:11px 14px}
+  .bot-head b{font-size:1.1rem}
+  .bot{max-height:calc(100dvh - 160px)}
+}

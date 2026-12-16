@@ -1292,6 +1292,7 @@
   var dishes = window.MENU || [];
   var plans = window.PLANS || {};
   var WA = 'https://wa.me/923233338936';
+  var todayName = new Date().toLocaleDateString('en-US', { weekday: 'long' });
   var esc = function (t) {
     return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   };
@@ -1313,7 +1314,6 @@
   /* ---------- week carousel ---------- */
   var track = document.getElementById('week-track');
   if (track && days.length) {
-    var todayName = new Date().toLocaleDateString('en-US', { weekday: 'long' });
     track.innerHTML = days.map(function (day) {
       var slot = function (name) {
         var d = meal(day, name);
@@ -1396,6 +1396,19 @@
         return '<li><b>' + esc(d.slice(0, 3)) + '</b> — ' + esc(l ? l.name : '—') + ' / ' + esc(n ? n.name : '—') + '</li>';
       }).join('') + '</ul>';
     },
+    day: function (text) {
+      var name = dayFromText(text);
+      if (!name) return answers.menu();
+      var l = meal(name, 'lunch'), n = meal(name, 'dinner');
+      var out = '<b>' + esc(name) + '</b>';
+      if (name === todayName) out += ' — today';
+      out += ':<ul>';
+      if (l) out += '<li><b>Lunch</b> — ' + esc(l.name) + ' (' + esc(l.portion) + ')</li>';
+      if (n) out += '<li><b>Dinner</b> — ' + esc(n.name) + ' (' + esc(n.portion) + ')</li>';
+      out += '</ul>';
+      if (l || n) out += '<br>Ask me about any dish by name and I will give you the ingredients.';
+      return out;
+    },
     veg: function () {
       var v = dishes.filter(function (d) { return d.type === 'veg'; });
       return v.length + ' of the ' + dishes.length + ' dishes are vegetarian. Staff can be set to vegetarian only when you sign up:<ul>' +
@@ -1404,13 +1417,14 @@
     allergy: function () {
       return 'Every dish lists what it contains on this page — gluten, dairy, egg and soy. ' +
         dishes.filter(function (d) { return /^none$/i.test(d.contains); }).length +
-        ' dishes have no listed allergens at all.<br><br>For a specific allergy, talk to us before starting. ' +
-        'We will tell you honestly whether we can keep that person safe in our kitchen, rather than guess.<br><br>' +
+        ' dishes have no listed allergens at all.<br><br>Our kitchen is <b>not allergen-free</b>: gluten, dairy, egg and soy are handled every day, so traces cannot be ruled out. ' +
+        'For a specific allergy, talk to us before starting. We will tell you honestly whether we can keep that person safe in our kitchen, rather than guess.<br><br>' +
         waLink('Assalam o Alaikum, I need to ask about an allergy for our staff.', 'Ask about an allergy');
     },
     delivery: function () {
       return 'We deliver across <b>Nowshera Cantt</b> and the areas around it. Two windows a day:<ul>' +
-        '<li><b>Lunch</b> — 12:30 pm to 2:30 pm</li><li><b>Dinner</b> — 7:00 pm to 9:30 pm</li></ul><br>' +
+        '<li><b>Lunch</b> — 12:30 pm to 2:30 pm</li><li><b>Dinner</b> — 7:00 pm to 9:30 pm</li></ul>' +
+        'Everything goes to one address per plan, and is left with your reception or security desk if nobody is free.<br><br>' +
         'If your office sits a little outside, call us — we usually find a way.';
     },
     order: function () {
@@ -1425,38 +1439,148 @@
     },
     pay: function () {
       return 'Monthly in advance, by bank transfer or Easypaisa, against an invoice to the company. ' +
-        'The invoice goes out before the month starts. Headcount changes need a day\\u2019s notice and the month is settled on what was actually delivered.';
+        'The invoice goes out before the month starts, and the month is settled on the headcount we actually delivered.';
+    },
+    headcount: function () {
+      return 'Headcount is not fixed for the month:<ul>' +
+        '<li>Tell us <b>a day in advance</b> and the change starts the next day.</li>' +
+        '<li>Days you pause with a day’s notice are added to the end of the month, not lost.</li>' +
+        '<li>The month is settled on what was actually delivered, not what was ordered.</li></ul>' +
+        'Staff on leave, a shift that drops, a new joiner — all of it goes through the same WhatsApp chat.<br><br>' +
+        waLink('Assalam o Alaikum, I want to change our headcount for tomorrow. ', 'Change headcount on WhatsApp');
+    },
+    cancel: function () {
+      return 'There is no lock-in and no contract term. Either side can end the plan at the end of a paid month. ' +
+        'Pauses need a day’s notice and are added back to the end of the month instead of being lost.';
+    },
+    minimum: function () {
+      return 'There is no fixed minimum published — it depends on where your office is and which plan you take. ' +
+        'Small offices are welcome; we have been cooking for families and small teams for 18 years.<br><br>' +
+        'Tell us your headcount and we will tell you straight away whether we can serve you well.<br><br>' +
+        waLink('Assalam o Alaikum, we are a small team. Headcount: ', 'Ask about a small team');
+    },
+    quality: function () {
+      return 'Lunch is cooked in the morning and dinner in the afternoon. Nothing is held over from the day before.<ul>' +
+        '<li>Chicken and vegetables bought for the day</li>' +
+        '<li>Oil and dairy from sealed branded stock</li>' +
+        '<li>Raw chicken never shares a surface with food ready to serve</li>' +
+        '<li>Every meal sealed in its own food-grade container, inside a covered crate</li></ul>' +
+        'Any customer can walk into the kitchen during cooking hours and look. We would rather you see it than take our word for it.';
+    },
+    packing: function () {
+      return 'Each meal goes into its own sealed, food-grade container — one per person, per meal — and travels in a covered crate. ' +
+        'Nothing is served loose or shared out of a tray.<br><br>' +
+        'Eat within about two hours of delivery, or refrigerate.';
+    },
+    ramzan: function () {
+      return 'Ramzan changes the kitchen’s hours, so the delivery windows move. We announce the Ramzan schedule before the month starts and agree it with you first. ' +
+        'Public holidays work the same way.<br><br>' +
+        'Our Leaguer Cafe side also does Ramzan refreshment menus if you need something separate.<br><br>' +
+        waLink('Assalam o Alaikum, I want to ask about the Ramzan schedule.', 'Ask about Ramzan');
+    },
+    halal: function () {
+      return 'Yes. Everything we cook is halal. We are a Nowshera kitchen cooking for Nowshera.<br><br>' +
+        'Staff can also be set to no-beef or vegetarian-only at sign-up, per person.';
+    },
+    breakfast: function () {
+      return 'We do not run a breakfast plan at the moment. The plans are <b>lunch only</b> or <b>lunch and dinner</b>.<br><br>' +
+        'If your company needs breakfast or a tea break, our Leaguer Cafe side does contract catering — ask us and we will quote it separately.<br><br>' +
+        waLink('Assalam o Alaikum, I want to ask about breakfast or a tea break.', 'Ask about tea break');
+    },
+    spice: function () {
+      return 'Normal Peshawari heat — cooked for everyday office eating, not for a competition. ' +
+        'Milder portions can be set per person at sign-up, the same way vegetarian and no-beef are.';
+    },
+    brands: function () {
+      return 'One kitchen, three businesses:<ul>' +
+        '<li><b>Khurak Co</b> — the daily company meal plan. This site.</li>' +
+        '<li><b>HFC Nowshera</b> — Hot Fried Chicks. The fryers and breading line, which is why the plan can carry a zinger, popcorn chicken and loaded fries.</li>' +
+        '<li><b>Leaguer Cafe</b> — established 2019. Cafe service and contract catering, including tea break and Ramzan menus.</li></ul>';
+    },
+    greet: function () {
+      return 'Wa alaikum assalam. I can tell you the prices, what is cooking on any day, what is in any dish, ' +
+        'how delivery works, what happens when your headcount changes, and how payment works — tap one below or just type your question.';
+    },
+    thanks: function () {
+      return 'You are welcome. If you want a rate for your office, send us the headcount on WhatsApp and we come back the same day.<br><br>' +
+        waLink('Assalam o Alaikum, I want a quote for my company. Headcount: ', 'Get a quote on WhatsApp');
+    },
+    weekend: function () {
+      return ['Saturday', 'Sunday'].map(function (d) {
+        var l = meal(d, 'lunch'), n = meal(d, 'dinner');
+        return '<b>' + esc(d) + '</b><ul>' +
+          (l ? '<li><b>Lunch</b> — ' + esc(l.name) + '</li>' : '') +
+          (n ? '<li><b>Dinner</b> — ' + esc(n.name) + '</li>' : '') + '</ul>';
+      }).join('') + 'We deliver seven days a week. If your office is closed on some days, pause them with a day’s notice and they are added to the end of the month.';
+    },
+    about: function () {
+      return 'We have been in the food business in Nowshera since 2008 — 18 years. We started when almost nobody here delivered cooked food to the door: ' +
+        'families first, then offices, then hostels.<br><br>' +
+        'The company meal plan is the newest thing out of that same kitchen. <a href="/about">More about us</a>.';
     }
   };
 
+  // Day names, so "what is on Friday" and "aaj kya hai" both work.
+  function dayFromText(text) {
+    var t = (text || '').toLowerCase();
+    if (/\b(today|aaj)\b/.test(t)) return todayName;
+    if (/\b(tomorrow|kal)\b/.test(t)) return days[(days.indexOf(todayName) + 1) % days.length];
+    for (var i = 0; i < days.length; i++) {
+      var d = days[i].toLowerCase();
+      if (t.indexOf(d) !== -1 || t.indexOf(d.slice(0, 3)) !== -1) return days[i];
+    }
+    return null;
+  }
+
+  // Checked in order, so the specific questions win over the general ones.
   var rules = [
-    [/price|cost|rate|how much|kitna|charge|budget|quote/i, 'price'],
-    [/menu|dish|food|what.*(cook|serve|eat)|rotation|weekly/i, 'menu'],
-    [/veg|vegetarian|meat.?free|no chicken|halal.*veg/i, 'veg'],
-    [/allerg|gluten|dairy|egg|soy|nut|intoleran/i, 'allergy'],
-    [/deliver|area|location|where|timing|time|when|cantt|address/i, 'delivery'],
-    [/order|start|sign ?up|begin|book|contact|whatsapp|call|number/i, 'order'],
-    [/trial|try|sample|test|demo|few days/i, 'trial'],
-    [/pay|invoice|bill|bank|easypaisa|advance|cash/i, 'pay']
+    [/^\s*(hi|hey|hello|salam|salaam|assalam|assalaam|aoa|a\.?o\.?a)\b|^\s*as ?salam/i, 'greet'],
+    [/thank|shukriya|jazak|mehrbani/i, 'thanks'],
+    [/weekend|hafta/i, 'weekend'],
+    [/head ?count|how many (staff|people|persons)|add (a |some )?(staff|people|person)|remove (a |some )?(staff|people|person)|more staff|less staff|fewer|absent|on leave|chutti|pause|skip a day|extra meal/i, 'headcount'],
+    [/cancel|discontinu|stop (the )?(plan|service|meals?|contract)|\bend\b the|finish the|notice period|contract|lock.?in|commitment|opt out|quit|(stop|leave|end).{0,12}after (one|1|a) month|band kar/i, 'cancel'],
+    [/minimum|at least how many|too small|small (office|team|company)|only \d+ (staff|people)|kam se kam/i, 'minimum'],
+    [/ramzan|ramadan|roza|sehri|iftar|eid|holiday|public holiday/i, 'ramzan'],
+    [/halal|haram|beef|pork|zabiha/i, 'halal'],
+    [/breakfast|nashta|tea break|chai|morning meal|snack/i, 'breakfast'],
+    [/spicy|spice|mirch|chilli|chili|hot food|mild|teekha/i, 'spice'],
+    [/container|packag|packing|box|tiffin|disposable|plate|crate|hygien|sealed/i, 'packing'],
+    [/hygiene|clean|fresh|stale|same day|quality|how do you cook|standard|visit|kitchen|safe food/i, 'quality'],
+    [/hfc|leaguer|other business|brands|cater|wedding|event|function|fried chicken/i, 'brands'],
+    [/who are you|about you|how long|experience|since when|years|history|established|tajurba/i, 'about'],
+    [/price|cost|rate|how much|kitna|kitne|charge|budget|quote|discount|cheap|expensive|per meal|per head|per person|includ|how many meals|meals (in|a) (a )?month|\b(30|60) meals\b|plans?\b/i, 'price'],
+    [/vegetarian|\bveg\b|meat.?free|no chicken|without chicken|sabzi/i, 'veg'],
+    [/allerg|gluten|dairy|lactose|egg|soy|nut|intoleran|diabet/i, 'allergy'],
+    [/trial|try|sample|test|demo|few days|taste/i, 'trial'],
+    [/pay|payment|invoice|bill|bank|easypaisa|advance|cash|cheque|account/i, 'pay'],
+    [/monday|tuesday|wednesday|thursday|friday|saturday|sunday|\btoday\b|\btomorrow\b|\baaj\b|\bkal\b/i, 'day'],
+    [/order|start|sign ?up|begin|book|how do we|contact|whatsapp|call you|phone|number/i, 'order'],
+    [/deliver|area|location|timing|time|window|cantt|address|where|kahan|late|driver/i, 'delivery'],
+    [/menu|dish|food|rotation|weekly|what.*(cook|serve|eat)|khana/i, 'menu']
   ];
 
-  var chips = [['Prices', 'price'], ['This week\\u2019s menu', 'menu'], ['Vegetarian options', 'veg'],
-               ['Allergens', 'allergy'], ['Delivery areas', 'delivery'], ['Can we try it first?', 'trial'],
-               ['How do we order?', 'order'], ['Payment', 'pay']];
+  var chips = [['Prices', 'price'], ['This week’s menu', 'menu'], ['What is on today?', 'day'],
+               ['Vegetarian options', 'veg'], ['Allergens', 'allergy'], ['Delivery areas', 'delivery'],
+               ['If our headcount changes', 'headcount'], ['Can we try it first?', 'trial'],
+               ['How the food is cooked', 'quality'], ['How do we order?', 'order'], ['Payment', 'pay']];
 
-  function respond(key) { think(answers[key]()); }
+  function respond(key, text) { think(answers[key](text)); }
 
   function ask(text) {
     say(esc(text), 'me');
-    var hit = null;
+
     for (var i = 0; i < rules.length; i++) {
-      if (rules[i][0].test(text)) { hit = rules[i][1]; break; }
+      if (rules[i][0].test(text)) { respond(rules[i][1], text); return; }
     }
-    if (hit) { respond(hit); return; }
+
+    // No topic matched, so see whether they named a dish.
+    // Generic food words are ignored, or "chicken" would match eight dishes.
+    var generic = ['chicken','rice','bowl','fries','wrap','roll','box','sauce','stack','fried','spicy','creamy','crispy','loaded','tossed','veggie','daal','chana'];
+    var words = text.toLowerCase().replace(/[^a-z0-9 ]/g, ' ').split(/\s+/)
+      .filter(function (w) { return w.length > 3 && generic.indexOf(w) === -1; });
     var named = dishes.filter(function (d) {
-      return text.toLowerCase().split(/\s+/).some(function (w) {
-        return w.length > 3 && d.name.toLowerCase().indexOf(w) !== -1;
-      });
+      var n = d.name.toLowerCase();
+      return words.some(function (w) { return n.indexOf(w) !== -1; });
     })[0];
     if (named) {
       think('<b>' + esc(named.name) + '</b> — ' + esc(named.day) + ' ' + esc(named.slot) + '.<br>' +
@@ -1465,8 +1589,10 @@
         '<li><b>Contains:</b> ' + esc(named.contains) + '</li></ul>');
       return;
     }
-    think('I can answer on prices, the weekly menu, vegetarian meals, allergens, delivery and how to order. ' +
-      'For anything else a person should answer it:<br><br>' +
+
+    think('I did not catch that one. I can answer on prices, the weekly menu, any day or dish, ' +
+      'vegetarian meals, allergens, delivery, headcount changes, payment and how to order — tap one below.<br><br>' +
+      'For anything else a person should answer it:<br>' +
       waLink('Assalam o Alaikum, I have a question about the meal plan: ' + text, 'Ask us on WhatsApp'));
   }
 
@@ -1495,8 +1621,8 @@
     openBtn.style.display = 'none';
     if (!started) {
       started = true;
-      say('Assalam o Alaikum. Ask me about prices, the weekly menu, vegetarian meals, allergens or delivery — ' +
-          'or tap one below. For anything else I will put you on WhatsApp with a person.');
+      say('Assalam o Alaikum. Ask me about prices, any day or dish, vegetarian meals, allergens, delivery, ' +
+          'headcount changes or payment — or tap one below. For anything else I will put you on WhatsApp with a person.');
     }
     setTimeout(function () { input.focus(); }, 60);
   }
