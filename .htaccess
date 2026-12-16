@@ -66,27 +66,27 @@ DirectoryIndex index.html
 
   # --- links to the machine-readable versions (RFC 8288) --------------
   <FilesMatch "\.html$">
-    Header always set Link "</llms.txt>; rel=\"alternate\"; type=\"text/plain\"; title=\"llms.txt summary\""
-    Header always add Link "</sitemap.xml>; rel=\"sitemap\"; type=\"application/xml\""
-    Header always add Link "</.well-known/mcp/server-card.json>; rel=\"service-desc\"; type=\"application/json\"; title=\"MCP server card\""
+    Header always set Link '</llms.txt>; rel="alternate"; type="text/plain"; title="llms.txt summary"'
+    Header always add Link '</sitemap.xml>; rel="sitemap"; type="application/xml"'
+    Header always add Link '</.well-known/mcp/server-card.json>; rel="service-desc"; type="application/json"; title="MCP server card"'
     Header always append Vary "Accept"
   </FilesMatch>
 
   <Files "index.html">
-    Header always add Link "</index.md>; rel=\"alternate\"; type=\"text/markdown\"; title=\"Markdown version\""
-    Header always add Link "<https://khurak.co/>; rel=\"canonical\""
+    Header always add Link '</index.md>; rel="alternate"; type="text/markdown"; title="Markdown version"'
+    Header always add Link '<https://khurak.co/>; rel="canonical"'
   </Files>
   <Files "about.html">
-    Header always add Link "</about.md>; rel=\"alternate\"; type=\"text/markdown\"; title=\"Markdown version\""
-    Header always add Link "<https://khurak.co/about>; rel=\"canonical\""
+    Header always add Link '</about.md>; rel="alternate"; type="text/markdown"; title="Markdown version"'
+    Header always add Link '<https://khurak.co/about>; rel="canonical"'
   </Files>
   <Files "contact.html">
-    Header always add Link "</contact.md>; rel=\"alternate\"; type=\"text/markdown\"; title=\"Markdown version\""
-    Header always add Link "<https://khurak.co/contact>; rel=\"canonical\""
+    Header always add Link '</contact.md>; rel="alternate"; type="text/markdown"; title="Markdown version"'
+    Header always add Link '<https://khurak.co/contact>; rel="canonical"'
   </Files>
   <Files "terms.html">
-    Header always add Link "</terms.md>; rel=\"alternate\"; type=\"text/markdown\"; title=\"Markdown version\""
-    Header always add Link "<https://khurak.co/terms>; rel=\"canonical\""
+    Header always add Link '</terms.md>; rel="alternate"; type="text/markdown"; title="Markdown version"'
+    Header always add Link '<https://khurak.co/terms>; rel="canonical"'
   </Files>
 
   # --- the Markdown copies point back at the HTML ----------------------
