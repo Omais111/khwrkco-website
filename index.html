@@ -40,7 +40,7 @@
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@1,800&family=Barlow+Condensed:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@1,800&family=Barlow+Condensed:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" media="print" onload="this.media='all';this.onload=null">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@1,800&family=Barlow+Condensed:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap"></noscript>
-<link rel="stylesheet" href="styles.css?v=5c5a1a42">
+<link rel="stylesheet" href="styles.css?v=1aba3a6e">
 <!-- JSONLD:START -->
 <script type="application/ld+json">
 {
@@ -962,6 +962,29 @@
   </div>
 </section>
 
+<!-- THE REEL
+     The video itself lives on Instagram. Nothing at all is requested from
+     instagram.com until somebody presses play, so the page stays light on a
+     slow phone and Instagram never sees a visitor who did not ask for it.
+     The id of the video is REEL in menu.js, so it can be swapped without
+     touching this file. -->
+<section id="watch" data-reveal>
+  <div class="wrap">
+    <h2>See it for yourself</h2>
+    <p class="sec-intro">Straight from our Instagram. Press play and it loads right here — nothing downloads until you ask for it.</p>
+    <div class="reel" id="reel" data-reel="DhAHQQcofEu">
+      <button class="reel-play" type="button">
+        <span class="reel-ring" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="32" height="32" focusable="false"><path fill="currentColor" d="M8 5.1v13.8L19.2 12z"/></svg>
+        </span>
+        <b>Watch the reel</b>
+        <small>Loads from instagram.com when you press play</small>
+      </button>
+    </div>
+    <p class="reel-foot">Or <a id="reel-link" href="https://www.instagram.com/reel/DhAHQQcofEu/" target="_blank" rel="noopener">open it on Instagram</a>.</p>
+  </div>
+</section>
+
 <section id="plan" data-reveal>
   <div class="wrap">
     <h2>Pick your plan</h2>
@@ -1310,7 +1333,7 @@
   </div>
 </footer>
 
-<script src="menu.js?v=bf0101ed"></script>
+<script src="menu.js?v=27e9f1f3"></script>
 <script>
 (function () {
   'use strict';
@@ -1442,6 +1465,34 @@
     });
   });
   if (count) count.textContent = 'Showing all ' + total + ' dishes';
+
+  /* ---- the Instagram reel ----
+     Until this button is pressed the page has made no request to Instagram
+     at all: no frame, no script, no cookie. One press swaps the poster for
+     the embed. If menu.js carries a REEL id it wins, so the video can be
+     changed in that one file. */
+  (function () {
+    var box = document.getElementById('reel');
+    if (!box) return;
+    var id = (window.REEL || box.getAttribute('data-reel') || '').replace(/[^A-Za-z0-9_-]/g, '');
+    if (!id) { box.parentNode.removeChild(box); return; }
+    var link = document.getElementById('reel-link');
+    if (link) link.href = 'https://www.instagram.com/reel/' + id + '/';
+    var btn = box.querySelector('.reel-play');
+    if (!btn) return;
+    btn.addEventListener('click', function () {
+      var frame = document.createElement('iframe');
+      frame.src = 'https://www.instagram.com/reel/' + id + '/embed/';
+      frame.title = 'Khurak Co on Instagram';
+      frame.setAttribute('allow', 'autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share');
+      frame.setAttribute('allowfullscreen', '');
+      frame.setAttribute('scrolling', 'no');
+      frame.setAttribute('frameborder', '0');
+      box.className = 'reel playing';
+      box.innerHTML = '';
+      box.appendChild(frame);
+    });
+  })();
 
   /* ---- the three hero numbers count up once, on load ----
      They are already in the markup as 60, 14 and 18, so a visitor with

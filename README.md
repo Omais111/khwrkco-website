@@ -245,6 +245,32 @@ of you asking four questions to get it.
 Nothing is stored anywhere except on the customer's own phone.
 
 
+CHANGING THE VIDEO ON THE HOME PAGE
+-----------------------------------
+The "See it for yourself" section plays an Instagram reel. Which reel
+it plays is one line near the top of menu.js:
+
+    var REEL = "DhAHQQcofEu";
+
+That is the piece of the Instagram address between /reel/ and the next
+slash. For
+
+    https://www.instagram.com/reel/DhAHQQcofEu/
+
+the id is DhAHQQcofEu. Paste a different id in to show a different
+video. Set it to "" (nothing between the quotes) and the whole section
+disappears from the page.
+
+Two things to know:
+
+  * The reel has to be PUBLIC. If the account is private, or the reel
+    is deleted, Instagram shows nothing to anyone who is not logged in
+    and the box stays empty.
+  * The video does not load until somebody presses play. That is on
+    purpose: it keeps the page fast on a phone, and nobody's visit goes
+    to Instagram unless they asked for the video.
+
+
 TURNING THE OFFER POP-UP OFF
 ----------------------------
 When the first-month offer ends, delete this one line from the bottom

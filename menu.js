@@ -24,6 +24,18 @@
    When every photo in photos/FILENAMES.txt is uploaded, change
    false to true and upload this file again.
    -------------------------------------------------------------- */
+/* ----------------------------------------------------------------------
+   THE VIDEO ON THE HOME PAGE
+   This is the id of the Instagram reel, the part of its address between
+   /reel/ and the next slash. For
+   https://www.instagram.com/reel/DhAHQQcofEu/ the id is DhAHQQcofEu.
+   Put a different id here to show a different video. Leave it empty ("")
+   and the whole "See it for yourself" section disappears from the page.
+   The reel has to be public, or Instagram shows nothing to anyone who is
+   not logged in.
+   ---------------------------------------------------------------------- */
+var REEL = "DhAHQQcofEu";
+
 var PHOTOS_UPLOADED = false;
 
 /* ----------------------------------------------------------------------
