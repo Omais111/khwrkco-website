@@ -10,6 +10,7 @@ THE PAGES
   nav.js            The menu button on phones. All four pages share it.
   logo-mark.svg     The chef hat logo. Also the browser tab icon.
   photos/           Dish photos. See photos/FILENAMES.txt for the names.
+  place/            The three HFC garden photos under Our brands.
   team/             The chef's photo, beside the hygiene list. Swap the
                     files for a new photo of the same names and sizes.
   town/             The four Nowshera photos in the "Eighteen years in
@@ -117,6 +118,10 @@ UPLOADING TO HOSTINGER
        brands/
          hfc-nowshera.jpg
          leaguer-cafe.jpg
+       place/
+         hfc-garden.webp   hfc-garden.jpg
+         hfc-tables.webp   hfc-tables.jpg
+         hfc-path.webp     hfc-path.jpg
        team/
          chef-680.webp
          chef-1086.webp
