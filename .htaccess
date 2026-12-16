@@ -1,0 +1,125 @@
+# ======================================================================
+# KHURAK CO — server configuration for Hostinger (Apache)
+# ======================================================================
+# Do not edit this unless you know Apache. If the site breaks right
+# after uploading it, rename it to .htaccess-off and the site comes back.
+# ======================================================================
+
+Options -MultiViews
+DirectoryIndex index.html
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # --- one address only: https://khurak.co (no www) -------------------
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !https
+  RewriteRule ^(.*)$ https://khurak.co/$1 [R=301,L]
+
+  RewriteCond %{HTTP_HOST} ^www\.khurak\.co$ [NC]
+  RewriteRule ^(.*)$ https://khurak.co/$1 [R=301,L]
+
+  # --- the MCP endpoint: https://khurak.co/mcp ------------------------
+  RewriteRule ^mcp/?$ mcp-server/server.php [L]
+
+  # --- Markdown for anyone who asks for it ----------------------------
+  # An agent sending "Accept: text/markdown" gets the Markdown copy of
+  # the page instead of the HTML. Browsers are unaffected.
+  RewriteCond %{HTTP_ACCEPT} text/markdown [NC]
+  RewriteRule ^$ index.md [L]
+
+  RewriteCond %{HTTP_ACCEPT} text/markdown [NC]
+  RewriteCond %{DOCUMENT_ROOT}/$1.md -f
+  RewriteRule ^(index|about|contact|terms)(?:\.html)?/?$ $1.md [L]
+
+  # --- tidy addresses: /about instead of /about.html -------------------
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+  RewriteRule ^([a-z0-9-]+)/?$ $1.html [L]
+
+  # --- anyone landing on /index.html goes to / --------------------------
+  RewriteCond %{THE_REQUEST} \s/+index\.html[\s?] [NC]
+  RewriteRule ^ / [R=301,L]
+
+  # --- anyone landing on /about.html goes to /about --------------------
+  RewriteCond %{THE_REQUEST} \s/+([a-z0-9-]+)\.html[\s?] [NC]
+  RewriteRule ^ /%1 [R=301,L]
+</IfModule>
+
+# ======================================================================
+# File types
+# ======================================================================
+<IfModule mod_mime.c>
+  AddType text/markdown .md
+  AddType application/json .json
+  AddType application/manifest+json .webmanifest
+  AddType image/svg+xml .svg
+  AddCharset UTF-8 .html .css .js .md .txt .json .xml .svg
+</IfModule>
+
+# ======================================================================
+# Response headers
+# ======================================================================
+<IfModule mod_headers.c>
+
+  # --- links to the machine-readable versions (RFC 8288) --------------
+  <FilesMatch "\.html$">
+    Header always set Link "</llms.txt>; rel=\"alternate\"; type=\"text/plain\"; title=\"llms.txt summary\""
+    Header always add Link "</sitemap.xml>; rel=\"sitemap\"; type=\"application/xml\""
+    Header always add Link "</.well-known/mcp/server-card.json>; rel=\"service-desc\"; type=\"application/json\"; title=\"MCP server card\""
+    Header always append Vary "Accept"
+  </FilesMatch>
+
+  <Files "index.html">
+    Header always add Link "</index.md>; rel=\"alternate\"; type=\"text/markdown\"; title=\"Markdown version\""
+    Header always add Link "<https://khurak.co/>; rel=\"canonical\""
+  </Files>
+  <Files "about.html">
+    Header always add Link "</about.md>; rel=\"alternate\"; type=\"text/markdown\"; title=\"Markdown version\""
+    Header always add Link "<https://khurak.co/about>; rel=\"canonical\""
+  </Files>
+  <Files "contact.html">
+    Header always add Link "</contact.md>; rel=\"alternate\"; type=\"text/markdown\"; title=\"Markdown version\""
+    Header always add Link "<https://khurak.co/contact>; rel=\"canonical\""
+  </Files>
+  <Files "terms.html">
+    Header always add Link "</terms.md>; rel=\"alternate\"; type=\"text/markdown\"; title=\"Markdown version\""
+    Header always add Link "<https://khurak.co/terms>; rel=\"canonical\""
+  </Files>
+
+  # --- the Markdown copies point back at the HTML ----------------------
+  <FilesMatch "\.md$">
+    Header always set Content-Type "text/markdown; charset=utf-8"
+    Header always set Access-Control-Allow-Origin "*"
+  </FilesMatch>
+
+  # --- agents may read these from anywhere -----------------------------
+  <FilesMatch "^(llms\.txt|sitemap\.xml|robots\.txt|server-card\.json|data\.json)$">
+    Header always set Access-Control-Allow-Origin "*"
+  </FilesMatch>
+
+  # --- basic hardening --------------------------------------------------
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "SAMEORIGIN"
+</IfModule>
+
+# ======================================================================
+# Speed
+# ======================================================================
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/plain text/markdown text/xml application/javascript application/json image/svg+xml
+</IfModule>
+
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/css "access plus 7 days"
+  ExpiresByType application/javascript "access plus 7 days"
+  ExpiresByType image/jpeg "access plus 30 days"
+  ExpiresByType image/svg+xml "access plus 30 days"
+  ExpiresByType text/html "access plus 1 hour"
+  ExpiresByType text/markdown "access plus 1 hour"
+  ExpiresByType application/json "access plus 1 hour"
+</IfModule>

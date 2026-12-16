@@ -1,22 +1,32 @@
-# Khurak Co — website
-
-Daily meal plans for companies in Nowshera Cantt.
-Static site: no database, no build step, no framework. Open `index.html` to view it locally.
-
-Deploy on Hostinger with **File Manager** or **Dashboard -> Advanced -> Git**,
-target directory `public_html`. This is not a Node.js app, so it does not go
-through Hostinger's framework deployment screen.
-
----
-
-```
 KHURAK CO WEBSITE — WHAT EACH FILE DOES
 ======================================
 
-index.html      The website. You should not need to open this.
-menu.js         THE ONLY FILE YOU EDIT. Dishes, prices, photo names.
-logo-mark.svg   The chef hat logo. Also the browser tab icon.
-photos/         Dish photos. See photos/FILENAMES.txt for the exact names.
+THE PAGES
+  index.html        The home page. You should not need to open this.
+  about.html        About us.
+  contact.html      Phone, WhatsApp, email, hours.
+  terms.html        Terms, allergen policy and privacy.
+  styles.css        How everything looks. All four pages share it.
+  logo-mark.svg     The chef hat logo. Also the browser tab icon.
+  photos/           Dish photos. See photos/FILENAMES.txt for the names.
+
+THE ONE FILE YOU EDIT
+  menu.js           Dishes, prices, photo names.
+
+FILES FOR GOOGLE AND FOR AI ASSISTANTS  (generated — do not hand-edit)
+  sitemap.xml                         List of pages, for search engines.
+  robots.txt                          Rules for crawlers.
+  llms.txt                            Plain-text summary for AI assistants.
+  index.md about.md contact.md
+    terms.md                          Markdown copies of the four pages.
+  .well-known/mcp/server-card.json    Tells AI tools about the lookup service.
+  mcp-server/server.php               The lookup service itself (see below).
+  mcp-server/data.json                What it answers from.
+  .htaccess                           Server settings. See the warning below.
+
+THE BUILDER
+  tools/build-agent-files.js          Rebuilds everything in the two
+                                      sections above from menu.js.
 
 
 CHANGING THE MENU OR THE PRICES
@@ -38,6 +48,15 @@ To remove a dish: delete its whole block and the comma before it.
 If the menu ever disappears from the website, you broke a quote mark
 or a comma in menu.js. Undo your last change and it comes back.
 
+IMPORTANT — after any menu or price change, the AI files must be
+rebuilt too, or Google and AI assistants will keep quoting the old
+prices. Whoever manages the site runs this once, from this folder:
+
+    node tools/build-agent-files.js
+
+Then upload every file it says it wrote. If nobody can run that,
+send the changed menu.js to your web person and ask them to run it.
+
 
 ADDING PHOTOS
 -------------
@@ -47,23 +66,85 @@ Until a photo is there, the card shows the Khurak Co logo instead,
 so the site never looks broken.
 
 
+YOUR FACEBOOK, INSTAGRAM AND GOOGLE BUSINESS LINKS
+--------------------------------------------------
+Open tools/build-agent-files.js and find the block near the top
+headed "YOUR PROFILES ELSEWHERE". Paste the real web addresses in,
+then run the builder. This is what tells Google and AI assistants
+that the page, the Facebook page and the Google listing are all the
+same real business. Leave it empty until you have the real links.
+
+
 UPLOADING TO HOSTINGER
 ----------------------
 1. hPanel  ->  Files  ->  File Manager
 2. Open public_html
-3. Upload, keeping this exact structure:
+3. Turn on "Show hidden files" in the File Manager settings, or
+   .htaccess and the .well-known folder will not show up.
+4. Upload, keeping this exact structure:
 
      public_html/
        index.html
+       about.html
+       contact.html
+       terms.html
+       styles.css
        menu.js
        logo-mark.svg
+       index.md
+       about.md
+       contact.md
+       terms.md
+       llms.txt
+       robots.txt
+       sitemap.xml
+       .htaccess
+       .well-known/
+         mcp/
+           server-card.json
+       mcp-server/
+         server.php
+         data.json
        photos/
          (your .jpg files)
+       brands/
+         hfc-nowshera.jpg
+         leaguer-cafe.jpg
 
-4. Open your domain.
+5. Open your domain.
 
-The photos folder must stay a folder. If you drop the photos loose
-into public_html they will not show.
+The folders must stay folders. If you drop their contents loose into
+public_html, nothing in them works.
+
+
+IF THE SITE BREAKS RIGHT AFTER UPLOADING
+----------------------------------------
+It will be .htaccess. Rename it to  .htaccess-off  in the File
+Manager and the site comes straight back. Then tell your web person.
+
+.htaccess is what makes /about work instead of /about.html, what
+sends every visitor to https://khurak.co, and what runs the AI
+lookup service at /mcp. The rest of the site works without it.
+
+
+THE AI LOOKUP SERVICE
+---------------------
+mcp-server/server.php lets AI assistants look up the plans, the
+weekly rotation and the dishes directly, instead of guessing from
+the page. It needs PHP switched on for the site — on Hostinger
+shared hosting it already is.
+
+It is READ ONLY. It cannot take an order, change one or take money.
+It needs no password and stores nothing about anyone.
+
+To check it is alive after uploading, open this in a browser:
+    https://khurak.co/.well-known/mcp/server-card.json
+You should see text starting with {"$schema". If you see a download
+box or an error, PHP or .htaccess is not set up.
+
+If you ever decide you do not want it, delete the mcp-server folder
+AND the .well-known folder. Deleting only one leaves the card
+pointing at nothing, which is worse than not having it.
 
 
 BEFORE THE SITE GOES LIVE
@@ -71,9 +152,13 @@ BEFORE THE SITE GOES LIVE
 Phone and WhatsApp: 0323-3338936  (links use 923233338936)
 Email: khwrkco@gmail.com
 
-Also still a placeholder in index.html:
+Still a placeholder in index.html:
   - [Street address], Nowshera Cantt
+Send the real street address and it goes into the page, the contact
+page and the AI files.
 
 The email on the site is khwrkco@gmail.com. That is the only address;
 do not add another one.
-```
+
+The terms page says the kitchen is not allergen-free. Leave that in.
+It is the honest answer and it protects you.

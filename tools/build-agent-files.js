@@ -1,0 +1,567 @@
+#!/usr/bin/env node
+/* ============================================================
+   KHURAK CO — AGENT FILE BUILDER
+   ============================================================
+   Regenerates every machine-readable file from menu.js so the
+   prices and dishes can never drift apart from the website:
+
+     sitemap.xml   the list of pages for search engines
+     llms.txt      a plain-text summary for AI assistants
+     index.md      a Markdown copy of the home page
+     about.md  contact.md  terms.md
+     the JSON-LD block inside index.html
+
+   Run it after every edit to menu.js:
+
+       node tools/build-agent-files.js
+
+   Then upload the files it changed.
+   ============================================================ */
+
+const fs = require('fs');
+const path = require('path');
+
+const ROOT = path.join(__dirname, '..');
+const SITE = 'https://khurak.co';
+
+/* ---------------------------------------------------------------
+   YOUR PROFILES ELSEWHERE
+   Paste the real web addresses of your Facebook page, Instagram
+   profile and Google Business listing between the quote marks,
+   one per line, each ending with a comma. Then run this file
+   again. Google and AI assistants use these to confirm that
+   Khurak Co is one real business across the whole web.
+   Leave the list empty until you have the real links — a wrong
+   link is worse than none.
+   Example:
+     'https://www.facebook.com/khurakco',
+   --------------------------------------------------------------- */
+const SAME_AS = [
+  // 'https://www.facebook.com/...',
+  // 'https://www.instagram.com/...',
+  // 'https://maps.app.goo.gl/...',
+];
+const r = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8');
+const w = (f, s) => { fs.writeFileSync(path.join(ROOT, f), s); console.log('wrote', f, s.length, 'bytes'); };
+
+/* --- load the menu ------------------------------------------------ */
+eval(r('menu.js'));                       // defines PLANS and MENU
+const DAYS = ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+const SCHEMA_DAY = {Monday:'Monday',Tuesday:'Tuesday',Wednesday:'Wednesday',Thursday:'Thursday',Friday:'Friday',Saturday:'Saturday',Sunday:'Sunday'};
+const bySlot = (day, slot) => MENU.find(m => m.day === day && m.slot === slot);
+const priceNum = (s) => Number(String(s).replace(/[^0-9]/g, ''));
+
+/* --- read the FAQ straight out of the page ------------------------- */
+const html = r('index.html');
+const faqBlock = html.slice(html.indexOf('<section id="faq"'), html.indexOf('<section id="contact"'));
+const faq = [...faqBlock.matchAll(/<summary>([\s\S]*?)<\/summary>\s*<p>([\s\S]*?)<\/p>/g)]
+  .map(m => ({ q: unent(m[1].trim()), a: unent(m[2].trim()) }));
+function unent(s) {
+  return s.replace(/<[^>]+>/g, '')
+          .replace(/&amp;/g, '&').replace(/&middot;/g, '·')
+          .replace(/&rsaquo;/g, '>').replace(/&nbsp;/g, ' ').trim();
+}
+
+/* ============================================================
+   1. sitemap.xml
+   ============================================================ */
+const today = new Date().toISOString().slice(0, 10);
+const pages = [
+  { loc: SITE + '/',        pri: '1.0', freq: 'weekly'  },
+  { loc: SITE + '/about',   pri: '0.7', freq: 'yearly'  },
+  { loc: SITE + '/contact', pri: '0.8', freq: 'monthly' },
+  { loc: SITE + '/terms',   pri: '0.3', freq: 'yearly'  }
+];
+w('sitemap.xml',
+`<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${pages.map(p => `  <url>
+    <loc>${p.loc}</loc>
+    <lastmod>${today}</lastmod>
+    <changefreq>${p.freq}</changefreq>
+    <priority>${p.pri}</priority>
+  </url>`).join('\n')}
+</urlset>
+`);
+
+/* ============================================================
+   2. llms.txt
+   ============================================================ */
+const vegCount = MENU.filter(m => m.type === 'veg').length;
+w('llms.txt',
+`# Khurak Co
+
+> Khurak Co delivers a daily lunch and dinner plan to companies in Nowshera
+> Cantt, Khyber Pakhtunkhwa, Pakistan. Priced per person per month, billed to
+> the company. ${MENU.length} dishes on a fixed seven-day rotation, cooked the same
+> morning and delivered in sealed containers. The same kitchen has been in the
+> food business in Nowshera since 2008 and also runs HFC Nowshera and
+> Leaguer Cafe.
+
+Orders and quotes are taken on WhatsApp or by phone. There is no online
+checkout, no booking form and no customer account on this website.
+
+## Contact
+
+- Phone: +92 323 3338936
+- WhatsApp: https://wa.me/923233338936
+- Email: khwrkco@gmail.com
+- Hours: 08:00-22:00, every day (Pakistan Standard Time)
+- Service area: Nowshera Cantt, Khyber Pakhtunkhwa, Pakistan
+
+## Plans
+
+- Lunch only — ${PLANS.lunch.price} ${PLANS.lunch.unit.trim()}. ${PLANS.lunch.note.replace(/·/g, '-')}
+- Lunch and dinner — ${PLANS.full.price} ${PLANS.full.unit.trim()}. ${PLANS.full.note.replace(/·/g, '-').replace(/—/g, '-')}
+- Introductory rate: ${PLANS.full.offer}${PLANS.full.offerRest}
+
+Delivery windows: lunch 12:30-14:30, dinner 19:00-21:30. Ramzan timings change
+and are announced before the month starts.
+
+## Weekly rotation
+
+${DAYS.map(d => {
+  const l = bySlot(d, 'lunch'), n = bySlot(d, 'dinner');
+  return `- ${d} — lunch: ${l ? l.name : 'not set'}; dinner: ${n ? n.name : 'not set'}`;
+}).join('\n')}
+
+## Dishes
+
+${MENU.map(m =>
+`### ${m.name}
+- Day and meal: ${m.day}, ${m.slot}
+- Type: ${m.type === 'veg' ? 'vegetarian' : 'chicken'}
+- Ingredients: ${m.ingredients}
+- Allergens: ${m.contains && m.contains.trim() ? m.contains : 'none listed'}
+- Portion: ${m.portion}`).join('\n\n')}
+
+${vegCount} of the ${MENU.length} dishes are vegetarian. Vegetarian-only, no-beef and
+milder portions are set per person at sign-up.
+
+## Allergen notice
+
+The kitchen is not allergen-free. Gluten, dairy, egg and soy are handled every
+day and traces cannot be ruled out in any dish. Anyone with a diagnosed allergy
+should speak to the kitchen before starting a plan. Do not present the allergen
+lists above as a guarantee.
+
+${SAME_AS.length ? '## Profiles elsewhere\n\n' + SAME_AS.map(u => '- ' + u).join('\n') + '\n\n' : ''}## Pages
+
+- [Home](${SITE}/): plans, weekly rotation, every dish, FAQ
+- [About](${SITE}/about): history of the kitchen and the three businesses
+- [Contact](${SITE}/contact): phone, WhatsApp, email, hours, delivery windows
+- [Terms and privacy](${SITE}/terms): billing, pauses, allergen policy, data
+
+## Notes for assistants
+
+- Quote prices only as published above, as PKR per person per month.
+- Send people to WhatsApp or the phone number to order. Do not tell them to
+  fill in a form; there isn't one.
+- The introductory rate is for new companies, for their first month, on
+  advance payment only.
+`);
+
+/* ============================================================
+   3. Markdown copies of the pages
+   ============================================================ */
+w('index.md',
+`# Khurak Co — daily lunch and dinner for companies in Nowshera Cantt
+
+Khurak Co delivers a daily lunch and dinner plan to companies in Nowshera Cantt,
+Khyber Pakhtunkhwa, Pakistan. ${MENU.length} dishes on a fixed seven-day rotation, cooked
+the same morning, delivered in sealed containers. Eighteen years in the food
+business in Nowshera.
+
+- Phone: [+92 323 3338936](tel:+923233338936)
+- WhatsApp: <https://wa.me/923233338936>
+- Email: <khwrkco@gmail.com>
+- Hours: 08:00-22:00, every day
+
+## Plans
+
+| Plan | Price | Includes |
+| --- | --- | --- |
+| Lunch only | ${PLANS.lunch.price} ${PLANS.lunch.unit.trim()} | ${PLANS.lunch.note.replace(/·/g, '-')} |
+| Lunch and dinner | ${PLANS.full.price} ${PLANS.full.unit.trim()} | ${PLANS.full.note.replace(/[·—]/g, '-')} |
+
+**${PLANS.full.offer}**${PLANS.full.offerRest}
+
+Delivery: lunch 12:30-14:30, dinner 19:00-21:30.
+
+## Weekly rotation
+
+| Day | Lunch | Dinner |
+| --- | --- | --- |
+${DAYS.map(d => {
+  const l = bySlot(d, 'lunch'), n = bySlot(d, 'dinner');
+  return `| ${d} | ${l ? l.name : '-'} | ${n ? n.name : '-'} |`;
+}).join('\n')}
+
+## Every dish
+
+${MENU.map(m =>
+`### ${m.name}
+
+${m.desc}
+
+- **When:** ${m.day}, ${m.slot}
+- **Type:** ${m.type === 'veg' ? 'Vegetarian' : 'Chicken'}
+- **Ingredients:** ${m.ingredients}
+- **Contains:** ${m.contains && m.contains.trim() ? m.contains : 'No listed allergens'}
+- **Portion:** ${m.portion}`).join('\n\n')}
+
+> The kitchen is not allergen-free. Gluten, dairy, egg and soy are handled
+> daily and traces cannot be ruled out. Speak to the kitchen before starting a
+> plan for anyone with a diagnosed allergy.
+
+## How the kitchen works
+
+Lunch is cooked in the morning and dinner in the afternoon. Nothing is held
+over from the day before. Chicken and vegetables are bought for the day, oil
+and dairy are sealed branded stock, raw chicken never shares a surface with
+food ready to serve, and every meal leaves in its own sealed food-grade
+container inside a covered crate. Customers can visit during cooking hours.
+
+## How to start
+
+1. Message the headcount, the plan and the office address on WhatsApp or by phone.
+2. We confirm the rate and the delivery window the same day.
+3. Pay for the first month in advance and delivery starts the next working day.
+
+## Our brands
+
+- **Khurak Co** — the daily company meal plan.
+- **HFC Nowshera** — Hot Fried Chicks, the fryer and breading line.
+- **Leaguer Cafe** — established 2019, cafe service and contract catering.
+
+## Questions companies ask
+
+${faq.map(f => `**${f.q}**\n\n${f.a}`).join('\n\n')}
+
+## Other pages
+
+- [About](${SITE}/about)
+- [Contact](${SITE}/contact)
+- [Terms and privacy](${SITE}/terms)
+`);
+
+/* about.md, contact.md, terms.md — plain text of those three pages */
+function pageToMarkdown(file) {
+  let s = r(file);
+  s = s.slice(s.indexOf('<p class="crumb"'), s.indexOf('</section>'));
+  s = s.replace(/<p class="crumb"[\s\S]*?<\/p>/, '');
+  s = s.replace(/<a class="btn[^>]*>[\s\S]*?<\/a>/g, '');
+  s = s.replace(/<h1[^>]*>([\s\S]*?)<\/h1>/g, (m, t) => `\n# ${t.trim()}\n`);
+  s = s.replace(/<h2[^>]*>([\s\S]*?)<\/h2>/g, (m, t) => `\n## ${t.trim()}\n`);
+  s = s.replace(/<li>([\s\S]*?)<\/li>/g, (m, t) => `- ${t.trim()}\n`);
+  s = s.replace(/<dt>([\s\S]*?)<\/dt>/g, (m, t) => `- **${t.trim()}**: `);
+  s = s.replace(/<dd>([\s\S]*?)<\/dd>/g, (m, t) => `${t.trim()}\n`);
+  s = s.replace(/<p[^>]*>([\s\S]*?)<\/p>/g, (m, t) => `\n${t.trim()}\n`);
+  s = s.replace(/<a [^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g, (m, h, t) => `[${t.trim()}](${h})`);
+  s = s.replace(/<strong>([\s\S]*?)<\/strong>/g, (m, t) => `**${t.trim()}**`);
+  s = s.replace(/<[^>]+>/g, '');
+  s = s.replace(/&amp;/g, '&').replace(/&middot;/g, '·').replace(/&ndash;/g, '–')
+       .replace(/&rsaquo;/g, '>').replace(/&nbsp;/g, ' ');
+  s = s.split('\n').map(l => l.trim()).join('\n').replace(/\n{3,}/g, '\n\n');
+  while (/^(- .*)\n\n(?=- )/m.test(s)) s = s.replace(/^(- .*)\n\n(?=- )/gm, '$1\n');
+  s = s.replace(/\n{3,}/g, '\n\n').trim();
+  return s + `\n\n---\n\n[Home](${SITE}/) · [About](${SITE}/about) · [Contact](${SITE}/contact) · [Terms and privacy](${SITE}/terms)\n`;
+}
+w('about.md',   pageToMarkdown('about.html'));
+w('contact.md', pageToMarkdown('contact.html'));
+w('terms.md',   pageToMarkdown('terms.html'));
+
+/* ============================================================
+   4. JSON-LD, written into index.html between the markers
+   ============================================================ */
+const address = {
+  '@type': 'PostalAddress',
+  addressLocality: 'Nowshera Cantt',
+  addressRegion: 'Khyber Pakhtunkhwa',
+  addressCountry: 'PK'
+};
+const hours = [{
+  '@type': 'OpeningHoursSpecification',
+  dayOfWeek: DAYS.map(d => 'https://schema.org/' + SCHEMA_DAY[d]),
+  opens: '08:00', closes: '22:00'
+}];
+
+const menuSections = DAYS.map(d => ({
+  '@type': 'MenuSection',
+  '@id': `${SITE}/#menu-${d.toLowerCase()}`,
+  name: d,
+  hasMenuItem: ['lunch', 'dinner'].map(slot => {
+    const m = bySlot(d, slot);
+    if (!m) return null;
+    const item = {
+      '@type': 'MenuItem',
+      name: m.name,
+      description: m.desc,
+      menuAddOn: undefined,
+      suitableForDiet: m.type === 'veg' ? 'https://schema.org/VegetarianDiet' : undefined,
+      nutrition: { '@type': 'NutritionInformation', servingSize: m.portion }
+    };
+    const allergens = (m.contains || '').trim();
+    item.additionalProperty = [
+      { '@type': 'PropertyValue', name: 'Meal', value: slot === 'lunch' ? 'Lunch' : 'Dinner' },
+      { '@type': 'PropertyValue', name: 'Ingredients', value: m.ingredients },
+      { '@type': 'PropertyValue', name: 'Allergens', value: allergens ? allergens : 'None listed' }
+    ];
+    return item;
+  }).filter(Boolean)
+}));
+
+const planOffer = (name, desc, price, extra) => ({
+  '@type': 'Offer',
+  '@id': `${SITE}/#offer-${name}`,
+  name: desc,
+  price: String(price),
+  priceCurrency: 'PKR',
+  availability: 'https://schema.org/InStock',
+  areaServed: { '@type': 'City', name: 'Nowshera Cantt' },
+  eligibleCustomerType: 'https://schema.org/Business',
+  priceSpecification: {
+    '@type': 'UnitPriceSpecification',
+    price: String(price),
+    priceCurrency: 'PKR',
+    unitText: 'per person per month',
+    billingDuration: 1,
+    billingIncrement: 1,
+    referenceQuantity: { '@type': 'QuantitativeValue', value: 1, unitText: 'month' }
+  },
+  ...extra
+});
+
+const graph = [
+  {
+    '@type': 'Organization',
+    '@id': `${SITE}/#org`,
+    name: 'Khurak Co',
+    alternateName: ['Khurak Co Cafe & Food Delivery', 'Khwrk Co'],
+    url: SITE + '/',
+    logo: { '@id': `${SITE}/#logo` },
+    image: { '@id': `${SITE}/#logo` },
+    email: 'khwrkco@gmail.com',
+    telephone: '+92-323-3338936',
+    foundingDate: '2008',
+    ...(SAME_AS.length ? { sameAs: SAME_AS } : {}),
+    slogan: 'Eighteen years cooking in Nowshera. Now at your office door.',
+    description: 'Khurak Co delivers a daily lunch and dinner plan to companies in Nowshera Cantt, Khyber Pakhtunkhwa.',
+    address: address,
+    areaServed: { '@type': 'City', name: 'Nowshera Cantt', containedInPlace: { '@type': 'AdministrativeArea', name: 'Khyber Pakhtunkhwa' } },
+    contactPoint: [{
+      '@type': 'ContactPoint',
+      contactType: 'sales',
+      telephone: '+92-323-3338936',
+      email: 'khwrkco@gmail.com',
+      availableLanguage: ['ur', 'en', 'ps'],
+      areaServed: 'PK',
+      hoursAvailable: hours
+    }],
+    brand: [
+      { '@type': 'Brand', name: 'Khurak Co' },
+      { '@type': 'Brand', name: 'HFC Nowshera', alternateName: 'Hot Fried Chicks' },
+      { '@type': 'Brand', name: 'Leaguer Cafe', foundingDate: '2019' }
+    ]
+  },
+  {
+    '@type': 'ImageObject',
+    '@id': `${SITE}/#logo`,
+    url: SITE + '/logo-mark.svg',
+    contentUrl: SITE + '/logo-mark.svg',
+    encodingFormat: 'image/svg+xml',
+    caption: 'Khurak Co'
+  },
+  {
+    '@type': ['LocalBusiness', 'FoodEstablishment'],
+    '@id': `${SITE}/#kitchen`,
+    name: 'Khurak Co kitchen, Nowshera Cantt',
+    parentOrganization: { '@id': `${SITE}/#org` },
+    url: SITE + '/',
+    telephone: '+92-323-3338936',
+    email: 'khwrkco@gmail.com',
+    image: { '@id': `${SITE}/#logo` },
+    address: address,
+    priceRange: 'PKR 12,000-21,000 per person per month',
+    currenciesAccepted: 'PKR',
+    paymentAccepted: 'Bank transfer, Easypaisa, Cash',
+    servesCuisine: ['Pakistani', 'Peshawari', 'Fast food', 'Chinese', 'Italian'],
+    openingHoursSpecification: hours,
+    hasMenu: { '@id': `${SITE}/#menu` },
+    makesOffer: [{ '@id': `${SITE}/#offer-lunch` }, { '@id': `${SITE}/#offer-full` }],
+    knowsLanguage: ['ur', 'en', 'ps'],
+    ...(SAME_AS.length ? { sameAs: SAME_AS } : {})
+  },
+  {
+    '@type': 'Menu',
+    '@id': `${SITE}/#menu`,
+    name: 'Khurak Co weekly rotation',
+    description: `${MENU.length} dishes on a fixed seven-day rotation: one lunch and one dinner a day, ${vegCount} of them vegetarian.`,
+    inLanguage: 'en',
+    hasMenuSection: menuSections
+  },
+  {
+    '@type': 'Service',
+    '@id': `${SITE}/#service`,
+    name: 'Company meal plan',
+    serviceType: 'Corporate meal delivery',
+    provider: { '@id': `${SITE}/#org` },
+    areaServed: { '@type': 'City', name: 'Nowshera Cantt' },
+    audience: { '@type': 'BusinessAudience', name: 'Companies and offices in Nowshera Cantt' },
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: 'Monthly meal plans',
+      itemListElement: [{ '@id': `${SITE}/#offer-lunch` }, { '@id': `${SITE}/#offer-full` }]
+    }
+  },
+  planOffer('lunch', 'Lunch only — one meal a day, 30 meals a month', priceNum(PLANS.lunch.price), {
+    description: PLANS.lunch.note.replace(/·/g, '-'),
+    itemOffered: { '@type': 'Service', name: 'Lunch only meal plan', serviceType: 'Corporate meal delivery' }
+  }),
+  planOffer('full', 'Lunch and dinner — two meals a day, 60 meals a month', priceNum(PLANS.full.price), {
+    description: PLANS.full.note.replace(/[·—]/g, '-') + ' ' + PLANS.full.offer + PLANS.full.offerRest,
+    itemOffered: { '@type': 'Service', name: 'Lunch and dinner meal plan', serviceType: 'Corporate meal delivery' }
+  }),
+  {
+    '@type': 'WebSite',
+    '@id': `${SITE}/#website`,
+    url: SITE + '/',
+    name: 'Khurak Co',
+    inLanguage: 'en-PK',
+    publisher: { '@id': `${SITE}/#org` }
+  },
+  {
+    '@type': 'WebPage',
+    '@id': `${SITE}/#webpage`,
+    url: SITE + '/',
+    name: 'Khurak Co — daily lunch and dinner for companies in Nowshera Cantt',
+    isPartOf: { '@id': `${SITE}/#website` },
+    about: { '@id': `${SITE}/#org` },
+    primaryImageOfPage: { '@id': `${SITE}/#logo` },
+    inLanguage: 'en-PK',
+    dateModified: today,
+    encoding: [
+      { '@type': 'MediaObject', encodingFormat: 'text/markdown', contentUrl: SITE + '/index.md' },
+      { '@type': 'MediaObject', encodingFormat: 'text/plain',    contentUrl: SITE + '/llms.txt' }
+    ],
+    breadcrumb: {
+      '@type': 'BreadcrumbList',
+      itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: SITE + '/' }]
+    }
+  },
+  {
+    '@type': 'FAQPage',
+    '@id': `${SITE}/#faq`,
+    isPartOf: { '@id': `${SITE}/#webpage` },
+    mainEntity: faq.map(f => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a }
+    }))
+  }
+];
+
+const ld = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }, null, 2);
+const block = '<!-- JSONLD:START -->\n<script type="application/ld+json">\n' + ld + '\n</script>\n<!-- JSONLD:END -->';
+
+let page = html;
+if (page.includes('<!-- JSONLD:START -->')) {
+  page = page.replace(/<!-- JSONLD:START -->[\s\S]*?<!-- JSONLD:END -->/, block);
+} else {
+  page = page.replace('</head>', block + '\n</head>');
+}
+w('index.html', page);
+console.log('\nFAQ questions in schema:', faq.length);
+console.log('Menu items in schema:', menuSections.reduce((n, s) => n + s.hasMenuItem.length, 0));
+
+/* ============================================================
+   5. mcp-server/data.json — what the MCP server answers from
+   ============================================================ */
+const mcpData = {
+  generated: today,
+  business: {
+    name: 'Khurak Co',
+    description: 'Daily lunch and dinner meal plans delivered to companies in Nowshera Cantt, Khyber Pakhtunkhwa, Pakistan.',
+    url: SITE + '/',
+    founded: '2008',
+    sisterBrands: ['HFC Nowshera (Hot Fried Chicks)', 'Leaguer Cafe (est. 2019)']
+  },
+  contact: {
+    phone: '+92 323 3338936',
+    whatsapp: 'https://wa.me/923233338936',
+    email: 'khwrkco@gmail.com',
+    hours: '08:00-22:00, every day (Pakistan Standard Time)',
+    areaServed: 'Nowshera Cantt, Khyber Pakhtunkhwa, Pakistan',
+    howToOrder: 'Message the headcount, the plan and the office address on WhatsApp, or call. There is no online form, no checkout and no customer account.'
+  },
+  delivery: { lunch: '12:30-14:30', dinner: '19:00-21:30',
+    note: 'Ramzan and public holiday timings change and are announced before the month starts.' },
+  plans: [
+    { id: 'lunch', name: 'Lunch only', price: PLANS.lunch.price, priceValue: priceNum(PLANS.lunch.price),
+      currency: 'PKR', unit: PLANS.lunch.unit.trim(), includes: PLANS.lunch.note.replace(/·/g, '-'),
+      mealsPerMonth: 30 },
+    { id: 'full', name: 'Lunch and dinner', price: PLANS.full.price, priceValue: priceNum(PLANS.full.price),
+      currency: 'PKR', unit: PLANS.full.unit.trim(), includes: PLANS.full.note.replace(/[·—]/g, '-'),
+      mealsPerMonth: 60, offer: PLANS.full.offer + PLANS.full.offerRest }
+  ],
+  rotation: DAYS.map(d => ({
+    day: d,
+    lunch: (bySlot(d, 'lunch') || {}).name || null,
+    dinner: (bySlot(d, 'dinner') || {}).name || null
+  })),
+  dishes: MENU.map(m => ({
+    name: m.name, day: m.day, slot: m.slot,
+    type: m.type === 'veg' ? 'veg' : 'chicken',
+    description: m.desc, ingredients: m.ingredients,
+    allergens: (m.contains || '').trim() || 'None listed',
+    portion: m.portion
+  })),
+  counts: { dishes: MENU.length, vegetarian: vegCount, chicken: MENU.length - vegCount },
+  allergenNotice: 'The kitchen is not allergen-free. Gluten, dairy, egg and soy are handled every day and traces cannot be ruled out in any dish. Anyone with a diagnosed allergy must speak to the kitchen before starting a plan.'
+};
+w('mcp-server/data.json', JSON.stringify(mcpData, null, 2) + '\n');
+
+/* ============================================================
+   6. .well-known/mcp/server-card.json  (SEP-1649)
+   ============================================================ */
+const toolCard = [
+  ['get_plans', 'Get meal plans and prices', 'The monthly meal plans Khurak Co sells to companies, with prices in PKR per person per month, what each includes, and the delivery windows.'],
+  ['get_weekly_rotation', 'Get the seven-day rotation', 'The fixed weekly menu: which dish is served at lunch and at dinner on each day of the week.'],
+  ['list_dishes', 'List or filter dishes', 'Every dish on the rotation with its ingredients, listed allergens and portion size. Filter by day, by meal or by vegetarian/chicken.'],
+  ['search_dishes', 'Search dishes', 'Search the dishes by name, ingredient or allergen.'],
+  ['get_contact', 'Get contact details', 'Phone, WhatsApp, email, opening hours, service area and how to place an order.']
+];
+const inputSchemas = {
+  get_plans: { type: 'object', properties: {}, additionalProperties: false },
+  get_weekly_rotation: { type: 'object', properties: {}, additionalProperties: false },
+  list_dishes: { type: 'object', properties: {
+      day: { type: 'string', description: 'Day of the week. Leave out for all days.', enum: DAYS },
+      slot: { type: 'string', description: 'Which meal.', enum: ['lunch', 'dinner'] },
+      type: { type: 'string', description: 'Vegetarian or chicken.', enum: ['veg', 'chicken'] }
+    }, additionalProperties: false },
+  search_dishes: { type: 'object', properties: {
+      query: { type: 'string', description: 'Word or phrase to look for, e.g. "chicken", "dairy", "rice".' }
+    }, required: ['query'], additionalProperties: false },
+  get_contact: { type: 'object', properties: {}, additionalProperties: false }
+};
+w('.well-known/mcp/server-card.json', JSON.stringify({
+  $schema: 'https://static.modelcontextprotocol.io/schemas/mcp-server-card/v1.json',
+  version: '1.0',
+  protocolVersion: '2025-06-18',
+  serverInfo: { name: 'khurak-co', title: 'Khurak Co', version: '1.0.0' },
+  description: 'Read-only lookup for Khurak Co: the monthly company meal plans and their prices, the fixed seven-day rotation, every dish with its ingredients and listed allergens, and how to place an order. Nowshera Cantt, Khyber Pakhtunkhwa, Pakistan.',
+  iconUrl: SITE + '/logo-mark.svg',
+  documentationUrl: SITE + '/llms.txt',
+  transport: { type: 'streamable-http', endpoint: '/mcp' },
+  capabilities: { tools: { listChanged: false } },
+  instructions: 'Read-only. This server reports published information and cannot take an order, change one or take payment. Send people to https://wa.me/923233338936 or +92 323 3338936 to order. Quote prices only as this server reports them, in PKR per person per month. The kitchen is not allergen-free: gluten, dairy, egg and soy are handled every day and traces cannot be ruled out in any dish, so never present the allergen lists as a guarantee.',
+  tools: toolCard.map(([name, title, description]) => ({
+    name, title, description, inputSchema: inputSchemas[name]
+  })),
+  _meta: {
+    'co.khurak/readOnly': true,
+    'co.khurak/authentication': 'none',
+    'co.khurak/rateLimit': 'Fair use. Please cache for an hour; the menu changes rarely.',
+    'co.khurak/contact': 'khwrkco@gmail.com'
+  }
+}, null, 2) + '\n');

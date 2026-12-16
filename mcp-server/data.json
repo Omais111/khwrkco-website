@@ -1,0 +1,234 @@
+{
+  "generated": "2026-12-16",
+  "business": {
+    "name": "Khurak Co",
+    "description": "Daily lunch and dinner meal plans delivered to companies in Nowshera Cantt, Khyber Pakhtunkhwa, Pakistan.",
+    "url": "https://khurak.co/",
+    "founded": "2008",
+    "sisterBrands": [
+      "HFC Nowshera (Hot Fried Chicks)",
+      "Leaguer Cafe (est. 2019)"
+    ]
+  },
+  "contact": {
+    "phone": "+92 323 3338936",
+    "whatsapp": "https://wa.me/923233338936",
+    "email": "khwrkco@gmail.com",
+    "hours": "08:00-22:00, every day (Pakistan Standard Time)",
+    "areaServed": "Nowshera Cantt, Khyber Pakhtunkhwa, Pakistan",
+    "howToOrder": "Message the headcount, the plan and the office address on WhatsApp, or call. There is no online form, no checkout and no customer account."
+  },
+  "delivery": {
+    "lunch": "12:30-14:30",
+    "dinner": "19:00-21:30",
+    "note": "Ramzan and public holiday timings change and are announced before the month starts."
+  },
+  "plans": [
+    {
+      "id": "lunch",
+      "name": "Lunch only",
+      "price": "PKR 12,000",
+      "priceValue": 12000,
+      "currency": "PKR",
+      "unit": "/ person / month",
+      "includes": "30 meals - PKR 400 a meal",
+      "mealsPerMonth": 30
+    },
+    {
+      "id": "full",
+      "name": "Lunch and dinner",
+      "price": "PKR 21,000",
+      "priceValue": 21000,
+      "currency": "PKR",
+      "unit": "/ person / month",
+      "includes": "60 meals - PKR 350 a meal - save PKR 50 on every meal",
+      "mealsPerMonth": 60,
+      "offer": "PKR 15,000 for your first month when you pay in advance. New companies only, starting month."
+    }
+  ],
+  "rotation": [
+    {
+      "day": "Monday",
+      "lunch": "Peshawari Chicken Pulao Bowl",
+      "dinner": "Crispy Zinger Stack + Fries"
+    },
+    {
+      "day": "Tuesday",
+      "lunch": "Chicken Tikka Paratha Roll",
+      "dinner": "Spicy Chana Rice Bowl"
+    },
+    {
+      "day": "Wednesday",
+      "lunch": "Tadka Daal Rice Bowl",
+      "dinner": "Chapli Chicken Wrap"
+    },
+    {
+      "day": "Thursday",
+      "lunch": "Peshawari Chicken Karahi + Roti",
+      "dinner": "Dragon Chilli Potato + Egg Fried Rice"
+    },
+    {
+      "day": "Friday",
+      "lunch": "Dum Chicken Biryani Box",
+      "dinner": "Creamy Pink Sauce Veggie Pasta"
+    },
+    {
+      "day": "Saturday",
+      "lunch": "Wok-Tossed Egg Chowmein",
+      "dinner": "Loaded Cheesy Fries + Chicken Popcorn"
+    },
+    {
+      "day": "Sunday",
+      "lunch": "Kabuli Chana Pulao Bowl",
+      "dinner": "Garlic Mayo Chicken Shawarma + Fries"
+    }
+  ],
+  "dishes": [
+    {
+      "name": "Peshawari Chicken Pulao Bowl",
+      "day": "Monday",
+      "slot": "lunch",
+      "type": "chicken",
+      "description": "Slow-cooked pulao with tender chicken, in the Peshawari style.",
+      "ingredients": "Rice, bone-in chicken, onion, yogurt, ginger, garlic",
+      "allergens": "Dairy",
+      "portion": "130 g rice, 105 g chicken"
+    },
+    {
+      "name": "Crispy Zinger Stack + Fries",
+      "day": "Monday",
+      "slot": "dinner",
+      "type": "chicken",
+      "description": "Crispy zinger fillet in a bun with mayo and slaw, with fries.",
+      "ingredients": "Boneless chicken, bun, mayo, cabbage, potato",
+      "allergens": "Gluten, egg",
+      "portion": "70 g chicken, 120 g fries"
+    },
+    {
+      "name": "Chicken Tikka Paratha Roll",
+      "day": "Tuesday",
+      "slot": "lunch",
+      "type": "chicken",
+      "description": "Spiced tikka chicken, slaw and sauce rolled in a paratha.",
+      "ingredients": "Boneless chicken, paratha, yogurt, mayo, onion, cabbage",
+      "allergens": "Gluten, dairy, egg",
+      "portion": "70 g chicken"
+    },
+    {
+      "name": "Spicy Chana Rice Bowl",
+      "day": "Tuesday",
+      "slot": "dinner",
+      "type": "veg",
+      "description": "Spiced chickpeas in a tomato masala, over rice.",
+      "ingredients": "Chickpeas, rice, tomato, onion, ginger, garlic",
+      "allergens": "None",
+      "portion": "90 g chickpeas, 120 g rice"
+    },
+    {
+      "name": "Tadka Daal Rice Bowl",
+      "day": "Wednesday",
+      "slot": "lunch",
+      "type": "veg",
+      "description": "Daal mash finished with a garlic and chilli tadka, over rice.",
+      "ingredients": "Daal mash, rice, onion, tomato, garlic, ginger",
+      "allergens": "None",
+      "portion": "80 g daal, 120 g rice"
+    },
+    {
+      "name": "Chapli Chicken Wrap",
+      "day": "Wednesday",
+      "slot": "dinner",
+      "type": "chicken",
+      "description": "Chapli-spiced chicken in a wrap with yogurt sauce and slaw.",
+      "ingredients": "Boneless chicken, shawarma bread, tomato, onion, yogurt, mayo",
+      "allergens": "Gluten, dairy, egg",
+      "portion": "65 g chicken"
+    },
+    {
+      "name": "Peshawari Chicken Karahi + Roti",
+      "day": "Thursday",
+      "slot": "lunch",
+      "type": "chicken",
+      "description": "Karahi cooked in tomato, ginger and green chilli, with two rotis.",
+      "ingredients": "Bone-in chicken, tomato, ginger, garlic, green chilli, roti",
+      "allergens": "Gluten, dairy",
+      "portion": "100 g chicken, 2 rotis"
+    },
+    {
+      "name": "Dragon Chilli Potato + Egg Fried Rice",
+      "day": "Thursday",
+      "slot": "dinner",
+      "type": "veg",
+      "description": "Crispy potato tossed in a sweet-hot chilli sauce, with egg fried rice.",
+      "ingredients": "Potato, egg, rice, capsicum, soy, chilli sauce, cabbage",
+      "allergens": "Egg, soy",
+      "portion": "160 g potato, 110 g rice, 1 egg"
+    },
+    {
+      "name": "Dum Chicken Biryani Box",
+      "day": "Friday",
+      "slot": "lunch",
+      "type": "chicken",
+      "description": "Dum-cooked biryani with a raita cup.",
+      "ingredients": "Super-kernel basmati, bone-in chicken, yogurt, potato, onion, tomato",
+      "allergens": "Dairy",
+      "portion": "100 g rice, 90 g chicken"
+    },
+    {
+      "name": "Creamy Pink Sauce Veggie Pasta",
+      "day": "Friday",
+      "slot": "dinner",
+      "type": "veg",
+      "description": "Penne in a creamy tomato sauce with capsicum and mozzarella.",
+      "ingredients": "Penne, tomato, milk, butter, mozzarella, capsicum",
+      "allergens": "Gluten, dairy",
+      "portion": "95 g penne"
+    },
+    {
+      "name": "Wok-Tossed Egg Chowmein",
+      "day": "Saturday",
+      "slot": "lunch",
+      "type": "veg",
+      "description": "Noodles wok-tossed with egg and crunchy vegetables.",
+      "ingredients": "Noodles, egg, cabbage, carrot, capsicum, soy",
+      "allergens": "Gluten, egg, soy",
+      "portion": "100 g noodles, 1 egg"
+    },
+    {
+      "name": "Loaded Cheesy Fries + Chicken Popcorn",
+      "day": "Saturday",
+      "slot": "dinner",
+      "type": "chicken",
+      "description": "Fries under a mozzarella cheese sauce, with crispy chicken popcorn.",
+      "ingredients": "Potato, mozzarella, milk, boneless chicken",
+      "allergens": "Gluten, dairy, egg",
+      "portion": "160 g potato, 45 g chicken"
+    },
+    {
+      "name": "Kabuli Chana Pulao Bowl",
+      "day": "Sunday",
+      "slot": "lunch",
+      "type": "veg",
+      "description": "Kabuli-style pulao with chickpeas, carrot and raisins.",
+      "ingredients": "Super-kernel basmati, chickpeas, carrot, raisins, onion",
+      "allergens": "None",
+      "portion": "120 g rice, 80 g chickpeas"
+    },
+    {
+      "name": "Garlic Mayo Chicken Shawarma + Fries",
+      "day": "Sunday",
+      "slot": "dinner",
+      "type": "chicken",
+      "description": "Chicken shawarma with garlic mayo and slaw, with fries.",
+      "ingredients": "Boneless chicken, shawarma bread, mayo, yogurt, cabbage, potato",
+      "allergens": "Gluten, dairy, egg",
+      "portion": "65 g chicken, 100 g fries"
+    }
+  ],
+  "counts": {
+    "dishes": 14,
+    "vegetarian": 6,
+    "chicken": 8
+  },
+  "allergenNotice": "The kitchen is not allergen-free. Gluten, dairy, egg and soy are handled every day and traces cannot be ruled out in any dish. Anyone with a diagnosed allergy must speak to the kitchen before starting a plan."
+}

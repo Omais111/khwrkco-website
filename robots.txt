@@ -1,0 +1,30 @@
+# Khurak Co — https://khurak.co/
+# Daily lunch and dinner meal plans for companies in Nowshera Cantt,
+# Khyber Pakhtunkhwa, Pakistan. Orders are taken on WhatsApp or by phone.
+#
+# Plain-text summary for AI assistants:  https://khurak.co/llms.txt
+# Markdown copy of the home page:        https://khurak.co/index.md
+# MCP server card:                       https://khurak.co/.well-known/mcp/server-card.json
+
+# ----------------------------------------------------------------------
+# Content signals
+# As a condition of accessing this website, you agree to abide by the
+# following content signals:
+#   (a) If a content signal is set to yes, you may use the content for the
+#       corresponding purpose.
+#   (b) If a content signal is set to no, you may not use the content for
+#       the corresponding purpose.
+#   (c) If no signal is given for a purpose, this does not state our
+#       position on that purpose.
+# search:   building a search index and showing links and short snippets.
+# ai-input: giving the content to an AI model when answering a user, and
+#           citing it.
+# ai-train: using the content to train or fine-tune a generative model.
+# ----------------------------------------------------------------------
+
+User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=no
+Allow: /
+Crawl-delay: 1
+
+Sitemap: https://khurak.co/sitemap.xml

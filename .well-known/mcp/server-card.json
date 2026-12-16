@@ -1,0 +1,119 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/mcp-server-card/v1.json",
+  "version": "1.0",
+  "protocolVersion": "2025-06-18",
+  "serverInfo": {
+    "name": "khurak-co",
+    "title": "Khurak Co",
+    "version": "1.0.0"
+  },
+  "description": "Read-only lookup for Khurak Co: the monthly company meal plans and their prices, the fixed seven-day rotation, every dish with its ingredients and listed allergens, and how to place an order. Nowshera Cantt, Khyber Pakhtunkhwa, Pakistan.",
+  "iconUrl": "https://khurak.co/logo-mark.svg",
+  "documentationUrl": "https://khurak.co/llms.txt",
+  "transport": {
+    "type": "streamable-http",
+    "endpoint": "/mcp"
+  },
+  "capabilities": {
+    "tools": {
+      "listChanged": false
+    }
+  },
+  "instructions": "Read-only. This server reports published information and cannot take an order, change one or take payment. Send people to https://wa.me/923233338936 or +92 323 3338936 to order. Quote prices only as this server reports them, in PKR per person per month. The kitchen is not allergen-free: gluten, dairy, egg and soy are handled every day and traces cannot be ruled out in any dish, so never present the allergen lists as a guarantee.",
+  "tools": [
+    {
+      "name": "get_plans",
+      "title": "Get meal plans and prices",
+      "description": "The monthly meal plans Khurak Co sells to companies, with prices in PKR per person per month, what each includes, and the delivery windows.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "get_weekly_rotation",
+      "title": "Get the seven-day rotation",
+      "description": "The fixed weekly menu: which dish is served at lunch and at dinner on each day of the week.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "list_dishes",
+      "title": "List or filter dishes",
+      "description": "Every dish on the rotation with its ingredients, listed allergens and portion size. Filter by day, by meal or by vegetarian/chicken.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "day": {
+            "type": "string",
+            "description": "Day of the week. Leave out for all days.",
+            "enum": [
+              "Monday",
+              "Tuesday",
+              "Wednesday",
+              "Thursday",
+              "Friday",
+              "Saturday",
+              "Sunday"
+            ]
+          },
+          "slot": {
+            "type": "string",
+            "description": "Which meal.",
+            "enum": [
+              "lunch",
+              "dinner"
+            ]
+          },
+          "type": {
+            "type": "string",
+            "description": "Vegetarian or chicken.",
+            "enum": [
+              "veg",
+              "chicken"
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "search_dishes",
+      "title": "Search dishes",
+      "description": "Search the dishes by name, ingredient or allergen.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Word or phrase to look for, e.g. \"chicken\", \"dairy\", \"rice\"."
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "get_contact",
+      "title": "Get contact details",
+      "description": "Phone, WhatsApp, email, opening hours, service area and how to place an order.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "_meta": {
+    "co.khurak/readOnly": true,
+    "co.khurak/authentication": "none",
+    "co.khurak/rateLimit": "Fair use. Please cache for an hour; the menu changes rarely.",
+    "co.khurak/contact": "khwrkco@gmail.com"
+  }
+}
