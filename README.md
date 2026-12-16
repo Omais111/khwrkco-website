@@ -10,6 +10,8 @@ THE PAGES
   nav.js            The menu button on phones. All four pages share it.
   logo-mark.svg     The chef hat logo. Also the browser tab icon.
   photos/           Dish photos. See photos/FILENAMES.txt for the names.
+  team/             The chef's photo, beside the hygiene list. Swap the
+                    files for a new photo of the same names and sizes.
   town/             The four Nowshera photos in the "Eighteen years in
                     this town" band. Swap a file for a better one of the
                     same name and the band updates itself.
@@ -115,6 +117,10 @@ UPLOADING TO HOSTINGER
        brands/
          hfc-nowshera.jpg
          leaguer-cafe.jpg
+       team/
+         chef-680.webp
+         chef-1086.webp
+         chef-1086.jpg
        town/
          taj-building.jpg
          nowshera-aerial.jpg

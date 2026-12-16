@@ -209,6 +209,24 @@ details p{margin:10px 0 0;color:var(--muted);font-size:.95rem}
 .band .checks li{background:#1c1818;border-color:var(--band-line);color:var(--band-muted)}
 .band .checks li:hover{border-color:var(--brand)}
 .band .checks strong{color:#fff}
+
+/* --------------------------------------------------------------
+   THE CHEF, beside the hygiene list (#quality)
+   The photo is 3:4 and the frame is 3:4, so nothing is cropped off.
+   -------------------------------------------------------------- */
+.quality-grid{display:grid;grid-template-columns:minmax(250px,320px) 1fr;gap:26px;align-items:start;margin-top:28px}
+/* Cards hug their text here. Beside the photo the list is only two
+   columns wide, so a one-line card stretched to match a four-line
+   neighbour leaves a large empty box. */
+.quality-grid .checks{margin-top:0;align-items:start}
+.chef{margin:0}
+.chef picture{display:block;overflow:hidden;border-radius:var(--radius);border:1px solid var(--band-line);background:#0e0b0b}
+.chef img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover}
+.chef figcaption{margin-top:11px;font-size:.86rem;line-height:1.45;color:var(--band-muted)}
+@media (max-width:760px){
+  .quality-grid{grid-template-columns:1fr;gap:20px}
+  .chef{max-width:420px}
+}
 footer{background:var(--band);color:var(--band-muted);padding:44px 0;border-top:5px solid var(--brand)}
 footer .wm .k{color:#fff}
 footer .rule{color:var(--band-muted)}
