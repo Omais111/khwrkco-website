@@ -1772,9 +1772,18 @@
         '<li><b>Khurak Co</b> — the daily meal plan, for one person or a whole office. This site.</li>' +
         '<li><b>HFC Nowshera</b> — Hot Fried Chicks. The fryers and breading line, which is why the plan can carry a zinger, popcorn chicken and loaded fries.</li>' +
         '<li><b>Leaguer Cafe</b> — established 2019. Cafe service and contract catering, including tea break and Ramzan menus.</li></ul>' +
-        'As for what goes in the food: <b>Shan</b> and <b>National</b> masala, <b>Shangrila</b> and <b>Sabroso</b> ' +
-        'sauces, <b>Adam\u2019s</b> cheese and <b>K&amp;N\u2019s</b> frozen chicken, with sealed branded oil, fresh-dressed chicken and ' +
-        'vegetables bought the same day. No loose masala and no unbranded sauce.';
+        'Ask me about the brands that go <i>in</i> the food and I will list those separately.';
+    },
+    ingredients: function () {
+      return 'The brands we buy — the same ones you would pick up yourself:<ul>' +
+        '<li><b>Shan</b> and <b>National</b> \u2014 masala</li>' +
+        '<li><b>Shangrila</b> \u2014 ketchup and sauces</li>' +
+        '<li><b>Sabroso</b> \u2014 sauces and mayo</li>' +
+        '<li><b>Adam\u2019s</b> \u2014 cheese</li>' +
+        '<li><b>K&amp;N\u2019s</b> \u2014 frozen chicken and boneless wings</li></ul>' +
+        'With sealed branded cooking oil, fresh-dressed chicken and vegetables bought the same morning. ' +
+        'No loose masala, no unbranded sauce. Brand names belong to their owners \u2014 we buy their ' +
+        'products, we are not connected to them.';
     },
     greet: function () {
       return 'Wa alaikum assalam. I can tell you the prices, what is cooking on any day, what is in any dish, ' +
@@ -1828,7 +1837,8 @@
     [/spicy|spice|mirch|chilli|chili|hot food|mild|teekha/i, 'spice'],
     [/container|packag|packing|box|tiffin|disposable|plate|crate|hygien|sealed/i, 'packing'],
     [/hygiene|clean|fresh|stale|same day|quality|how do you cook|standard|visit|kitchen|safe food/i, 'quality'],
-    [/hfc|leaguer|other business|brands?|cater|wedding|event|function|fried chicken|shan\b|national\b|shangrila|shangri|sabroso|adams?\b|k ?& ?n|\bk and n\b|masala|ketchup|which (oil|cheese|sauce)|what (oil|cheese|sauce|masala)|ingredient brand/i, 'brands'],
+    [/ingredient|masala|ketchup|mayo|\bsauces?\b|cooking oil|\bghee\b|cheese|shan\b|national\b|shangrila|shangri|sabroso|adams?\b|k ?& ?n|\bk and n\b|which brands?|what brands?|whose brand|brands? (do|does|are|you)|which (oil|cheese|sauce)|what (oil|cheese|sauce|masala)|\bbrands?\b/i, 'ingredients'],
+    [/hfc|leaguer|other business|fried chicken|three business|cater|wedding|event|function|same kitchen|your group|your (other )?businesses/i, 'brands'],
     [/who are you|about you|how long|experience|since when|years|history|established|tajurba/i, 'about'],
     [/price|cost|rate|how much|kitna|kitne|charge|budget|quote|discount|cheap|expensive|per meal|per head|per person|includ|how many meals|meals (in|a) (a )?month|\b(30|60) meals\b|plans?\b/i, 'price'],
     [/vegetarian|\bveg\b|meat.?free|no chicken|without chicken|sabzi/i, 'veg'],
@@ -1846,7 +1856,7 @@
                ['Delivery areas', 'delivery'], ['If the number changes', 'headcount'],
                ['Can I try it first?', 'trial'], ['How the food is cooked', 'quality'],
                ['How do I order?', 'order'], ['Payment', 'pay'],
-               ['Which brands?', 'brands']];
+               ['Which brands?', 'ingredients']];
 
   function respond(key, text) { think(answers[key](text)); }
 
