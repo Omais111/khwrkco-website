@@ -846,10 +846,16 @@
 <div id="top"></div>
 
 <section class="hero">
-  <!-- A phone gets the 760px copy (107 KB), not the desktop one: the
-       photo sits under a dark wash there and fades out below the
-       headline, so the detail would be paid for and never seen. -->
+  <!-- A phone gets the 760px copy, not the desktop one: the photo sits
+       under a dark wash there and fades out below the headline, so the
+       detail would be paid for and never seen.
+       WebP first, and not only because it is smaller — Hostinger
+       re-encodes every JPEG it serves at quality 85, which made the
+       files BIGGER than the ones uploaded (760px: 110 KB uploaded,
+       143 KB served). WebP passes through untouched. The .jpg lines are
+       the fallback for a browser too old to read WebP. -->
   <picture class="hero-photo">
+    <source media="(max-width:899px)" type="image/webp" srcset="hero/taj-760.webp">
     <source media="(max-width:899px)" srcset="hero/taj-760.jpg">
     <source type="image/webp" srcset="hero/taj-1440.webp">
     <img src="hero/taj-1440.jpg" alt="" width="1440" height="1080"
