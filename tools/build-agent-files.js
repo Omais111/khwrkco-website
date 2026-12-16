@@ -234,6 +234,12 @@ container inside a covered crate. Customers can visit during cooking hours.
 - **HFC Nowshera** — Hot Fried Chicks, the fryer and breading line.
 - **Leaguer Cafe** — established 2019, cafe service and contract catering.
 
+## Nowshera
+
+Khurak Co has cooked in Nowshera since 2007, from the years when no one
+else was doing it here. The kitchen, the brands and the companies we
+deliver to are all in Nowshera Cantt and the areas around it.
+
 ## Questions companies ask
 
 ${faq.map(f => `**${f.q}**\n\n${f.a}`).join('\n\n')}

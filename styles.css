@@ -463,3 +463,48 @@ header[data-nav="open"] .nav-toggle span:nth-child(3){transform:translateY(-7px)
   .bot-head b{font-size:1.1rem}
   .bot{max-height:calc(100dvh - 160px)}
 }
+
+/* --------------------------------------------------------------
+   NOWSHERA PHOTO STRIP  (#nowshera)
+   Four photos of the town. Each figure carries an aspect ratio so
+   the grid rows have a height before the pictures arrive — that is
+   what stops the page from jumping as they load. The pictures fill
+   whatever shape the row ends up being, cropped from the centre.
+   -------------------------------------------------------------- */
+.town{display:grid;gap:14px;margin-top:30px;grid-template-columns:repeat(6,1fr)}
+.town figure{margin:0;position:relative;overflow:hidden;border-radius:var(--radius);
+  border:1px solid var(--line);background:var(--band);min-width:0}
+.town img{display:block;width:100%;height:100%;object-fit:cover;
+  transition:transform .7s cubic-bezier(.22,.8,.3,1)}
+.town figure:hover img{transform:scale(1.05)}
+.town figcaption{position:absolute;left:0;right:0;bottom:0;padding:30px 14px 11px;
+  color:#fff;font-size:.84rem;line-height:1.35;
+  background:linear-gradient(to top,rgba(0,0,0,.8),rgba(0,0,0,.45) 48%,rgba(0,0,0,0))}
+.town-a{grid-column:1/5;aspect-ratio:16/9}
+.town-b{grid-column:5/7;aspect-ratio:6/7}
+.town-c{grid-column:1/5;aspect-ratio:2/1}
+.town-d{grid-column:5/7;aspect-ratio:1/1}
+@media (prefers-reduced-motion:reduce){
+  .town img{transition:none}
+  .town figure:hover img{transform:none}
+}
+@media (max-width:899px){
+  .town{grid-template-columns:repeat(2,1fr);gap:12px}
+  /* Rows are set by hand here. Left to itself the grid puts the two
+     full-width pictures on rows of their own and leaves a hole. */
+  .town-a{grid-column:1/3;grid-row:1;aspect-ratio:16/9}
+  .town-b{grid-column:1/2;grid-row:2;aspect-ratio:1/1}
+  .town-d{grid-column:2/3;grid-row:2;aspect-ratio:1/1}
+  .town-c{grid-column:1/3;grid-row:3;aspect-ratio:2/1}
+}
+@media (max-width:560px){
+  .town{grid-template-columns:1fr;gap:10px}
+  /* grid-row is set by hand at the tablet width, so it has to be
+     handed back to the browser here or the stack comes out jumbled. */
+  .town-a,.town-b,.town-c,.town-d{grid-column:1/-1;grid-row:auto}
+  .town-a{aspect-ratio:3/2}
+  .town-b{aspect-ratio:4/5}
+  .town-c{aspect-ratio:2/1}
+  .town-d{aspect-ratio:4/3}
+  .town figcaption{font-size:.8rem;padding:26px 12px 10px}
+}
