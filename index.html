@@ -219,6 +219,20 @@ footer .foot-note{border-top-color:var(--band-line);color:var(--band-muted)}
 .action-bar .btn{flex:1}
 @media (max-width:560px){.action-bar{display:flex}body{padding-bottom:74px}}
 
+/* Group brands */
+.brands{display:grid;grid-template-columns:repeat(auto-fit,minmax(236px,1fr));gap:18px;margin-top:30px}
+.brand-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:transform .25s cubic-bezier(.22,.8,.3,1),border-color .25s ease,box-shadow .25s ease}
+.brand-card:hover{transform:translateY(-4px);border-color:var(--brand);box-shadow:0 10px 28px rgba(0,0,0,.09)}
+.brand-card img{width:100%;height:auto;aspect-ratio:1/1;object-fit:contain;display:block;background:var(--tile,var(--band))}
+.brand-tile{aspect-ratio:1/1;background:var(--band);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+.brand-tile img{width:94px;height:66px;aspect-ratio:auto;object-fit:contain}
+.brand-tile .wm{font-size:2rem}
+.brand-tile .wm .k{color:#fff}
+.brand-body{padding:16px 18px;display:flex;flex-direction:column;gap:5px;flex:1}
+.brand-body h3{font-size:1.35rem}
+.brand-body b{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--brand);font-weight:700}
+.brand-body p{margin:3px 0 0;color:var(--muted);font-size:.91rem;line-height:1.5}
+
 /* Ticker strip */
 .ticker{background:var(--brand);color:#fff;overflow:hidden;border-bottom:5px solid var(--band);padding:11px 0}
 .ticker-row{display:flex;width:max-content;gap:0;animation:slide 26s linear infinite}
@@ -304,6 +318,7 @@ footer .foot-note{border-top-color:var(--band-line);color:var(--band-muted)}
       <a href="#rotation">Weekly menu</a>
       <a href="#dishes">Dishes</a>
       <a href="#quality">Quality</a>
+      <a href="#group">Our brands</a>
       <a href="#contact">Contact</a>
     </nav>
     <a class="btn btn-primary" href="#contact">Get a quote</a>
@@ -448,6 +463,46 @@ footer .foot-note{border-top-color:var(--band-line);color:var(--band-muted)}
         <h3>Where we deliver</h3>
         <p class="sec-intro" style="margin-top:10px">Nowshera Cantt and the areas around it. If your office is a little outside, call us — we will usually find a way.</p>
       </div>
+    </div>
+  </div>
+</section>
+
+<section id="group" data-reveal>
+  <div class="wrap">
+    <h2>One kitchen, three businesses</h2>
+    <p class="sec-intro">The meal plan does not come out of a home kitchen. It comes out of the same kitchen that runs a fried chicken brand and a cafe, which is why a company plan can carry zingers, pasta and chowmein instead of the same salan every day.</p>
+    <div class="brands">
+
+      <article class="brand-card">
+        <div class="brand-tile">
+          <img src="logo-mark.svg" alt="" width="94" height="66">
+          <span class="wm"><span class="k">khurak</span><span class="co">co</span></span>
+        </div>
+        <div class="brand-body">
+          <b>Meal plans</b>
+          <h3>Khurak Co</h3>
+          <p>Daily lunch and dinner plans for companies across Nowshera Cantt. The business this site is about.</p>
+        </div>
+      </article>
+
+      <article class="brand-card">
+        <img src="brands/hfc-nowshera.jpg" alt="HFC Hot Fried Chicks, Nowshera" loading="lazy" width="640" height="640" style="--tile:#c60001">
+        <div class="brand-body">
+          <b>Fried chicken</b>
+          <h3>HFC Nowshera</h3>
+          <p>Hot Fried Chicks. The fryers, the marinade and the breading behind the zinger, the popcorn chicken and the loaded fries on the plan.</p>
+        </div>
+      </article>
+
+      <article class="brand-card">
+        <img src="brands/leaguer-cafe.jpg" alt="Leaguer Cafe, established 2019" loading="lazy" width="640" height="591" style="--tile:#573c35">
+        <div class="brand-body">
+          <b>Cafe and catering</b>
+          <h3>Leaguer Cafe</h3>
+          <p>Established 2019. Cafe service and contract catering, including weekly tea break and Ramzan refreshment menus.</p>
+        </div>
+      </article>
+
     </div>
   </div>
 </section>
