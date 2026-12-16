@@ -1,6 +1,6 @@
 # Eighteen years in one kitchen
 
-Khurak Co delivers a daily lunch and dinner plan to companies in Nowshera Cantt. It is not a new idea built on a spreadsheet. It is the newest thing to come out of a kitchen that has been feeding Nowshera since 2008.
+Khurak Co delivers a daily lunch and dinner plan across Nowshera Cantt — to students and hostelites, to people working long shifts, to new mothers and families, and to offices. It is not a new idea built on a spreadsheet. It is the newest thing to come out of a kitchen that has been feeding Nowshera since 2008.
 
 ## How it started
 
@@ -10,8 +10,8 @@ We began in Nowshera when almost nobody was delivering cooked food to people's d
 
 The same kitchen and the same team run three things:
 
-- **Khurak Co** — the daily meal plan for companies. This site.
-- **HFC Nowshera** — Hot Fried Chicks. The fryers, marinade and breading line, which is why a company plan can carry a zinger, popcorn chicken and loaded fries at all.
+- **Khurak Co** — the daily meal plan, for one person or a whole office. This site.
+- **HFC Nowshera** — Hot Fried Chicks. The fryers, marinade and breading line, which is why the plan can carry a zinger, popcorn chicken and loaded fries at all.
 - **Leaguer Cafe** — established 2019. Cafe service and contract catering, including weekly tea break and Ramzan refreshment menus.
 
 That matters more than it sounds. A kitchen set up only for desi food cannot credibly put pasta, chowmein and a shawarma on a weekly rotation. Ours already cooks all of it every day for other customers.
@@ -24,7 +24,7 @@ Any customer can walk into the kitchen during cooking hours and look. We would r
 
 ## Who we cook for
 
-Companies in Nowshera Cantt and the areas around it — offices, and sites where staff would otherwise leave the building to find lunch. The plan is sold per person per month and billed to the company. Vegetarian-only, no-beef and milder portions are set per person at sign-up.
+Anyone in Nowshera Cantt and the areas around it who would rather not cook twice a day: NMC students and hostelites, people on long shifts, new mothers, families taking a month off the kitchen, and offices feeding a whole floor. The plan is sold per person per month, with no minimum — one person can take it on the same terms as a company of forty. A company pays on one invoice; an individual pays for themselves. Vegetarian-only, no-beef and milder portions are set per person at sign-up.
 
 ---
 

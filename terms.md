@@ -1,24 +1,24 @@
 # Terms and privacy
 
-Plain terms for the company meal plan. Anything agreed in writing with your company overrides what is written here.
+Plain terms for the meal plan, whether you are one person or a company. Anything agreed with you in writing overrides what is written here.
 
 ## The plan
 
-- Plans are priced per person, per month, and billed to the company.
+- Plans are priced per person, per month. There is no minimum number of people. A company is billed on one invoice; an individual pays for their own plan.
 - The lunch-only plan is one meal a day. The full plan is one lunch and one dinner a day.
 - The menu follows a fixed seven-day rotation, published on this site. We may substitute a dish when an ingredient is not available that day.
 
 ## Payment
 
 - Monthly in advance, by bank transfer or Easypaisa, against an invoice issued before the month starts.
-- The first-month introductory rate applies to new companies only, for the starting month, and only when paid in advance.
-- The month is settled on the headcount actually delivered.
+- The first-month introductory rate applies to anyone starting a new plan, for the starting month only, and only when paid in advance.
+- The month is settled on the number of meals actually delivered.
 
-## Headcount, pauses and cancellation
+## Changes, pauses and cancellation
 
-- Headcount changes take effect the next day when we are told at least one day in advance.
+- A change in the number of people takes effect the next day when we are told at least one day in advance.
 - Days paused with a day's notice are added to the end of the month rather than lost.
-- Either side may end the plan at the end of a paid month. We do not lock companies into a term.
+- Either side may end the plan at the end of a paid month. Nobody is locked into a term.
 
 ## Delivery
 
@@ -30,14 +30,14 @@ Plain terms for the company meal plan. Anything agreed in writing with your comp
 
 - Every dish on this site lists its main ingredients and the common allergens it contains.
 - **Our kitchen is not allergen-free.** Gluten, dairy, egg and soy are handled daily, and we cannot guarantee that any dish is free of traces of them.
-- If a member of your staff has a diagnosed allergy, speak to us before starting. We will tell you honestly whether we can cook for them safely rather than guess.
+- If you or anyone you are ordering for has a diagnosed allergy, speak to us before starting. We will tell you honestly whether we can cook for them safely rather than guess.
 - Meals are cooked for same-day eating. Eat them within two hours of delivery, or refrigerate them. We are not responsible for food held longer than that.
 - Vegetarian, no-beef and milder portions are set per person at sign-up and can be changed with a day's notice.
 
 ## Privacy
 
 - This website sets no cookies, runs no analytics and no advertising, and collects nothing from visitors. There is no form on it.
-- What we hold is what you send us: a company name, a contact name and number, a delivery address and a headcount. We use it to cook and deliver your order and to invoice you.
+- What we hold is what you send us: a name (your own or a company&rsquo;s), a contact number, a delivery address and how many people. We use it to cook and deliver your order and to bill you.
 - We do not sell or share it. Order conversations happen on WhatsApp, which is operated by its own provider under its own terms.
 - Ask us to delete your details at any time and we will, except what tax rules require us to keep on invoices.
 

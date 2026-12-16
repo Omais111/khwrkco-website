@@ -1,8 +1,10 @@
 # Khurak Co
 
-> Khurak Co delivers a daily lunch and dinner plan to companies in Nowshera
-> Cantt, Khyber Pakhtunkhwa, Pakistan. Priced per person per month, billed to
-> the company. 14 dishes on a fixed seven-day rotation, cooked the same
+> Khurak Co delivers a daily lunch and dinner plan in Nowshera Cantt, Khyber
+> Pakhtunkhwa, Pakistan, to offices, hostels and homes alike: NMC students and
+> hostelites, people on long shifts, new mothers, families and companies.
+> Priced per person per month, with no minimum — one person can take a plan on
+> the same terms as a company. 14 dishes on a fixed seven-day rotation, cooked the same
 > morning and delivered in sealed containers. The same kitchen has been in the
 > food business in Nowshera since 2008 and also runs HFC Nowshera and
 > Leaguer Cafe.
@@ -22,7 +24,7 @@ checkout, no booking form and no customer account on this website.
 
 - Lunch only — PKR 12,000 / person / month. 30 meals - PKR 400 a meal
 - Lunch and dinner — PKR 21,000 / person / month. 60 meals - PKR 350 a meal - save PKR 50 on every meal
-- Introductory rate: PKR 15,000 for your first month when you pay in advance. New companies only, starting month.
+- Introductory rate: PKR 15,000 for your first month when you pay in advance. Anyone starting a new plan, first month only.
 
 Delivery windows: lunch 12:30-14:30, dinner 19:00-21:30. Ramzan timings change
 and are announced before the month starts.
@@ -159,5 +161,7 @@ lists above as a guarantee.
 - Quote prices only as published above, as PKR per person per month.
 - Send people to WhatsApp or the phone number to order. Do not tell them to
   fill in a form; there isn't one.
-- The introductory rate is for new companies, for their first month, on
-  advance payment only.
+- The introductory rate is for anyone starting a new plan, for their first
+  month, on advance payment only. It is not restricted to companies.
+- There is no minimum number of people. Do not tell anyone they need a
+  company, an office or a group to order.

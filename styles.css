@@ -177,6 +177,16 @@ td:first-child{font-weight:600;white-space:nowrap}
 .steps li{counter-increment:s}
 .steps li::before{content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:4px;background:var(--brand);color:#fff;font-family:var(--font-display);font-weight:800;font-size:1.5rem;margin-bottom:12px}
 .steps p{margin:6px 0 0;color:var(--muted);font-size:.95rem}
+/* --------------------------------------------------------------
+   WHO THE PLAN IS FOR  (#who)
+   Same card shape as the hygiene list, on the light background.
+   -------------------------------------------------------------- */
+.who{list-style:none;padding:0;margin:28px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(252px,1fr));gap:14px;align-items:start}
+.who li{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;font-size:.95rem;color:var(--muted);
+  transition:transform .25s cubic-bezier(.22,.8,.3,1),border-color .25s ease}
+.who li:hover{transform:translateY(-2px);border-color:var(--brand)}
+.who strong{display:block;color:var(--ink);font-weight:600;margin-bottom:3px}
+
 .checks{list-style:none;padding:0;margin:28px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
 .checks li{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;font-size:.95rem;color:var(--muted)}
 .checks strong{display:block;color:var(--ink);font-weight:600;margin-bottom:3px}

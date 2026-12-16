@@ -37,7 +37,7 @@ var PLANS = {
     unit: "/ person / month",
     note: "60 meals · PKR 350 a meal — save PKR 50 on every meal",
     offer: "PKR 15,000 for your first month",
-    offerRest: " when you pay in advance. New companies only, starting month."
+    offerRest: " when you pay in advance. Anyone starting a new plan, first month only."
   }
 };
 

@@ -12,7 +12,7 @@ Every order and every quote goes through WhatsApp or a phone call. There is no f
 
 ## Getting a quote
 
-Send us three things and we come back the same day with a rate and a delivery window: how many staff, which plan, and your office address.
+Send us three things and we come back the same day with a rate and a delivery window: how many people, which plan, and the address — an office, a hostel room or a house. One person is enough.
 
 ## Delivery windows
 

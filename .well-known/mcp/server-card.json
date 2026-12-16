@@ -7,7 +7,7 @@
     "title": "Khurak Co",
     "version": "1.0.0"
   },
-  "description": "Read-only lookup for Khurak Co: the monthly company meal plans and their prices, the fixed seven-day rotation, every dish with its ingredients and listed allergens, and how to place an order. Nowshera Cantt, Khyber Pakhtunkhwa, Pakistan.",
+  "description": "Read-only lookup for Khurak Co: the monthly meal plans and their prices, the fixed seven-day rotation, every dish with its ingredients and listed allergens, and how to place an order. Nowshera Cantt, Khyber Pakhtunkhwa, Pakistan.",
   "iconUrl": "https://khurak.co/logo-mark.svg",
   "documentationUrl": "https://khurak.co/llms.txt",
   "transport": {
@@ -24,7 +24,7 @@
     {
       "name": "get_plans",
       "title": "Get meal plans and prices",
-      "description": "The monthly meal plans Khurak Co sells to companies, with prices in PKR per person per month, what each includes, and the delivery windows.",
+      "description": "The monthly meal plans Khurak Co sells, with prices in PKR per person per month, what each includes, and the delivery windows. Open to anyone - students, individuals, families and companies - with no minimum number of people.",
       "inputSchema": {
         "type": "object",
         "properties": {},

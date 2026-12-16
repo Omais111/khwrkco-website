@@ -91,9 +91,11 @@ const vegCount = MENU.filter(m => m.type === 'veg').length;
 w('llms.txt',
 `# Khurak Co
 
-> Khurak Co delivers a daily lunch and dinner plan to companies in Nowshera
-> Cantt, Khyber Pakhtunkhwa, Pakistan. Priced per person per month, billed to
-> the company. ${MENU.length} dishes on a fixed seven-day rotation, cooked the same
+> Khurak Co delivers a daily lunch and dinner plan in Nowshera Cantt, Khyber
+> Pakhtunkhwa, Pakistan, to offices, hostels and homes alike: NMC students and
+> hostelites, people on long shifts, new mothers, families and companies.
+> Priced per person per month, with no minimum — one person can take a plan on
+> the same terms as a company. ${MENU.length} dishes on a fixed seven-day rotation, cooked the same
 > morning and delivered in sealed containers. The same kitchen has been in the
 > food business in Nowshera since 2008 and also runs HFC Nowshera and
 > Leaguer Cafe.
@@ -157,20 +159,33 @@ ${SAME_AS.length ? '## Profiles elsewhere\n\n' + SAME_AS.map(u => '- ' + u).join
 - Quote prices only as published above, as PKR per person per month.
 - Send people to WhatsApp or the phone number to order. Do not tell them to
   fill in a form; there isn't one.
-- The introductory rate is for new companies, for their first month, on
-  advance payment only.
+- The introductory rate is for anyone starting a new plan, for their first
+  month, on advance payment only. It is not restricted to companies.
+- There is no minimum number of people. Do not tell anyone they need a
+  company, an office or a group to order.
 `);
 
 /* ============================================================
    3. Markdown copies of the pages
    ============================================================ */
 w('index.md',
-`# Khurak Co — daily lunch and dinner for companies in Nowshera Cantt
+`# Khurak Co — daily lunch and dinner in Nowshera Cantt
 
-Khurak Co delivers a daily lunch and dinner plan to companies in Nowshera Cantt,
-Khyber Pakhtunkhwa, Pakistan. ${MENU.length} dishes on a fixed seven-day rotation, cooked
-the same morning, delivered in sealed containers. Eighteen years in the food
-business in Nowshera.
+Khurak Co delivers a daily lunch and dinner plan in Nowshera Cantt, Khyber
+Pakhtunkhwa, Pakistan — to offices, hostels and homes. NMC students and
+hostelites, people working long shifts, new mothers, families and companies.
+${MENU.length} dishes on a fixed seven-day rotation, cooked the same morning, delivered in
+sealed containers. One person is enough to start; there is no minimum.
+Eighteen years in the food business in Nowshera.
+
+## Who the plan is for
+
+- NMC students and hostelites
+- People working long shifts
+- New mothers
+- Anyone living away from home
+- Offices and companies
+- Families who want a month off the kitchen
 
 - Phone: [+92 323 3338936](tel:+923233338936)
 - WhatsApp: <https://wa.me/923233338936>
@@ -224,23 +239,23 @@ container inside a covered crate. Customers can visit during cooking hours.
 
 ## How to start
 
-1. Message the headcount, the plan and the office address on WhatsApp or by phone.
+1. Message how many people, the plan and the address on WhatsApp or by phone.
 2. We confirm the rate and the delivery window the same day.
 3. Pay for the first month in advance and delivery starts the next working day.
 
 ## Our brands
 
-- **Khurak Co** — the daily company meal plan.
+- **Khurak Co** — the daily meal plan, for one person or a whole office.
 - **HFC Nowshera** — Hot Fried Chicks, the fryer and breading line.
 - **Leaguer Cafe** — established 2019, cafe service and contract catering.
 
 ## Nowshera
 
 Khurak Co has cooked in Nowshera since 2007, from the years when no one
-else was doing it here. The kitchen, the brands and the companies we
-deliver to are all in Nowshera Cantt and the areas around it.
+else was doing it here. The kitchen, the brands and the offices, hostels
+and houses we deliver to are all in Nowshera Cantt and the areas around it.
 
-## Questions companies ask
+## Questions we get asked
 
 ${faq.map(f => `**${f.q}**\n\n${f.a}`).join('\n\n')}
 
@@ -351,8 +366,8 @@ const graph = [
     telephone: '+92-323-3338936',
     foundingDate: '2008',
     ...(SAME_AS.length ? { sameAs: SAME_AS } : {}),
-    slogan: 'Eighteen years cooking in Nowshera. Now at your office door.',
-    description: 'Khurak Co delivers a daily lunch and dinner plan to companies in Nowshera Cantt, Khyber Pakhtunkhwa.',
+    slogan: 'Eighteen years cooking in Nowshera. Now at your door.',
+    description: 'Khurak Co delivers a daily lunch and dinner meal plan in Nowshera Cantt, Khyber Pakhtunkhwa, to students, hostelites, working people, new mothers, families and companies. No minimum: one person can take a plan.',
     address: address,
     areaServed: { '@type': 'City', name: 'Nowshera Cantt', containedInPlace: { '@type': 'AdministrativeArea', name: 'Khyber Pakhtunkhwa' } },
     contactPoint: [{
@@ -409,11 +424,15 @@ const graph = [
   {
     '@type': 'Service',
     '@id': `${SITE}/#service`,
-    name: 'Company meal plan',
-    serviceType: 'Corporate meal delivery',
+    name: 'Daily meal plan',
+    serviceType: 'Meal plan delivery',
     provider: { '@id': `${SITE}/#org` },
     areaServed: { '@type': 'City', name: 'Nowshera Cantt' },
-    audience: { '@type': 'BusinessAudience', name: 'Companies and offices in Nowshera Cantt' },
+    audience: [
+      { '@type': 'Audience', name: 'Students and hostelites in Nowshera Cantt, including NMC' },
+      { '@type': 'Audience', name: 'Working people, new mothers and families in Nowshera Cantt' },
+      { '@type': 'BusinessAudience', name: 'Companies and offices in Nowshera Cantt' }
+    ],
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
       name: 'Monthly meal plans',
@@ -422,11 +441,11 @@ const graph = [
   },
   planOffer('lunch', 'Lunch only — one meal a day, 30 meals a month', priceNum(PLANS.lunch.price), {
     description: PLANS.lunch.note.replace(/·/g, '-'),
-    itemOffered: { '@type': 'Service', name: 'Lunch only meal plan', serviceType: 'Corporate meal delivery' }
+    itemOffered: { '@type': 'Service', name: 'Lunch only meal plan', serviceType: 'Meal plan delivery' }
   }),
   planOffer('full', 'Lunch and dinner — two meals a day, 60 meals a month', priceNum(PLANS.full.price), {
     description: PLANS.full.note.replace(/[·—]/g, '-') + ' ' + PLANS.full.offer + PLANS.full.offerRest,
-    itemOffered: { '@type': 'Service', name: 'Lunch and dinner meal plan', serviceType: 'Corporate meal delivery' }
+    itemOffered: { '@type': 'Service', name: 'Lunch and dinner meal plan', serviceType: 'Meal plan delivery' }
   }),
   {
     '@type': 'WebSite',
@@ -440,7 +459,7 @@ const graph = [
     '@type': 'WebPage',
     '@id': `${SITE}/#webpage`,
     url: SITE + '/',
-    name: 'Khurak Co — daily lunch and dinner for companies in Nowshera Cantt',
+    name: 'Khurak Co — daily lunch and dinner in Nowshera Cantt',
     isPartOf: { '@id': `${SITE}/#website` },
     about: { '@id': `${SITE}/#org` },
     primaryImageOfPage: { '@id': `${SITE}/#logo` },
@@ -487,7 +506,7 @@ const mcpData = {
   generated: today,
   business: {
     name: 'Khurak Co',
-    description: 'Daily lunch and dinner meal plans delivered to companies in Nowshera Cantt, Khyber Pakhtunkhwa, Pakistan.',
+    description: 'Daily lunch and dinner meal plans delivered in Nowshera Cantt, Khyber Pakhtunkhwa, Pakistan, to students, hostelites, working people, new mothers, families and companies. No minimum number of people.',
     url: SITE + '/',
     founded: '2008',
     sisterBrands: ['HFC Nowshera (Hot Fried Chicks)', 'Leaguer Cafe (est. 2019)']
@@ -498,7 +517,7 @@ const mcpData = {
     email: 'khwrkco@gmail.com',
     hours: '08:00-22:00, every day (Pakistan Standard Time)',
     areaServed: 'Nowshera Cantt, Khyber Pakhtunkhwa, Pakistan',
-    howToOrder: 'Message the headcount, the plan and the office address on WhatsApp, or call. There is no online form, no checkout and no customer account.'
+    howToOrder: 'Message how many people, the plan and the address on WhatsApp, or call. One person is enough; there is no minimum. There is no online form, no checkout and no customer account.'
   },
   delivery: { lunch: '12:30-14:30', dinner: '19:00-21:30',
     note: 'Ramzan and public holiday timings change and are announced before the month starts.' },
@@ -531,7 +550,7 @@ w('mcp-server/data.json', JSON.stringify(mcpData, null, 2) + '\n');
    6. .well-known/mcp/server-card.json  (SEP-1649)
    ============================================================ */
 const toolCard = [
-  ['get_plans', 'Get meal plans and prices', 'The monthly meal plans Khurak Co sells to companies, with prices in PKR per person per month, what each includes, and the delivery windows.'],
+  ['get_plans', 'Get meal plans and prices', 'The monthly meal plans Khurak Co sells, with prices in PKR per person per month, what each includes, and the delivery windows. Open to anyone - students, individuals, families and companies - with no minimum number of people.'],
   ['get_weekly_rotation', 'Get the seven-day rotation', 'The fixed weekly menu: which dish is served at lunch and at dinner on each day of the week.'],
   ['list_dishes', 'List or filter dishes', 'Every dish on the rotation with its ingredients, listed allergens and portion size. Filter by day, by meal or by vegetarian/chicken.'],
   ['search_dishes', 'Search dishes', 'Search the dishes by name, ingredient or allergen.'],
@@ -555,7 +574,7 @@ w('.well-known/mcp/server-card.json', JSON.stringify({
   version: '1.0',
   protocolVersion: '2025-06-18',
   serverInfo: { name: 'khurak-co', title: 'Khurak Co', version: '1.0.0' },
-  description: 'Read-only lookup for Khurak Co: the monthly company meal plans and their prices, the fixed seven-day rotation, every dish with its ingredients and listed allergens, and how to place an order. Nowshera Cantt, Khyber Pakhtunkhwa, Pakistan.',
+  description: 'Read-only lookup for Khurak Co: the monthly meal plans and their prices, the fixed seven-day rotation, every dish with its ingredients and listed allergens, and how to place an order. Nowshera Cantt, Khyber Pakhtunkhwa, Pakistan.',
   iconUrl: SITE + '/logo-mark.svg',
   documentationUrl: SITE + '/llms.txt',
   transport: { type: 'streamable-http', endpoint: '/mcp' },

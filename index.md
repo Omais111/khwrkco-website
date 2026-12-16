@@ -1,9 +1,20 @@
-# Khurak Co — daily lunch and dinner for companies in Nowshera Cantt
+# Khurak Co — daily lunch and dinner in Nowshera Cantt
 
-Khurak Co delivers a daily lunch and dinner plan to companies in Nowshera Cantt,
-Khyber Pakhtunkhwa, Pakistan. 14 dishes on a fixed seven-day rotation, cooked
-the same morning, delivered in sealed containers. Eighteen years in the food
-business in Nowshera.
+Khurak Co delivers a daily lunch and dinner plan in Nowshera Cantt, Khyber
+Pakhtunkhwa, Pakistan — to offices, hostels and homes. NMC students and
+hostelites, people working long shifts, new mothers, families and companies.
+14 dishes on a fixed seven-day rotation, cooked the same morning, delivered in
+sealed containers. One person is enough to start; there is no minimum.
+Eighteen years in the food business in Nowshera.
+
+## Who the plan is for
+
+- NMC students and hostelites
+- People working long shifts
+- New mothers
+- Anyone living away from home
+- Offices and companies
+- Families who want a month off the kitchen
 
 - Phone: [+92 323 3338936](tel:+923233338936)
 - WhatsApp: <https://wa.me/923233338936>
@@ -17,7 +28,7 @@ business in Nowshera.
 | Lunch only | PKR 12,000 / person / month | 30 meals - PKR 400 a meal |
 | Lunch and dinner | PKR 21,000 / person / month | 60 meals - PKR 350 a meal - save PKR 50 on every meal |
 
-**PKR 15,000 for your first month** when you pay in advance. New companies only, starting month.
+**PKR 15,000 for your first month** when you pay in advance. Anyone starting a new plan, first month only.
 
 Delivery: lunch 12:30-14:30, dinner 19:00-21:30.
 
@@ -189,47 +200,47 @@ container inside a covered crate. Customers can visit during cooking hours.
 
 ## How to start
 
-1. Message the headcount, the plan and the office address on WhatsApp or by phone.
+1. Message how many people, the plan and the address on WhatsApp or by phone.
 2. We confirm the rate and the delivery window the same day.
 3. Pay for the first month in advance and delivery starts the next working day.
 
 ## Our brands
 
-- **Khurak Co** — the daily company meal plan.
+- **Khurak Co** — the daily meal plan, for one person or a whole office.
 - **HFC Nowshera** — Hot Fried Chicks, the fryer and breading line.
 - **Leaguer Cafe** — established 2019, cafe service and contract catering.
 
 ## Nowshera
 
 Khurak Co has cooked in Nowshera since 2007, from the years when no one
-else was doing it here. The kitchen, the brands and the companies we
-deliver to are all in Nowshera Cantt and the areas around it.
+else was doing it here. The kitchen, the brands and the offices, hostels
+and houses we deliver to are all in Nowshera Cantt and the areas around it.
 
-## Questions companies ask
+## Questions we get asked
 
-**Can some of our staff be on vegetarian meals?**
+**Can I be on vegetarian meals only?**
 
-Yes. Six of the fourteen dishes are already vegetarian. Tell us at sign-up which staff want vegetarian only and we send them a vegetarian dish in every slot.
+Yes. Six of the fourteen dishes are already vegetarian. Tell us at sign-up who wants vegetarian only — one person or ten — and they get a vegetarian dish in every slot.
 
-**What if our headcount changes during the month?**
+**What if the number of people changes during the month?**
 
-Give us a day's notice and we adjust the next day's delivery. The month is settled on the headcount actually delivered.
+Give us a day's notice and we adjust the next day's delivery. The month is settled on what was actually delivered, so days you pause are added to the end rather than lost. That works the same whether you are an office of thirty or one student going home for a week.
 
 **Do you handle allergies?**
 
-Every dish lists what it contains on this page. For a specific allergy, speak to us before starting so we can tell you honestly whether we can keep that staff member safe in our kitchen.
+Every dish lists what it contains on this page. For a specific allergy, speak to us before starting so we can tell you honestly whether we can keep that person safe in our kitchen.
 
 **Can we try it before committing to a month?**
 
-Yes. We can run a few days for a small group so your staff can judge the food first. Call us and we will set a daily rate.
+Yes. We can run a few days first so you can judge the food before paying for a month. Call us and we will set a daily rate.
 
 **How do we place the order?**
 
-On WhatsApp or by phone. Message us the headcount, the plan and your office address, and we confirm the rate and start date in the same conversation. Changes to headcount go through the same WhatsApp thread.
+On WhatsApp or by phone. Message us how many people, the plan and the address, and we confirm the rate and start date in the same conversation. Any change later goes through the same WhatsApp thread.
 
-**How does the company pay?**
+**How do I pay?**
 
-Monthly in advance, by bank transfer or Easypaisa, against an invoice to the company. We send the invoice before the month starts.
+Monthly in advance, by bank transfer or Easypaisa. A company gets an invoice before the month starts; an individual simply pays for the month and we begin the next working day.
 
 ## Other pages
 
