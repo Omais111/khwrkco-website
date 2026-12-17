@@ -6,7 +6,7 @@
    SHELL, or an installed phone will go on serving the old copy. Everything
    else is network-first, so a normal edit to index.html still shows up on the
    next visit without touching this file.                                   */
-var CACHE = 'khurak-v5';   /* v5: the cafe menu page */
+var CACHE = 'khurak-v6';   /* v6: the Android app page */
 
 /* Only things that rarely change and are needed to draw a first screen. */
 var SHELL = [
@@ -18,6 +18,7 @@ var SHELL = [
   '/app-icons/icon-192.png',
   '/manifest.webmanifest',
   '/cafe',
+  '/app',
   '/offline'
 ];
 
@@ -49,6 +50,9 @@ self.addEventListener('fetch', function (e) {
   var url = new URL(req.url);
   if (url.origin !== self.location.origin) return;   /* fonts, nothing else */
   if (url.pathname.indexOf('/mcp') === 0) return;    /* never cache the API  */
+  /* the APK is 65 KB and must always be the newest one; and a cached copy
+     of an app installer is the one thing nobody wants served stale */
+  if (/\.apk$/.test(url.pathname)) return;
 
   /* Network first, so a price change is live on the next visit. The cache is
      the fallback, and the offline page the fallback of last resort. */

@@ -23,6 +23,22 @@
     "dinner": "19:00-21:30",
     "note": "Ramzan and public holiday timings change and are announced before the month starts."
   },
+  "androidApp": {
+    "available": true,
+    "name": "Khurak Co",
+    "packageName": "co.khurak.app",
+    "version": "1.0",
+    "fileSizeBytes": 67043,
+    "downloadUrl": "https://khurak.co/khurak-co.apk",
+    "instructionsUrl": "https://khurak.co/app",
+    "minAndroid": "5.0",
+    "distribution": "Direct APK download from khurak.co; not on the Google Play Store.",
+    "permissions": [
+      "android.permission.INTERNET",
+      "android.permission.ACCESS_NETWORK_STATE"
+    ],
+    "note": "A web view around khurak.co itself, so the menu and the prices it shows are always live. No card payment, no account and no live order tracking. There is no iOS app: iPhone users add the site to the Home Screen from Safari."
+  },
   "plans": [
     {
       "id": "lunch",

@@ -31,7 +31,7 @@ DirectoryIndex index.html
 
   RewriteCond %{HTTP_ACCEPT} text/markdown [NC]
   RewriteCond %{DOCUMENT_ROOT}/$1.md -f
-  RewriteRule ^(index|about|contact|terms|cafe)(?:\.html)?/?$ $1.md [L]
+  RewriteRule ^(index|about|contact|terms|cafe|app)(?:\.html)?/?$ $1.md [L]
 
   # --- tidy addresses: /about instead of /about.html -------------------
   RewriteCond %{REQUEST_FILENAME} !-f
@@ -53,6 +53,7 @@ DirectoryIndex index.html
 # ======================================================================
 <IfModule mod_mime.c>
   AddType video/mp4 .mp4
+  AddType application/vnd.android.package-archive .apk
   AddType text/markdown .md
   AddType text/javascript .js
   AddType application/json .json
@@ -95,6 +96,10 @@ DirectoryIndex index.html
     Header always add Link '</cafe.md>; rel="alternate"; type="text/markdown"; title="Markdown version"'
     Header always add Link '<https://khurak.co/cafe>; rel="canonical"'
   </Files>
+  <Files "app.html">
+    Header always add Link '</app.md>; rel="alternate"; type="text/markdown"; title="Markdown version"'
+    Header always add Link '<https://khurak.co/app>; rel="canonical"'
+  </Files>
 
   # --- the Markdown copies point back at the HTML ----------------------
   <FilesMatch "\.md$">
@@ -103,7 +108,7 @@ DirectoryIndex index.html
   </FilesMatch>
 
   # --- agents may read these from anywhere -----------------------------
-  <FilesMatch "^(llms\.txt|sitemap\.xml|robots\.txt|server-card\.json|data\.json)$">
+  <FilesMatch "^(llms\.txt|sitemap\.xml|robots\.txt|server-card\.json|data\.json|assetlinks\.json)$">
     Header always set Access-Control-Allow-Origin "*"
   </FilesMatch>
 
@@ -123,6 +128,16 @@ DirectoryIndex index.html
   <FilesMatch "^(sw\.js|manifest\.webmanifest)$">
     Header always set Cache-Control "public, max-age=0, must-revalidate"
   </FilesMatch>
+
+  # --- the Android app ---------------------------------------------------
+  # The file keeps the same name every release, so it must be re-checked
+  # every time or a phone would download last month's app. It is 65 KB;
+  # the check costs nothing. Content-Disposition makes the phone save it
+  # rather than try to show it.
+  <Files "khurak-co.apk">
+    Header always set Cache-Control "public, max-age=0, must-revalidate"
+    Header always set Content-Disposition 'attachment; filename="khurak-co.apk"'
+  </Files>
 
   # --- basic hardening --------------------------------------------------
   Header always set X-Content-Type-Options "nosniff"

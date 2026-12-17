@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "co.khurak.app",
+      "sha256_cert_fingerprints": [
+        "10:DE:64:67:01:6A:7B:34:4E:B6:15:47:12:1C:C5:A3:F1:11:90:F7:61:4F:B9:4D:C6:2F:CC:9C:60:B6:05:C1"
+      ]
+    }
+  }
+]

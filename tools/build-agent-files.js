@@ -78,6 +78,7 @@ const pages = [
   { loc: SITE + '/',        pri: '1.0', freq: 'weekly'  },
   { loc: SITE + '/order',   pri: '0.9', freq: 'monthly' },
   { loc: SITE + '/cafe',    pri: '0.9', freq: 'weekly'  },
+  { loc: SITE + '/app',     pri: '0.7', freq: 'monthly' },
   { loc: SITE + '/about',   pri: '0.7', freq: 'yearly'  },
   { loc: SITE + '/contact', pri: '0.8', freq: 'monthly' },
   { loc: SITE + '/terms',   pri: '0.3', freq: 'yearly'  }
@@ -121,6 +122,12 @@ dish and price, at ${SITE}/cafe.md. Cafe hours are ${CAFE.hours.from}:00 to ${CA
 Pakistan Standard Time. Cafe delivery is free inside ${CAFE.delivery.freeIn} and
 PKR ${CAFE.delivery.min} to PKR ${CAFE.delivery.max} elsewhere in ${CAFE.delivery.town}, with the exact charge
 confirmed by phone before cooking; cafe orders are paid in cash to the rider.
+
+There is an Android app, free, at ${SITE}/app: a signed APK downloaded straight
+from the site, not from the Play Store. It is the same site in an app shell, so
+the menu and the prices it shows are always live. Package name co.khurak.app.
+It asks for two permissions only, INTERNET and ACCESS_NETWORK_STATE. iPhone
+users add the site to the Home Screen from Safari instead; there is no iOS app.
 
 Orders are taken three ways: the order form at ${SITE}/order, on WhatsApp, or
 by phone. The form asks for the plan, the number of people, a start date and a
@@ -309,6 +316,8 @@ function pageToMarkdown(file) {
   s = s.slice(s.indexOf('<p class="crumb"'), s.indexOf('</section>'));
   s = s.replace(/<p class="crumb"[\s\S]*?<\/p>/, '');
   s = s.replace(/<a class="btn[^>]*>[\s\S]*?<\/a>/g, '');
+  /* blocks that only exist for one kind of phone are noise in a text copy */
+  s = s.replace(/<div class="ios-note">[\s\S]*?<\/div>/g, '');
   s = s.replace(/<h1[^>]*>([\s\S]*?)<\/h1>/g, (m, t) => `\n# ${t.trim()}\n`);
   s = s.replace(/<h2[^>]*>([\s\S]*?)<\/h2>/g, (m, t) => `\n## ${t.trim()}\n`);
   s = s.replace(/<li>([\s\S]*?)<\/li>/g, (m, t) => `- ${t.trim()}\n`);
@@ -317,8 +326,12 @@ function pageToMarkdown(file) {
   s = s.replace(/<p[^>]*>([\s\S]*?)<\/p>/g, (m, t) => `\n${t.trim()}\n`);
   s = s.replace(/<a [^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g, (m, h, t) => `[${t.trim()}](${h})`);
   s = s.replace(/<strong>([\s\S]*?)<\/strong>/g, (m, t) => `**${t.trim()}**`);
+  s = s.replace(/<em>([\s\S]*?)<\/em>/g, (m, t) => `*${t.trim()}*`);
   s = s.replace(/<[^>]+>/g, '');
   s = s.replace(/&amp;/g, '&').replace(/&middot;/g, '·').replace(/&ndash;/g, '–')
+       .replace(/&mdash;/g, '—').replace(/&ldquo;/g, '“').replace(/&rdquo;/g, '”')
+       .replace(/&lsquo;/g, '‘').replace(/&rsquo;/g, '’').replace(/&copy;/g, '©')
+       .replace(/&hellip;/g, '…').replace(/&times;/g, '×')
        .replace(/&rsaquo;/g, '>').replace(/&nbsp;/g, ' ');
   s = s.split('\n').map(l => l.trim()).join('\n').replace(/\n{3,}/g, '\n\n');
   while (/^(- .*)\n\n(?=- )/m.test(s)) s = s.replace(/^(- .*)\n\n(?=- )/gm, '$1\n');
@@ -328,6 +341,55 @@ function pageToMarkdown(file) {
 w('about.md',   pageToMarkdown('about.html'));
 w('contact.md', pageToMarkdown('contact.html'));
 w('terms.md',   pageToMarkdown('terms.html'));
+w('app.md',     pageToMarkdown('app.html'));
+
+/* ============================================================
+   3b. The list of cafe photographs
+   Looks in cafe-photos/ and writes down what is really there, so
+   the menu page never asks the server for a picture that does not
+   exist. Drop a file in the folder, run this, and it appears.
+   ============================================================ */
+const PHOTO_DIR = path.join(ROOT, 'cafe-photos');
+const PHOTO_EXT = ['.jpg', '.jpeg', '.png', '.webp', '.avif'];
+const slugify = (t) => t.toLowerCase().replace(/&/g, 'and')
+  .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const photos = {};
+const strays = [];
+if (fs.existsSync(PHOTO_DIR)) {
+  /* Every dish's expected name, so a misspelt file is reported rather
+     than silently ignored. */
+  const wanted = new Set();
+  CAFE.sections.forEach(sec => sec.items.forEach(i => wanted.add(sec.id + '/' + slugify(i.n))));
+  fs.readdirSync(PHOTO_DIR, { withFileTypes: true })
+    .filter(d => d.isDirectory())
+    .forEach(dir => {
+      fs.readdirSync(path.join(PHOTO_DIR, dir.name))
+        .filter(f => PHOTO_EXT.includes(path.extname(f).toLowerCase()))
+        .forEach(f => {
+          const key = dir.name + '/' + path.basename(f, path.extname(f));
+          /* Prefer the smallest format if a dish has more than one. */
+          if (wanted.has(key)) {
+            const rank = (n) => PHOTO_EXT.indexOf(path.extname(n).toLowerCase());
+            if (!photos[key] || rank(f) < rank(photos[key])) photos[key] = dir.name + '/' + f;
+          } else {
+            strays.push(dir.name + '/' + f);
+          }
+        });
+    });
+}
+w('cafe-photos.js',
+`/* WRITTEN BY THE BUILDER — do not edit by hand.
+   Every photograph that is really in cafe-photos/, keyed by section and
+   dish. To add one, put the file in that folder (its README says where)
+   and run: node tools/build-agent-files.js */
+var CAFE_PHOTOS = ${JSON.stringify(photos, null, 2)};
+`);
+const dishCount = CAFE.sections.reduce((n, s) => n + s.items.length, 0);
+console.log('cafe photos found:', Object.keys(photos).length, 'of', dishCount, 'dishes');
+if (strays.length) {
+  console.log('  !! these files match no dish and will not be shown:');
+  strays.forEach(f => console.log('     cafe-photos/' + f));
+}
 
 /* The cafe page draws itself from cafe-menu.js in the browser, so there
    is no menu in its HTML to convert. The Markdown copy is written from
@@ -701,6 +763,93 @@ if (cafePage.includes('<!-- CAFEJSONLD:START -->')) {
 w('cafe.html', cafePage);
 console.log('Cafe items in schema:', CAFE_ITEMS, '| prices:', CAFE_PRICES);
 
+/* ------------------------------------------------------------
+   4b. app.html — the Android app's own structured data
+
+   APK_BYTES is read off the file itself, so the size on the page
+   and the size in the schema can never drift apart. If the file is
+   not there the page still builds, with the download marked as
+   not currently available rather than a wrong number.
+   ------------------------------------------------------------ */
+const APK_FILE  = 'khurak-co.apk';
+const apkPath   = path.join(ROOT, APK_FILE);
+const apkThere  = fs.existsSync(apkPath);
+const APK_BYTES = apkThere ? fs.statSync(apkPath).size : 0;
+const APK_KB    = Math.round(APK_BYTES / 1024);
+const APP_VER   = '1.0';
+
+const appGraph = [
+  {
+    '@type': 'WebPage',
+    '@id': SITE + '/app#webpage',
+    url: SITE + '/app',
+    name: 'Get the Khurak Co app for Android',
+    description: `Download the Khurak Co Android app (APK) free from khurak.co: ` +
+      `the weekly meal plan, the full cafe card and the order form in one app. ` +
+      `${APK_KB} KB, Android 5.0 and newer.`,
+    isPartOf: { '@id': SITE + '/#website' },
+    about:    { '@id': SITE + '/#org' },
+    publisher:{ '@id': SITE + '/#org' },
+    inLanguage: 'en-PK',
+    encoding: [{ '@type': 'MediaObject', encodingFormat: 'text/markdown',
+                 contentUrl: SITE + '/app.md' }],
+    breadcrumb: { '@id': SITE + '/app#breadcrumb' },
+    mainEntity: { '@id': SITE + '/app#android' }
+  },
+  {
+    '@type': 'BreadcrumbList',
+    '@id': SITE + '/app#breadcrumb',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: SITE + '/' },
+      { '@type': 'ListItem', position: 2, name: 'Get the app', item: SITE + '/app' }
+    ]
+  },
+  {
+    '@type': 'MobileApplication',
+    '@id': SITE + '/app#android',
+    name: 'Khurak Co',
+    applicationCategory: 'FoodAndDrinkApplication',
+    operatingSystem: 'Android 5.0+',
+    softwareVersion: APP_VER,
+    fileSize: APK_KB + 'KB',
+    installUrl: SITE + '/app',
+    downloadUrl: SITE + '/' + APK_FILE,
+    fileFormat: 'application/vnd.android.package-archive',
+    permissions: 'android.permission.INTERNET, android.permission.ACCESS_NETWORK_STATE',
+    availableOnDevice: 'Android phone or tablet',
+    inLanguage: 'en-PK',
+    publisher: { '@id': SITE + '/#org' },
+    author:    { '@id': SITE + '/#org' },
+    offers: { '@type': 'Offer', price: 0, priceCurrency: 'PKR',
+              availability: apkThere ? 'https://schema.org/InStock'
+                                     : 'https://schema.org/OutOfStock' },
+    featureList: [
+      'The weekly meal-plan rotation',
+      'The full cafe card with every price',
+      'Build an order and send it on WhatsApp',
+      'A basket that survives closing the app',
+      'A page with our phone number when the signal drops'
+    ]
+  }
+];
+const appLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': appGraph }, null, 2);
+let appPage = r('app.html');
+const appBlock = '<!-- APPJSONLD:START -->\n<script type="application/ld+json">\n' +
+  appLd + '\n</script>\n<!-- APPJSONLD:END -->';
+if (appPage.includes('<!-- APPJSONLD:START -->')) {
+  appPage = appPage.replace(/<!-- APPJSONLD:START -->[\s\S]*?<!-- APPJSONLD:END -->/, appBlock);
+} else {
+  appPage = appPage.replace('</head>', appBlock + '\n</head>');
+}
+/* the size and the version are written into the page's own words too, so
+   there is only ever one number to change: the file's */
+appPage = appPage.replace(/(<div><b>Version<\/b> )[^<]*(<\/div>)/, '$1' + APP_VER + '$2');
+appPage = appPage.replace(/(<div><b>Size<\/b> )[^<]*(<\/div>)/, '$1' + APK_KB + ' KB$2');
+appPage = appPage.replace(/(a 65 KB|a [0-9]+ KB) file that will not run/, 'a ' + APK_KB + ' KB file that will not run');
+w('app.html', appPage);
+console.log('Android app:', apkThere ? APK_BYTES + ' bytes (' + APK_KB + ' KB), version ' + APP_VER
+                                     : 'APK FILE MISSING - page marked out of stock');
+
 console.log('\nFAQ questions in schema:', faq.length);
 console.log('Menu items in schema:', menuSections.reduce((n, s) => n + s.hasMenuItem.length, 0));
 
@@ -726,6 +875,19 @@ const mcpData = {
   },
   delivery: { lunch: '12:30-14:30', dinner: '19:00-21:30',
     note: 'Ramzan and public holiday timings change and are announced before the month starts.' },
+  androidApp: {
+    available: apkThere,
+    name: 'Khurak Co',
+    packageName: 'co.khurak.app',
+    version: APP_VER,
+    fileSizeBytes: APK_BYTES,
+    downloadUrl: SITE + '/' + APK_FILE,
+    instructionsUrl: SITE + '/app',
+    minAndroid: '5.0',
+    distribution: 'Direct APK download from khurak.co; not on the Google Play Store.',
+    permissions: ['android.permission.INTERNET', 'android.permission.ACCESS_NETWORK_STATE'],
+    note: 'A web view around khurak.co itself, so the menu and the prices it shows are always live. No card payment, no account and no live order tracking. There is no iOS app: iPhone users add the site to the Home Screen from Safari.'
+  },
   plans: [
     { id: 'lunch', name: 'Lunch only', price: PLANS.lunch.price, priceValue: priceNum(PLANS.lunch.price),
       currency: 'PKR', unit: PLANS.lunch.unit.trim(), includes: PLANS.lunch.note.replace(/·/g, '-'),
@@ -839,8 +1001,8 @@ w('.well-known/mcp/server-card.json', JSON.stringify({
    This runs last, after everything else has been written.
    ============================================================ */
 const crypto = require('crypto');
-const ASSETS = ['styles.css', 'nav.js', 'menu.js', 'cafe-menu.js', 'app.js', 'order.js', 'offer.js', 'cafe.js'];
-const PAGES  = ['index.html', 'about.html', 'contact.html', 'terms.html', 'order.html', 'cafe.html'];
+const ASSETS = ['styles.css', 'nav.js', 'menu.js', 'cafe-menu.js', 'cafe-photos.js', 'app.js', 'order.js', 'offer.js', 'cafe.js'];
+const PAGES  = ['index.html', 'about.html', 'contact.html', 'terms.html', 'order.html', 'cafe.html', 'app.html'];
 
 const stamp = {};
 ASSETS.forEach(function (a) {

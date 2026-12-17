@@ -40,7 +40,7 @@
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@1,800&family=Barlow+Condensed:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@1,800&family=Barlow+Condensed:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" media="print" onload="this.media='all';this.onload=null">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@1,800&family=Barlow+Condensed:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap"></noscript>
-<link rel="stylesheet" href="styles.css?v=325cf693">
+<link rel="stylesheet" href="styles.css?v=7e1948e6">
 <!-- JSONLD:START -->
 <script type="application/ld+json">
 {
@@ -884,6 +884,7 @@
       <a href="#plan">The plan</a>
       <a href="#rotation">Weekly menu</a>
       <a href="/cafe">Cafe menu</a>
+      <a href="/app">Get the app</a>
       <a href="#dishes">Dishes</a>
       <a href="#quality">Quality</a>
       <a href="#group">Our brands</a>
@@ -1208,6 +1209,31 @@
   </div>
 </section>
 
+<section id="getapp" data-reveal>
+  <div class="wrap">
+    <div class="appband">
+      <div class="appband-art" aria-hidden="true">
+        <div class="appband-phone">
+          <span class="appband-notch"></span>
+          <img src="app-icons/icon-192.png" alt="" width="72" height="72" loading="lazy">
+          <span class="appband-name">khurak co</span>
+        </div>
+      </div>
+      <div class="appband-say">
+        <p class="appband-kicker">New &mdash; and free</p>
+        <h2>Put the whole kitchen on your Home Screen</h2>
+        <p class="sec-intro">The Khurak Co app for Android. One tap and you are
+          on the menu &mdash; no browser, no typing the address, and your basket
+          is still where you left it. 65 KB, so it downloads on hostel wifi.</p>
+        <p class="appband-cta">
+          <a class="btn btn-primary" href="/app">Get the app</a>
+          <a class="btn btn-ghost" href="/app#iphone">On an iPhone?</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section id="group" data-reveal>
   <div class="wrap">
     <h2>One kitchen, three businesses</h2>
@@ -1400,7 +1426,7 @@
     </div>
     <div class="foot-note">
       <span>© <span id="yr">2026</span> Khurak Co, Nowshera Cantt. Daily meal plans, Nowshera Cantt.</span>
-      <span><a href="/about">About us</a> &middot; <a href="/contact">Contact</a> &middot; <a href="/terms">Terms &amp; privacy</a></span>
+      <span><a href="/about">About us</a> &middot; <a href="/contact">Contact</a> &middot; <a href="/terms">Terms &amp; privacy</a> &middot; <a href="/app">Get the app</a></span>
       <span>60 meals a month · 14 dishes · Sealed containers</span>
     </div>
   </div>
@@ -1996,6 +2022,17 @@
         'The whole card with every price is on the <a href="/cafe">cafe menu page</a> \u2014 ' +
         'tap the <b>+</b> next to anything and it builds the order for you.';
     },
+    app: function () {
+      return 'Yes \u2014 there is an <b>Android app</b>, and it is free:<ul>' +
+        '<li>Download it from <a href="/app">khurak.co/app</a> \u2014 65 KB, so it comes down on hostel wifi</li>' +
+        '<li>It is not on the Play Store, so your phone will warn you once about ' +
+        '\u201cunknown sources\u201d. That is normal \u2014 the <a href="/app">app page</a> walks you through it</li>' +
+        '<li>Menu, cafe card and order form, all in one tap from the Home Screen</li>' +
+        '<li>Your basket survives closing the app</li></ul>' +
+        '<b>On an iPhone</b> there is no file to download \u2014 Apple does not allow it. ' +
+        'Open khurak.co in <b>Safari</b>, tap <b>Share</b>, then <b>Add to Home Screen</b>, ' +
+        'and you get the same icon and the same full-screen app.';
+    },
     ingredients: function () {
       return 'The brands we buy — the same ones you would pick up yourself:<ul>' +
         '<li><b>Shan</b> and <b>National</b> \u2014 masala</li>' +
@@ -2047,6 +2084,10 @@
     [/^\s*(hi|hey|hello|salam|salaam|assalam|assalaam|aoa|a\.?o\.?a)\b|^\s*as ?salam/i, 'greet'],
     [/thank|shukriya|jazak|mehrbani/i, 'thanks'],
     [/weekend|hafta/i, 'weekend'],
+    /* The app question has to sit this high: "download the app" holds the
+       word "order" in nobody's phrasing, but "apk", "install" and
+       "home screen" are easy to lose inside the longer rules below. */
+    [/\bapk\b|\bapp\b|application|download|install|play ?store|app ?store|home ?screen|android|iphone|ios\b|mobile app/i, 'app'],
     /* The cafe sits above 'who' and 'order' on purpose: "can I order a
        burger" would otherwise be caught by "can i order" in 'who' and
        answered as though it were a question about eligibility. Only
@@ -2085,7 +2126,8 @@
                ['Can I try it first?', 'trial'], ['How the food is cooked', 'quality'],
                ['How do I order?', 'order'], ['Payment', 'pay'],
                ['Which brands?', 'ingredients'],
-               ['Cafe menu \u2014 no plan', 'cafe']];
+               ['Cafe menu \u2014 no plan', 'cafe'],
+               ['Get the app', 'app']];
 
   function respond(key, text) { think(answers[key](text)); }
 

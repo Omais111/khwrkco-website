@@ -21,6 +21,12 @@ Pakistan Standard Time. Cafe delivery is free inside Nowshera Cantt and
 PKR 50 to PKR 150 elsewhere in Nowshera, with the exact charge
 confirmed by phone before cooking; cafe orders are paid in cash to the rider.
 
+There is an Android app, free, at https://khurak.co/app: a signed APK downloaded straight
+from the site, not from the Play Store. It is the same site in an app shell, so
+the menu and the prices it shows are always live. Package name co.khurak.app.
+It asks for two permissions only, INTERNET and ACCESS_NETWORK_STATE. iPhone
+users add the site to the Home Screen from Safari instead; there is no iOS app.
+
 Orders are taken three ways: the order form at https://khurak.co/order, on WhatsApp, or
 by phone. The form asks for the plan, the number of people, a start date and a
 delivery address, works out the total, and ends with bank transfer details and

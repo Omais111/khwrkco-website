@@ -79,35 +79,49 @@
     return e;
   }
 
-  function buyControl(key, n, l, p) {
-    /* Either an Add button or, once something is in the basket, the
-       minus / number / plus stepper. Both are 44px tall so a thumb can
-       hit them. */
-    var box = el('span', 'cm-buy');
-    box.setAttribute('data-key', key);
+  /* Which drawn tile a section gets until it has real photographs.
+     Several sections share one: both burger sections get the burger,
+     both pizza sections the slice, tea and the hot drinks the cup. */
+  var ICONS = {
+    soups:'bowl', appetizers:'wing', fries:'fries', sandwiches:'sandwich',
+    'burgers-chicken':'burger', 'burgers-beef':'burger', pasta:'pasta',
+    steaks:'steak', 'grilled-rice':'rice', twisters:'wrap', fish:'fish',
+    pizza:'pizza', 'signature-pizza':'pizza', chinese:'noodle',
+    'hot-drinks':'hotcup', 'cold-coffee':'icecup', tea:'hotcup',
+    'ice-tea':'icecup', shakes:'shake', mocktails:'glass', mojitos:'glass'
+  };
+
+  /* A dish's photograph, if one has been put in cafe-photos/. The list
+     is written by the builder from whatever is really in that folder, so
+     the page never asks for a picture that is not there. */
+  function slug(t) {
+    return t.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-')
+            .replace(/^-|-$/g, '');
+  }
+  function photoFor(sec, item) {
+    if (typeof CAFE_PHOTOS === 'undefined') return null;
+    return CAFE_PHOTOS[sec.id + '/' + slug(item.n)] || null;
+  }
+
+  function addButton(key, n, l, p) {
+    /* One control: tap to add, and it then carries the count. Taking
+       things out happens in the basket. Two 44px stepper buttons plus a
+       label and a price do not fit a half-width card on a 390px phone,
+       and shrinking them puts them under the size a thumb can hit. */
+    var b = el('button', 'cm-add');
+    b.type = 'button';
+    b.setAttribute('data-key', key);
     var q = cart[key] ? cart[key].q : 0;
-    if (!q) {
-      var add1 = el('button', 'cm-add');
-      add1.type = 'button';
-      add1.appendChild(el('span', 'vh', 'Add ' + (l ? n + ', ' + l : n) + ', PKR ' + money(p)));
-      add1.appendChild(el('span', 'cm-plus', '+'));
-      add1.onclick = function () { add(key, n, l, p); };
-      box.appendChild(add1);
-    } else {
-      var less = el('button', 'cm-step', '\u2212');
-      less.type = 'button';
-      less.setAttribute('aria-label', 'One fewer ' + (l ? n + ', ' + l : n));
-      less.onclick = function () { setQty(key, cart[key].q - 1); };
-      var num = el('span', 'cm-qty', q);
-      num.setAttribute('aria-live', 'polite');
-      num.setAttribute('aria-label', q + ' in your order');
-      var more = el('button', 'cm-step', '+');
-      more.type = 'button';
-      more.setAttribute('aria-label', 'One more ' + (l ? n + ', ' + l : n));
-      more.onclick = function () { setQty(key, cart[key].q + 1); };
-      box.appendChild(less); box.appendChild(num); box.appendChild(more);
-    }
-    return box;
+    b.className = q ? 'cm-add on' : 'cm-add';
+    b.setAttribute('data-state', q ? 'q' + q : 'add');
+    /* What a screen reader announces. The part after the verb never
+       changes, so it is kept on the element and the verb is swapped. */
+    b.setAttribute('data-what', (l ? n + ', ' + l : n) + ', PKR ' + money(p));
+    b.appendChild(el('span', 'vh',
+      (q ? q + ' in your order. Add another ' : 'Add ') + b.getAttribute('data-what')));
+    b.appendChild(el('span', null, q ? String(q) : '+'));
+    b.onclick = function () { add(key, n, l, p); };
+    return b;
   }
 
   function drawMenu() {
@@ -119,22 +133,58 @@
 
       var ul = el('ul', 'cm-items');
       sec.items.forEach(function (item) {
-        var li = el('li', item.v ? 'cm-row cm-row-v' : 'cm-row');
-        li.appendChild(el('span', 'cm-name', item.n));
-        if (item.v) {
-          var vars = el('span', 'cm-vars');
-          item.v.forEach(function (v) {
-            var one = el('span', 'cm-var');
-            one.appendChild(el('span', 'cm-vl', v.l));
-            one.appendChild(el('span', 'cm-price', money(v.p)));
-            one.appendChild(buyControl(keyFor(sec, item, v.l), item.n, v.l, v.p));
-            vars.appendChild(one);
-          });
-          li.appendChild(vars);
-        } else {
-          li.appendChild(el('span', 'cm-price', money(item.p)));
-          li.appendChild(buyControl(keyFor(sec, item, ''), item.n, '', item.p));
+        var li = el('li', item.v ? 'cm-card cm-card-v' : 'cm-card');
+
+        /* the picture, or the drawn tile standing in for it */
+        var shot = el('span', 'cm-shot');
+        shot.setAttribute('data-sec', sec.name);
+        var pic = photoFor(sec, item);
+        if (pic) {
+          shot.className = 'cm-shot has-photo';
+          var img = el('img');
+          img.src = 'cafe-photos/' + pic;
+          img.alt = item.n;
+          img.loading = 'lazy';
+          img.decoding = 'async';
+          img.width = 400; img.height = 300;
+          /* If a photo is deleted without rebuilding, show the tile
+             again rather than a broken picture. */
+          img.onerror = function () {
+            shot.className = 'cm-shot';
+            if (img.parentNode) img.parentNode.removeChild(img);
+          };
+          shot.appendChild(img);
         }
+        var ico = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        ico.setAttribute('class', 'cm-ico');
+        ico.setAttribute('aria-hidden', 'true');
+        ico.setAttribute('focusable', 'false');
+        var use = document.createElementNS('http://www.w3.org/2000/svg', 'use');
+        use.setAttribute('href', '#ic-' + (ICONS[sec.id] || 'bowl'));
+        ico.appendChild(use);
+        shot.appendChild(ico);
+        li.appendChild(shot);
+
+        var body = el('span', 'cm-body');
+        body.appendChild(el('span', 'cm-cname', item.n));
+
+        if (item.v) {
+          var sizes = el('span', 'cm-sizes');
+          item.v.forEach(function (v) {
+            var one = el('span', 'cm-size');
+            one.appendChild(el('span', 'cm-sl', v.l));
+            one.appendChild(el('span', 'cm-price', money(v.p)));
+            one.appendChild(addButton(keyFor(sec, item, v.l), item.n, v.l, v.p));
+            sizes.appendChild(one);
+          });
+          body.appendChild(sizes);
+        } else {
+          var foot = el('span', 'cm-foot');
+          foot.appendChild(el('span', 'cm-price', money(item.p)));
+          foot.appendChild(addButton(keyFor(sec, item, ''), item.n, '', item.p));
+          body.appendChild(foot);
+        }
+        li.appendChild(body);
         ul.appendChild(li);
       });
       block.appendChild(ul);
@@ -148,27 +198,26 @@
     });
   }
 
-  /* Redraw only the controls, not the whole menu: on a 117-item page,
-     rebuilding everything on every tap would stutter. */
+  /* Redraw only the buttons whose count changed, not the whole menu: on
+     a 117-card page rebuilding everything on every tap would stutter. */
   function paint() {
-    var boxes = list.querySelectorAll('.cm-buy');
-    for (var i = 0; i < boxes.length; i++) {
-      var box = boxes[i], key = box.getAttribute('data-key');
-      var parts = key.split('|');
-      var want = cart[key] ? 'q' + cart[key].q : 'add';
-      if (box.getAttribute('data-state') === want) continue;
-      box.setAttribute('data-state', want);
-      var price = box.previousSibling && box.previousSibling.className === 'cm-price'
-        ? parseInt(box.previousSibling.textContent.replace(/,/g, ''), 10) : 0;
-      var fresh = buyControl(key, parts[1], parts[2], cart[key] ? cart[key].p : price);
-      fresh.setAttribute('data-state', want);
-      box.parentNode.replaceChild(fresh, box);
-      boxes = list.querySelectorAll('.cm-buy');
-    }
-    var row = list.querySelectorAll('.cm-row');
-    for (var j = 0; j < row.length; j++) {
-      var on = row[j].querySelector('.cm-qty');
-      row[j].className = row[j].className.replace(/ ?cm-on/, '') + (on ? ' cm-on' : '');
+    var btns = list.querySelectorAll('.cm-add');
+    for (var i = 0; i < btns.length; i++) {
+      var b = btns[i], key = b.getAttribute('data-key');
+      var q = cart[key] ? cart[key].q : 0;
+      var want = q ? 'q' + q : 'add';
+      if (b.getAttribute('data-state') === want) continue;
+      b.setAttribute('data-state', want);
+      b.className = q ? 'cm-add on' : 'cm-add';
+      b.lastChild.textContent = q ? String(q) : '+';
+      b.firstChild.textContent = (q ? q + ' in your order. Add another ' : 'Add ')
+        + b.getAttribute('data-what');
+      var card = b;
+      while (card && card.className.indexOf('cm-card') !== 0) card = card.parentNode;
+      if (card) {
+        var base = card.querySelector('.cm-sizes') ? 'cm-card cm-card-v' : 'cm-card';
+        card.className = card.querySelector('.cm-add.on') ? base + ' cm-on' : base;
+      }
     }
     paintBar();
     if (sheet && sheet.getAttribute('data-open') === 'yes') paintSheet();
@@ -322,8 +371,6 @@
        want the same thing again they start fresh, which is safer than
        a stale basket reappearing a week later. */
     cart = {}; order = []; save(); paintBar();
-    var boxes = list.querySelectorAll('.cm-buy');
-    for (var i = 0; i < boxes.length; i++) boxes[i].setAttribute('data-state', '');
     paint();
   }
 

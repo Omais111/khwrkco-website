@@ -9,7 +9,14 @@ THE PAGES
                     meal plan, or food off the cafe card. The plan side is
                     four steps, ending in bank transfer.
   cafe.html         The cafe menu, with the basket and the single-order
-                    form. Drawn from cafe-menu.js.
+                    form. Drawn from cafe-menu.js. Each dish is a card
+                    with a picture slot: two cards to a row on a phone,
+                    four on a laptop.
+  app.html          Get the app. The download button for the Android
+                    app, how to install it, and what to do on an iPhone.
+  khurak-co.apk     The Android app itself. 65 KB. This one file IS the
+                    app; everything else about it lives off the website
+                    (see THE ANDROID APP below).
   terms.html        Terms, allergen policy and privacy.
   offline.html      Shown if someone opens the app with no signal.
   styles.css        How everything looks. Every page shares it.
@@ -167,12 +174,91 @@ HOW A CAFE ORDER REACHES YOU
   on. It is not built. Say the word and it can be.
 
 
-ADDING PHOTOS
--------------
+ADDING PHOTOS — THE 14 MEAL-PLAN DISHES
+---------------------------------------
 Put the photo in the photos folder, named exactly as listed in
 photos/FILENAMES.txt. Nothing else to do — it appears by itself.
 Until a photo is there, the card shows the Khurak Co logo instead,
 so the site never looks broken.
+
+
+ADDING PHOTOS — THE 117 CAFE DISHES
+-----------------------------------
+Every dish on the cafe menu has a picture slot waiting for it. Until
+a real photo is in it you get a drawn line picture of that kind of
+food — a burger outline on a burger, a cup on a coffee. Drawings, not
+photographs, on purpose: a stock photo of someone else's burger is a
+promise your kitchen cannot keep.
+
+To fill one in:
+
+  1. Take the photo on your phone.
+  2. Save it as  cafe-photos/<section>/<dish>.jpg
+     Example:    cafe-photos/burgers-chicken/zinger-burger.jpg
+  3. Run the builder:  node tools/build-agent-files.js
+  4. Upload.
+
+The section and dish names come straight off cafe-menu.js, lower case,
+spaces turned into hyphens. The builder prints the name of any file it
+could not match to a dish, so a typo tells you about itself.
+
+The full rules, worked examples, and an eight-point guide to taking
+food photos on a phone that actually look good, are in
+
+  cafe-photos/README.txt
+
+Read that before a photo session. Do the burgers, pizzas, steaks,
+shakes and mojitos first — they sell on looks more than anything else
+on the card.
+
+There are no computer-generated food pictures on this site, and there
+should never be. A made-up picture of a burger is not your burger. The
+customer orders what they saw, gets something that does not match, and
+you are the one dealing with it at the door. After eighteen years the
+real food is the strongest thing you have.
+
+
+THE ANDROID APP
+---------------
+There is a real Android app. People download it from khurak.co/app,
+install it, and it sits on their Home Screen with your chef hat icon.
+
+What it actually is: the website itself, wrapped so it opens like an
+app. That is deliberate and it is the right way round for you —
+
+  - You never have to release a new app for a price change. The app
+    reads the live site, so this morning's menu is what it shows.
+  - Nothing to pay. No Play Store account, no yearly fee, no review.
+  - 65 KB, so it downloads on hostel wifi in a second.
+
+What it does NOT do: no card payment, no customer account, no live
+"preparing / on the way / delivered" tracking. Orders still arrive by
+WhatsApp or phone, exactly as they do from the website.
+
+There is no iPhone version and there cannot be one — Apple only allows
+apps from the App Store. iPhone users get the same thing by opening
+khurak.co in Safari and tapping Share, then "Add to Home Screen". The
+app page explains this to them.
+
+TO PUT A NEW VERSION OF THE APP ON THE SITE
+  Replace khurak-co.apk, run the builder, upload. The builder reads
+  the new file's size and writes it into the page by itself, so there
+  is no number for you to remember to change.
+
+THE SIGNING KEY — THIS MATTERS
+  An Android app is signed with a key file. Yours is in the project
+  archive you were sent (keystore/khurak-release.jks, and its password
+  in keystore/password.txt).
+
+  Keep that archive somewhere safe and backed up — Google Drive, an
+  email to yourself, a USB stick. If you lose it, nobody can ever
+  publish an update to this app again: Android will refuse to install
+  a new version signed with a different key, and everyone who has it
+  would have to delete the app and install the new one by hand.
+
+  Never put the key or the password in the GitHub repository. The
+  repository is public. Anyone with that key could sign a fake app
+  that claims to be yours.
 
 
 YOUR FACEBOOK, INSTAGRAM AND GOOGLE BUSINESS LINKS
@@ -197,21 +283,40 @@ UPLOADING TO HOSTINGER
        about.html
        contact.html
        terms.html
+       order.html
+       cafe.html
+       app.html
+       khurak-co.apk
        styles.css
        nav.js
        menu.js
+       cafe-menu.js
+       cafe-photos.js
+       cafe.js
+       order.js
+       offer.js
+       app.js
+       sw.js
+       manifest.webmanifest
        logo-mark.svg
        index.md
        about.md
        contact.md
        terms.md
+       cafe.md
+       app.md
        llms.txt
        robots.txt
        sitemap.xml
        .htaccess
        .well-known/
+         assetlinks.json
          mcp/
            server-card.json
+       cafe-photos/
+         (your cafe dish photos, in their section folders)
+       app-icons/
+         (the icons — leave them alone)
        mcp-server/
          server.php
          data.json
