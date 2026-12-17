@@ -470,6 +470,12 @@
 
   function val(id) { var e = document.getElementById(id); return e ? e.value.trim() : ''; }
 
+  /* The ways the cafe can be paid, if any have been filled in.
+     An empty list is the normal, cash-at-the-door case. */
+  function payMethods() {
+    return (CAFE.pay && CAFE.pay.methods) ? CAFE.pay.methods : [];
+  }
+
   function message(code) {
     var out = ['KHURAK CO \u2014 CAFE ORDER', 'Reference: ' + code, ''];
     order.forEach(function (key) {
@@ -488,9 +494,98 @@
     out.push('Phone: ' + val('cm-phone'));
     out.push('Address: ' + val('cm-addr'));
     if (val('cm-notes')) out.push('Notes: ' + val('cm-notes'));
+    /* Say what was paid and to whom, so the kitchen can match the
+       screenshot to the order without asking. The customer attaches
+       the screenshot themselves -- a web page cannot put a picture
+       into WhatsApp for them, which is why the panel above asks for
+       it in plain words before they get here. */
+    if (payMethods().length) {
+      var m = payMethods()[0];
+      out.push('');
+      out.push('PAYMENT');
+      out.push('Amount: PKR ' + money(total()));
+      out.push('Sent to: ' + m.label + ' \u2014 ' + m.title);
+      out.push('Screenshot: attached below');
+    }
     if (!openNow()) out.push('');
     if (!openNow()) out.push('(Placed while the kitchen was shut \u2014 to be cooked at opening.)');
     return out.join('\n');
+  }
+
+  /* The payment panel, drawn only when cafe-menu.js holds real account
+     details. Three things matter here and each one is a complaint at
+     the door if it is got wrong:
+
+       - the AMOUNT, printed once, large, so nobody sends 800 for an
+         850 order and argues about the 50 later;
+       - the NUMBER, with a copy button, because a mistyped account
+         number pays a stranger and the customer still wants feeding;
+       - the SCREENSHOT, asked for in plain words, because a browser
+         cannot attach a picture to WhatsApp on anyone's behalf.
+     The delivery charge is deliberately NOT in the amount when it is
+     the variable out-of-Cantt one: we have not told them what it is
+     yet, so we cannot ask them to pay it. */
+  function drawPay(code) {
+    var box = document.getElementById('cm-pay');
+    var head = document.getElementById('cm-done-h');
+    var methods = payMethods();
+    if (!box) return;
+    box.innerHTML = '';
+    if (!methods.length) {
+      box.hidden = true;
+      if (head) head.textContent = 'Nearly there \u2014 one tap left';
+      return;
+    }
+    box.hidden = false;
+    if (head) head.textContent = 'Pay, then send it over';
+
+    var amt = el('p', 'cm-pay-amt');
+    amt.innerHTML = 'Please send <b>PKR ' + money(total()) + '</b>';
+    box.appendChild(amt);
+
+    var far = document.getElementById('area-out');
+    if (far && far.checked) {
+      box.appendChild(el('p', 'cm-pay-sub',
+        'That is for the food. Delivery outside ' + CAFE.delivery.freeIn +
+        ' is PKR ' + CAFE.delivery.min + '\u2013' + CAFE.delivery.max +
+        ', and we tell you the exact charge before we cook \u2014 pay that to the rider.'));
+    }
+
+    var list = el('ul', 'cm-pay-list');
+    methods.forEach(function (m, i) {
+      var li = el('li', i === 0 ? 'cm-pay-m cm-pay-first' : 'cm-pay-m');
+      li.appendChild(el('span', 'cm-pay-label', m.label));
+      li.appendChild(el('span', 'cm-pay-title', m.title));
+      [['number', m.number], ['IBAN', m.iban]].forEach(function (pair) {
+        if (!pair[1]) return;
+        var row = el('span', 'cm-pay-row');
+        row.appendChild(el('code', 'cm-pay-num', pair[1]));
+        var btn = el('button', 'cm-pay-copy', 'Copy');
+        btn.type = 'button';
+        btn.setAttribute('aria-label', 'Copy the ' + m.label + ' ' + pair[0]);
+        btn.onclick = function () {
+          var plain = String(pair[1]).replace(/\s+/g, '');
+          var ok = function () {
+            btn.textContent = 'Copied';
+            setTimeout(function () { btn.textContent = 'Copy'; }, 1800);
+          };
+          if (navigator.clipboard) navigator.clipboard.writeText(plain).then(ok, function () {});
+          else ok();
+        };
+        row.appendChild(btn);
+        li.appendChild(row);
+      });
+      list.appendChild(li);
+    });
+    box.appendChild(list);
+
+    if (CAFE.pay && CAFE.pay.note) box.appendChild(el('p', 'cm-pay-sub', CAFE.pay.note));
+
+    var ask = el('p', 'cm-pay-shot');
+    ask.innerHTML = '<b>Then take a screenshot of the payment.</b> The next button opens ' +
+      'WhatsApp with your order already written out \u2014 attach the screenshot there ' +
+      'and send it. We start cooking as soon as it lands.';
+    box.appendChild(ask);
   }
 
   function place() {
@@ -509,6 +604,13 @@
     warn.hidden = true;
 
     var code = ref(), text = message(code);
+    /* Before the message is built the panel has to know the total, so
+       draw it first: place() clears the basket further down. */
+    drawPay(code);
+    var waBtn = document.getElementById('cm-wa');
+    if (waBtn) waBtn.textContent = payMethods().length
+      ? 'I have paid \u2014 send it on WhatsApp'
+      : 'Send it on WhatsApp';
     document.getElementById('cm-ref').textContent = code;
     document.getElementById('cm-wa').href = 'https://wa.me/' + PHONE_INTL + '?text=' + encodeURIComponent(text);
     document.getElementById('cm-mail').href = 'mailto:' + EMAIL +

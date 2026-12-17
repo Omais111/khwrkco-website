@@ -39,7 +39,7 @@
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@1,800&family=Barlow+Condensed:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@1,800&family=Barlow+Condensed:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" media="print" onload="this.media='all';this.onload=null">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@1,800&family=Barlow+Condensed:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap"></noscript>
-<link rel="stylesheet" href="styles.css?v=dd15e7e5">
+<link rel="stylesheet" href="styles.css?v=39c47853">
 <style>.page{padding:54px 0 64px}.page h1{color:var(--ink);max-width:22ch;font-size:clamp(2.2rem,5vw,3.2rem)}.page h2{margin-top:38px}.page p,.page li{max-width:68ch}.page p{margin:14px 0 0;color:var(--muted)}.page ul{color:var(--muted);margin:12px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:8px}.page .lead{font-size:var(--step-1);color:var(--ink)}.crumb{color:var(--muted);font-size:.9rem;margin:0 0 6px}.crumb a{color:var(--brand);text-decoration:none;font-weight:600}.page dl{margin:14px 0 0;display:grid;grid-template-columns:auto 1fr;gap:10px 20px;max-width:620px}.page dt{font-weight:600}.page dd{margin:0;color:var(--muted)}</style>
 <!-- CAFEJSONLD:START -->
 <script type="application/ld+json">
@@ -3312,8 +3312,13 @@
 
     <div id="cm-done" class="cm-done" hidden>
       <p class="cm-tick" aria-hidden="true">&#10003;</p>
-      <h3>Nearly there &mdash; one tap left</h3>
+      <h3 id="cm-done-h">Nearly there &mdash; one tap left</h3>
       <p>Your reference is <b id="cm-ref"></b>. Keep it &mdash; quote it if you message us again.</p>
+      <!-- The payment step. The builder leaves this empty and cafe.js
+           fills it in, but ONLY when cafe-menu.js actually holds account
+           details. With none, nothing is drawn here and the order goes
+           straight to WhatsApp, paid in cash at the door. -->
+      <div id="cm-pay" hidden></div>
       <p><a id="cm-wa" class="btn btn-primary" href="#">Send it on WhatsApp</a></p>
       <p class="cm-alt">Or <a id="cm-mail" href="#">email it</a> &middot; <button id="cm-copy" class="linkish" type="button">Copy the order</button> &middot; <a data-cafe-tel="plain" href="tel:+923343338936">call the cafe</a></p>
     </div>
@@ -3335,9 +3340,9 @@
 </footer>
 <script src="nav.js?v=454f6227"></script>
 <script src="app.js?v=185b72ba" defer></script>
-<script src="cafe-menu.js?v=d37226fb"></script>
+<script src="cafe-menu.js?v=48164627"></script>
 <script src="cafe-photos.js?v=ace99810"></script>
 <script src="deals.js?v=714dd89f"></script>
-<script src="cafe.js?v=c0d0bd33"></script>
+<script src="cafe.js?v=9ca1e71a"></script>
 </body>
 </html>

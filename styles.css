@@ -1806,3 +1806,33 @@ html.cm-open,html.cm-open body{overflow:hidden}
   text-underline-offset:2px;display:inline-flex;align-items:center;
   min-height:44px;margin:-13px 0}
 .cafe-band .cafe-shots-note a:hover{text-decoration-color:var(--brand)}
+
+/* ---- the payment step on the cafe order sheet -----------------------
+   Drawn only when cafe-menu.js holds real account details. Everything
+   here is sized for a thumb and a glance: the amount is the biggest
+   thing on the panel because sending the wrong figure is the single
+   most common way a transfer order goes wrong, and the account number
+   is monospaced so a 0 cannot be read as an O while someone copies it
+   into their banking app. */
+.cm-pay{margin:14px 0 16px;padding:14px;border:1px solid var(--line);
+  border-radius:13px;background:var(--brand-soft)}
+#cm-pay[hidden]{display:none}
+.cm-pay-amt{margin:0 0 4px;font-size:1.06rem;color:var(--ink);text-align:center}
+.cm-pay-amt b{font-family:var(--font-display);font-size:1.5rem;letter-spacing:-.01em}
+.cm-pay-sub{margin:6px 0 0;font-size:.85rem;color:var(--muted);line-height:1.45;text-align:center}
+.cm-pay-list{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:10px}
+.cafe-page .cm-pay-list{display:grid}
+.cm-pay-m{display:block;padding:11px 12px;border:1px solid var(--line);
+  border-radius:11px;background:var(--surface)}
+.cm-pay-first{border-color:color-mix(in srgb,var(--brand) 45%,var(--line))}
+.cm-pay-label{display:block;font-weight:700;color:var(--brand);font-size:.74rem;
+  letter-spacing:.06em;text-transform:uppercase}
+.cm-pay-title{display:block;margin-top:2px;color:var(--ink);font-weight:600;font-size:.95rem}
+.cm-pay-row{display:flex;align-items:center;gap:8px;margin-top:7px}
+.cm-pay-num{flex:1 1 auto;min-width:0;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+  font-size:.95rem;color:var(--ink);word-break:break-all;line-height:1.35}
+.cm-pay-copy{flex:none;min-height:44px;min-width:66px;padding:0 13px;border-radius:9px;
+  border:1px solid var(--line);background:var(--paper);color:var(--ink);
+  font:inherit;font-size:.84rem;font-weight:600;cursor:pointer}
+.cm-pay-copy:hover{border-color:var(--brand);color:var(--brand)}
+.cm-pay-shot{margin:12px 0 0;font-size:.88rem;color:var(--ink);line-height:1.5}

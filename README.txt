@@ -220,6 +220,57 @@ exactly what arrives at the door, and nobody else on the internet has
 it.
 
 
+TAKING PAYMENT BEFORE THE FOOD GOES OUT
+---------------------------------------
+The cafe menu can ask for the money before the order reaches you. It
+is OFF right now, because turning it on needs account numbers and
+nobody should be inventing those.
+
+TO TURN IT ON
+  Open cafe-menu.js and find the block marked "HOW THE CUSTOMER PAYS",
+  just above the menu itself. Add a line for each way you can be paid:
+
+      { label: "Easypaisa",   title: "Your Name", number: "0334 3338936" },
+      { label: "Meezan Bank", title: "Leaguer Cafe",
+        number: "0123 4567 8901 23",
+        iban:   "PK00 MEZN 0000 0001 2345 6789" },
+
+  Run the builder. That is the whole job.
+
+WHAT THE CUSTOMER THEN SEES
+  They pick their food, fill in name, phone and address, and press
+  "Place the order". The screen then shows:
+
+    * the amount, printed large, so nobody sends 800 for an 850 order
+    * your account details, each with a Copy button -- a tapped button
+      cannot mistype an account number, a thumb can
+    * a plain instruction to screenshot the payment
+    * a button: "I have paid -- send it on WhatsApp"
+
+  That button opens WhatsApp to 0334 3338936 with the whole order
+  already written out, including a PAYMENT block saying the amount and
+  which account it went to. The customer attaches their screenshot and
+  sends it. A web page cannot attach the picture for them -- nobody's
+  can -- which is why the screen asks for it in words first.
+
+TWO THINGS TO DECIDE BEFORE YOU SWITCH IT ON
+  1. The site currently promises CASH AT THE DOOR in several places:
+     the flying banner on the menu, the "How it works" strip, the
+     terms page, and the answers the chatbot and the AI assistants
+     give. If orders must be paid in advance, all of that becomes
+     untrue and has to change with it. Say the word and it changes.
+  2. Delivery outside Nowshera Cantt is PKR 50-150 and the exact
+     figure is only known once you have seen the address. So the
+     amount on the payment screen covers the FOOD, and the screen says
+     the rider takes the delivery charge. Inside the Cantt delivery is
+     free and the question does not arise.
+
+A WARNING, BECAUSE THIS IS MONEY
+  Whatever you type into that block is what customers send rupees to.
+  One wrong digit pays a stranger and you still owe somebody dinner.
+  Read it back off your own banking app before you save the file.
+
+
 THE CAFE'S OWN PHONE NUMBER
 ---------------------------
 The cafe takes its orders on 0334 3338936. The monthly meal plan takes

@@ -60,6 +60,48 @@ var CAFE = {
     town: "Nowshera"
   },
 
+  /* ------------------------------------------------------------------
+     HOW THE CUSTOMER PAYS
+
+     Fill this in and the cafe menu grows a payment step: after someone
+     fills in their name and address, the page shows these details, asks
+     them to pay, and only then hands the order to WhatsApp with a line
+     saying what was paid and a reminder to attach the screenshot.
+
+     Leave `methods` empty and there is NO payment step at all. The
+     order goes to WhatsApp exactly as it does today and the customer
+     pays the rider at the door. Nothing else on the site changes.
+
+     Add one line per way you can be paid. Easypaisa and JazzCash want
+     a title and a mobile number; a bank wants a title, an account
+     number and usually an IBAN. Write the numbers exactly as the app
+     shows them -- spaces are fine, they are easier to read and the
+     copy button strips them for you:
+
+       { label: "Easypaisa",   title: "Omais Ahmed", number: "0334 3338936" },
+       { label: "Meezan Bank", title: "Leaguer Cafe",
+         number: "0123 4567 8901 23",
+         iban:   "PK00 MEZN 0000 0001 2345 6789" },
+
+     The FIRST one in the list is the one shown largest, so put the one
+     you would rather be paid on at the top.
+
+     A word of warning, because this is money. Whatever you write here
+     is what a customer will send their rupees to, and a wrong digit
+     means somebody else gets paid and you still owe them dinner. Read
+     it back off your own banking app before you save this file.
+     ------------------------------------------------------------------ */
+  pay: {
+    methods: [
+      /* NOTHING HERE YET -- see above. No invented account numbers are
+         sitting in this file, and none ever should be. */
+    ],
+    /* One short line under the account details, if you want one.
+       For example: "Send the exact amount so we can match it to your
+       order." Leave it empty for none. */
+    note: ""
+  },
+
   sections: [
 
     { id: "soups", name: "Soups", items: [
