@@ -3,6 +3,13 @@ PHOTOGRAPHS OF THE CAFE DISHES
 
 Put a photo in here and it appears on the menu. Nothing else to edit.
 
+WHAT IS IN HERE NOW
+  All 117 dishes are covered by the artwork from the printed menu card.
+  Those are made pictures, not photographs of your plates, and the site
+  says so under the menu: "a serving suggestion ... cooked fresh to
+  your order". A real photograph saved over one of them, under the same
+  name, takes its place on the next build.
+
 WHERE EACH ONE GOES
   cafe-photos/<section>/<dish>.jpg
 
@@ -52,8 +59,13 @@ TAKING THE PICTURES — this matters more than you think
   Do the busiest dishes first: the burgers, the pizzas, the steaks, the
   shakes and the mojitos. Those are what people scroll to.
 
-WHY THERE ARE NO COMPUTER-MADE PICTURES HERE
+WHY A REAL PHOTOGRAPH IS STILL WORTH TAKING
   A made-up picture of a burger is not your burger. The customer orders
   what they saw, gets something that does not match, and you deal with
-  it at the door. You have been feeding Nowshera since 2008 — your real
-  food is the strongest thing you have. Use it.
+  it at the door. The menu-card artwork is close enough to be fair, and
+  the page is honest about what it is, but it is the same artwork any
+  kitchen could buy.
+
+  You have been feeding Nowshera since 2008. Your real food is the
+  strongest thing you have, and it is the one picture nobody else on
+  the internet can put on their site. Use it.

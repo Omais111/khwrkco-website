@@ -255,6 +255,7 @@
     },
     "minimumOrder": null,
     "payment": "Cash to the rider on delivery",
+    "pictures": "Every dish on the menu page carries a picture from the cafe's own menu artwork. It shows what the dish is, but it is not a photograph of the plate that will be delivered: treat it as a serving suggestion.",
     "howToOrder": "WhatsApp. Send people to https://wa.me/923343338936 rather than giving out a number to dial: the site does not print the digits, because an order in writing beats one remembered from a phone call.",
     "whatsapp": "https://wa.me/923343338936",
     "phone": "+92 334 3338936",

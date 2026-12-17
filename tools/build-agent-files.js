@@ -366,13 +366,17 @@ const slugify = (t) => t.toLowerCase().replace(/&/g, 'and')
 
 /* Two folders, in this order of authority:
 
-     cafe-photos/   our own photographs of our own food. Always wins.
-     cafe-stock/    licensed stand-in pictures, shown only for a dish
-                    nobody has photographed yet.
+     cafe-photos/   the cafe's own pictures. Always wins. Today these
+                    are the artwork from the printed menu card, one per
+                    dish; a real photograph dropped in under the same
+                    name replaces one without any other change.
+     cafe-stock/    licensed stand-in pictures of someone else's food,
+                    shown only for a dish with nothing of ours at all.
 
-   So dropping a real photo into cafe-photos/ takes over from the
-   stand-in on the next build, with nothing else to change and nothing
-   to delete. */
+   The difference matters on the page. A cafe-photos/ picture is the
+   cafe's own and goes up plain, with a line on the page saying the
+   pictures are a serving suggestion. A cafe-stock/ picture is another
+   restaurant's dinner and wears a label saying so. */
 const wanted = new Set();
 CAFE.sections.forEach(sec => sec.items.forEach(i => wanted.add(sec.id + '/' + slugify(i.n))));
 
@@ -444,9 +448,10 @@ if (fs.existsSync(dealDir)) {
 w('cafe-photos.js',
 `/* WRITTEN BY THE BUILDER — do not edit by hand.
    Every picture that is really on disk, keyed by section and dish.
-   CAFE_STOCK marks the ones that are licensed stand-ins rather than our
-   own food. To add a real photograph, put it in cafe-photos/ (its
-   README says where) and run: node tools/build-agent-files.js */
+   CAFE_STOCK marks the ones that are licensed stand-ins -- someone
+   else's food -- rather than the cafe's own picture. To add or replace
+   a picture, put it in cafe-photos/ (its README says where) and run:
+   node tools/build-agent-files.js */
 var CAFE_PHOTOS = ${JSON.stringify(photos, null, 2)};
 var CAFE_STOCK = ${JSON.stringify(stock, null, 2)};
 var DEAL_PHOTOS = ${JSON.stringify(dealPhotos, null, 2)};
@@ -454,7 +459,7 @@ var DEAL_PHOTOS = ${JSON.stringify(dealPhotos, null, 2)};
 const dishCount = CAFE.sections.reduce((n, s) => n + s.items.length, 0);
 const ownCount = Object.keys(photos).length - Object.keys(stock).length;
 console.log('cafe pictures:', Object.keys(photos).length, 'of', dishCount, 'dishes —',
-            ownCount, 'our own,', Object.keys(stock).length, 'licensed stand-ins');
+            ownCount, 'ours,', Object.keys(stock).length, 'licensed stand-ins');
 if (strays.length) {
   console.log('  !! these files match no dish and will not be shown:');
   strays.forEach(f => console.log('     cafe-photos/' + f));
@@ -495,6 +500,10 @@ If somebody asks how to order, give them the WhatsApp link, not a phone number t
 The line behind that link is the cafe's own, ${CAFE.phone.pretty}, and it is NOT the
 meal-plan number; the monthly meal plan is +92 323 3338936.
 All prices are in Pakistani rupees (PKR) and include tax.
+Pictures: every dish on ${SITE}/cafe carries a picture taken from the cafe's own
+menu artwork. It shows what the dish is; it is not a photograph of the plate that
+will be delivered. Describe them as a serving suggestion, never as a photograph of
+the customer's own order.
 
 ${dealsMd}${CAFE.sections.map(sec => `## ${sec.name}${sec.note ? '\n\n' + sec.note : ''}
 
@@ -893,14 +902,16 @@ SHOT_ORDER.forEach(secId => {
 });
 const esc = (t) => String(t || '').replace(/&/g, '&amp;').replace(/</g, '&lt;')
                     .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-/* If any picture in the strip is a licensed stand-in rather than our
-   own food, the strip has to say so. Six appetising photographs under
-   our own name, unlabelled, is a claim we cannot back. The cafe menu
-   marks each card; this is the home page's version of that. */
+/* The strip has to say what these pictures are. They come from the
+   cafe's own menu artwork: they show the dish honestly, but they were
+   made for the menu rather than snapped in our kitchen, and six
+   appetising pictures under our own name with nothing said is a claim
+   we cannot back. A licensed stand-in, if one is ever used again, says
+   so more strongly, because that is someone else's food entirely. */
 const shotsAreStock = shots.some(sh => sh.stock);
 const shotNote = shotsAreStock
   ? '\n    <p class="cafe-shots-note">Pictures of the kind of thing we cook, not of our own plates &mdash; our photographs are being taken now. <a href="/cafe">Every one is credited on the menu page</a>.</p>'
-  : '';
+  : '\n    <p class="cafe-shots-note">Pictures from our menu card &mdash; a serving suggestion, not a photograph of the plate that comes to your door.</p>';
 const shotBlock = shots.length >= 3 ? `<!-- CAFESHOTS:START -->
     <ul class="cafe-shots" aria-label="A few things off the cafe card">
 ${shots.map(sh => `      <li><img src="${esc(sh.src)}" alt="${esc(sh.name)}" width="360" height="240" loading="lazy" decoding="async"><span class="cap">${esc(sh.name)}</span></li>`).join('\n')}
@@ -1113,6 +1124,9 @@ const mcpData = {
              days: 'every day', timezone: 'Asia/Karachi' },
     minimumOrder: null,
     payment: 'Cash to the rider on delivery',
+    pictures: 'Every dish on the menu page carries a picture from the cafe\'s own menu ' +
+      'artwork. It shows what the dish is, but it is not a photograph of the plate that ' +
+      'will be delivered: treat it as a serving suggestion.',
     howToOrder: 'WhatsApp. Send people to https://wa.me/' + CAFE.phone.intl +
       ' rather than giving out a number to dial: the site does not print the digits, ' +
       'because an order in writing beats one remembered from a phone call.',

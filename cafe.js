@@ -122,11 +122,13 @@
   /* A dish's picture. The builder writes the list from what is really
      on disk, so the page never asks for a file that is not there.
 
-     Two folders feed it. cafe-photos/ holds our own photographs and
-     always wins. cafe-stock/ holds licensed stand-in pictures, used
-     only for a dish we have not shot yet; those are marked, because a
-     stand-in is a picture of the dish, not of the plate we will bring
-     you, and the page says so rather than pretending otherwise. */
+     Two folders feed it. cafe-photos/ holds the cafe's own pictures
+     and always wins; today those are the artwork from the printed menu
+     card, and a line at the foot of the page says they are a serving
+     suggestion rather than a photograph of your plate. cafe-stock/
+     holds licensed stand-ins -- someone else's food -- used only for a
+     dish with no picture of ours at all. Those wear a label on the
+     card, because that is a stronger claim to have to walk back. */
   function slug(t) {
     return t.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-')
             .replace(/^-|-$/g, '');
@@ -268,7 +270,7 @@
           var img = el('img');
           img.src = pic;
           img.alt = stock ? item.n + ' \u2014 picture of the dish, not of ours'
-                          : item.n;
+                          : item.n + ' \u2014 serving suggestion';
           img.loading = 'lazy';
           img.decoding = 'async';
           img.width = 400; img.height = 300;

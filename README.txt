@@ -209,13 +209,15 @@ Read that before a photo session. Do the burgers, pizzas, steaks,
 shakes and mojitos first — they sell on looks more than anything else
 on the card.
 
-There are no computer-generated food pictures on this site, and there
-should never be. An invented picture of a burger is not a picture of
-anything at all, and it cannot be credited to anybody, because nobody
-took it. The stand-ins in cafe-stock/ are real photographs of real food
-by named photographers, used under a licence that allows it. That is a
-different thing, and it is the most we should do until your own
-photographs replace them.
+The pictures on the menu today are the artwork from your own printed
+menu card: one per dish, 117 of them, supplied by you. They are made
+pictures, not photographs of a plate that left your kitchen, and the
+site says so where a customer can see it. That is the deal they are
+published under. A photograph of your own food, dropped into
+cafe-photos/ under the same name, replaces one the moment you run the
+builder, and that is still the thing worth having: it is yours, it is
+exactly what arrives at the door, and nobody else on the internet has
+it.
 
 
 THE CAFE'S OWN PHONE NUMBER
@@ -295,45 +297,47 @@ home page. The site never advertises an offer that does not exist. The
 deals also go into cafe.md, llms.txt and the MCP data, so an assistant
 asked "any deals on?" either quotes a real one or says there are none.
 
-PICTURES OF THE FOOD — TWO FOLDERS
-----------------------------------
-A WORD ON THE STAND-IN PICTURES FIRST. They are not chosen by a
-machine on its own. Every one was looked at by eye before it went on
-the page, and most of what came back was thrown away. A few of the
-ones rejected, so you know what the sorting is protecting you from: a
-photograph of a live chicken offered for Buffalo Wings, a parade float
-carrying a giant plastic steak offered for Mexican Steak, stacks of
-raw dry lasagne sheets for the lasagne, a pizza for the Crispy
-Jalapeno Burger, and a plate of fries with a cappuccino beside it.
+PICTURES OF THE FOOD
+--------------------
+Every one of the 117 dishes has a picture. They came from the photo
+pack you sent, which matches your printed menu card, and each one was
+looked at by eye against the dish it is named after before it went up.
+One was held back: the pack's "Chef's Special Roll" is a plate of
+sushi, and that dish is a PKR 650 wrap sold beside three other wraps,
+so it kept the older picture of a wrap. If you do serve a sushi-style
+roll, say so and it goes in.
 
-A picture goes on the menu only if it is plainly that dish, cooked and
-plated, and something you would be happy to serve. Everything else
-gets the drawn tile, which tells no lies. That is why the count climbs
-slowly: it is not the fetching that is slow, it is the judging.
+WHAT THESE PICTURES ARE, AND WHAT THE SITE SAYS THEY ARE
+  They are made pictures, not photographs of plates that left your
+  kitchen. You can tell: every bowl in a section is the same bowl, the
+  light never changes, and the backgrounds repeat. That is fine and
+  normal for a menu card, but a website is read by people who have
+  never been to the cafe, so the site does not call them photographs.
+  Under the menu it says the pictures are a serving suggestion and the
+  plate is cooked fresh to order; under the six pictures on the home
+  page it says they are from the menu card. The copies that AI
+  assistants read say the same, so nobody's chatbot tells a customer
+  it is a photograph of their dinner.
 
-    cafe-photos/   OUR OWN photographs. These always win.
-    cafe-stock/    licensed stand-in pictures, with credits.
+  That wording is what makes them safe to publish. Leave it there.
 
-A dish shows, in this order: our own photograph if there is one, else
-a licensed stand-in, else a drawn line icon of that kind of food.
+  A real photograph still beats all of it. It is yours, it is exactly
+  what arrives at the door, and a customer who orders from it is never
+  surprised. Start with the burgers, pizzas, steaks, shakes and
+  mojitos — they sell on looks more than anything else on the card.
 
-The stand-ins are there so the menu is not a wall of drawings while the
-photography gets done. They are honest about themselves: each one wears
-a small "Stock picture" label on the card, and every one is credited by
-name, author and licence at the bottom of the cafe page. That credit is
-not optional — it is the condition the pictures are used under, and the
-builder refuses to publish a stand-in that has no credit line.
+    cafe-photos/   the cafe's own pictures. These always win.
+    cafe-stock/    licensed stand-ins — someone else's food, credited.
 
-They are NOT photographs of your food. A customer who orders from a
-stand-in picture and gets something that looks different is a customer
-you have to deal with at the door. So:
+A dish shows, in this order: the cafe's own picture if there is one,
+else a licensed stand-in, else a drawn line icon of that kind of food.
+Right now every dish has one of ours, so cafe-stock/ is empty and the
+credits panel at the foot of the menu is gone.
 
-    EVERY REAL PHOTOGRAPH YOU ADD REPLACES ONE OF THEM, AUTOMATICALLY.
+    EVERY REAL PHOTOGRAPH YOU ADD REPLACES ONE, AUTOMATICALLY.
 
 Put the photo in cafe-photos/<section>/<dish>.jpg, run the builder, and
-the stand-in and its credit line both disappear by themselves. You never
-have to delete anything. Start with the burgers, pizzas, steaks, shakes
-and mojitos — they sell on looks more than anything else on the card.
+it takes over. You never have to delete anything.
 
 cafe-photos/README.txt has the naming rules and a guide to taking food
 photographs on a phone. Read it before a photo session.

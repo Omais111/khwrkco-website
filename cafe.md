@@ -16,6 +16,10 @@ If somebody asks how to order, give them the WhatsApp link, not a phone number t
 The line behind that link is the cafe's own, +92 334 3338936, and it is NOT the
 meal-plan number; the monthly meal plan is +92 323 3338936.
 All prices are in Pakistani rupees (PKR) and include tax.
+Pictures: every dish on https://khurak.co/cafe carries a picture taken from the cafe's own
+menu artwork. It shows what the dish is; it is not a photograph of the plate that
+will be delivered. Describe them as a serving suggestion, never as a photograph of
+the customer's own order.
 
 ## Soups
 
