@@ -57,6 +57,27 @@ var BANK = {
   note:    "Send the transfer receipt on WhatsApp and we start the next day."
 };
 
+/* ----------------------------------------------------------------------
+   WHEN THE FIRST PLAN DELIVERIES START
+
+   The kitchen cooks the meal plan in batches. Write the date the NEXT
+   batch starts and the order page will not let anybody pick a day
+   before it: the date box opens on that day, refuses anything earlier,
+   and the plan sections of the site say when cooking begins instead of
+   pretending it is already running.
+
+   Write it as YEAR-MONTH-DAY, e.g. "2027-01-01" for the 1st of January
+   2027. Get the year right.
+
+   Once the plan is running every day and somebody can start whenever
+   they like, set this to "" and the page goes back to offering
+   tomorrow as the earliest start. Nothing else needs changing.
+
+   This does NOT touch the cafe. Cafe orders are cooked and delivered
+   the same day, all year, and have nothing to do with this date.
+   ---------------------------------------------------------------------- */
+var PLAN_START = "2027-01-01";
+
 var PLANS = {
   lunch: {
     price: "PKR 12,000",

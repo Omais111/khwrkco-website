@@ -39,7 +39,7 @@
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@1,800&family=Barlow+Condensed:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@1,800&family=Barlow+Condensed:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" media="print" onload="this.media='all';this.onload=null">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@1,800&family=Barlow+Condensed:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap"></noscript>
-<link rel="stylesheet" href="styles.css?v=39c47853">
+<link rel="stylesheet" href="styles.css?v=9d3a47b0">
 <style>.page{padding:54px 0 64px}.page h1{color:var(--ink);max-width:22ch;font-size:clamp(2.2rem,5vw,3.2rem)}.page h2{margin-top:38px}.page p,.page li{max-width:68ch}.page p{margin:14px 0 0;color:var(--muted)}.page ul{color:var(--muted);margin:12px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:8px}.page .lead{font-size:var(--step-1);color:var(--ink)}.crumb{color:var(--muted);font-size:.9rem;margin:0 0 6px}.crumb a{color:var(--brand);text-decoration:none;font-weight:600}.page dl{margin:14px 0 0;display:grid;grid-template-columns:auto 1fr;gap:10px 20px;max-width:620px}.page dt{font-weight:600}.page dd{margin:0;color:var(--muted)}</style>
 <script type="application/ld+json">
 {
@@ -147,7 +147,12 @@
     </div>
 
     <div id="plan-flow">
-    <p class="sec-intro">Four short steps. Nothing is charged here &mdash; at the end you get the bank transfer details and an order reference, and the plan starts the day after the transfer clears. One person is enough to start.</p>
+    <!-- PLANSTART:START -->
+    <p class="plan-launch"><b>First batch starts 1 January.</b>
+      Booking is open now &mdash; pick your plan, say how many, and your place is held.
+      Hungry before then? The <a href="/cafe">cafe is cooking today</a>.</p>
+    <!-- PLANSTART:END -->
+    <p class="sec-intro">Four short steps. Nothing is charged here &mdash; at the end you get the bank transfer details and an order reference. One person is enough to start.</p>
 
     <ol class="order-steps" id="steps" aria-label="Order steps">
       <li class="on" data-step="1"><span>1</span> Plan</li>
@@ -201,6 +206,10 @@
         <div class="field">
           <label for="start">First delivery</label>
           <input type="date" id="start" name="start" required>
+          <!-- order.js writes the batch date in here, from PLAN_START
+               in menu.js, so the note and the date box can never
+               disagree with each other. -->
+          <p class="field-note" id="start-note" hidden></p>
           <small class="hint">Any day you like. We need one day's notice.</small>
         </div>
 
@@ -357,7 +366,7 @@
 </footer>
 <script src="nav.js?v=454f6227"></script>
 <script src="app.js?v=185b72ba" defer></script>
-<script src="menu.js?v=aac5f70d"></script>
-<script src="order.js?v=d343a622"></script>
+<script src="menu.js?v=020a26c6"></script>
+<script src="order.js?v=1571eb74"></script>
 </body>
 </html>

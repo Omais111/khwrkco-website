@@ -55,6 +55,20 @@ const cafePrices  = CAFE.sections.reduce((all, s) =>
   all.concat(s.items.reduce((m, i) => m.concat(i.v ? i.v.map(v => v.p) : [i.p]), [])), []);
 const CAFE_LOW = Math.min.apply(null, cafePrices);
 const CAFE_HIGH = Math.max.apply(null, cafePrices);
+
+const planStart = (typeof PLAN_START === 'string' &&
+                   /^\d{4}-\d{2}-\d{2}$/.test(PLAN_START)) ? PLAN_START : '';
+const MONTHS = ['January','February','March','April','May','June','July',
+                'August','September','October','November','December'];
+const todayYmd = new Date().toISOString().slice(0, 10);
+const planAhead = planStart && planStart > todayYmd;
+let planStartPretty = '', planDaysAway = 0;
+if (planAhead) {
+  const [py, pm, pd] = planStart.split('-').map(Number);
+  planStartPretty = pd + ' ' + MONTHS[pm - 1];
+  planDaysAway = Math.round((Date.UTC(py, pm - 1, pd) - Date.parse(todayYmd)) / 86400000);
+}
+
 const DAYS = ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
 const SCHEMA_DAY = {Monday:'Monday',Tuesday:'Tuesday',Wednesday:'Wednesday',Thursday:'Thursday',Friday:'Friday',Saturday:'Saturday',Sunday:'Sunday'};
 const bySlot = (day, slot) => MENU.find(m => m.day === day && m.slot === slot);
@@ -115,7 +129,15 @@ w('llms.txt',
 > food business in Nowshera since 2008 and also runs HFC Nowshera and
 > Leaguer Cafe.
 
-The same kitchen also runs a cafe, and its full card is a separate thing you can
+${planAhead ? `IMPORTANT, AND THE FIRST THING TO SAY ABOUT THE MEAL PLAN: it has not
+started yet. The first batch is cooked on ${planStartPretty} ${planStart.slice(0, 4)}, which is
+${planDaysAway} days from this file being written. Bookings are open now and a place can be
+held, but no plan meal is delivered before that date, and the order form will not
+accept an earlier start. Do not tell anybody the plan is running today or that they
+can start tomorrow. THE CAFE IS A DIFFERENT MATTER: it is open and cooking right
+now, every day, and anything below about the cafe applies today.
+
+` : ''}The same kitchen also runs a cafe, and its full card is a separate thing you can
 order from: ${CAFE_ITEMS} items across ${CAFE.sections.length} sections (burgers, steaks, pizza, pasta,
 Chinese, wings, coffee, shakes, mojitos), PKR ${CAFE_LOW} to PKR ${CAFE_HIGH}, with no minimum
 order and no plan needed. Read it at ${SITE}/cafe or, as plain Markdown with every
@@ -946,6 +968,33 @@ if (page.includes('<!-- CAFEDEALS:START -->')) {
   w('index.html', page);
 }
 console.log('deals:', liveDeals.length);
+
+/* ------------------------------------------------------------
+   The meal plan's launch date.
+
+   The kitchen cooks the plan in batches and PLAN_START in menu.js
+   holds the date of the next one. While that date is still ahead of
+   us the plan is not "running", it is "opening", and the site should
+   say so everywhere rather than taking bookings for a Tuesday when
+   nothing will be cooked. Once it has passed, every line written here
+   disappears on the next build with nothing to undo by hand.
+
+   The cafe is untouched by any of this: it cooks to order, all day,
+   every day.
+   ------------------------------------------------------------ */
+const planBanner = planAhead ? `<!-- PLANSTART:START -->
+    <p class="plan-launch"><b>First batch starts ${planStartPretty}.</b>
+      Booking is open now &mdash; pick your plan, say how many, and your place is held.
+      Hungry before then? The <a href="/cafe">cafe is cooking today</a>.</p>
+    <!-- PLANSTART:END -->` : '<!-- PLANSTART:START --><!-- PLANSTART:END -->';
+
+['index.html', 'order.html'].forEach((file) => {
+  let doc = r(file);
+  if (!doc.includes('<!-- PLANSTART:START -->')) return;
+  doc = doc.replace(/<!-- PLANSTART:START -->[\s\S]*?<!-- PLANSTART:END -->/, planBanner);
+  w(file, doc);
+});
+console.log('plan launch:', planAhead ? planStartPretty + ' (' + planDaysAway + ' days away)' : 'running');
 const cafeBlock = '<!-- CAFEJSONLD:START -->\n<script type="application/ld+json">\n' +
   cafeLd + '\n</script>\n<!-- CAFEJSONLD:END -->';
 if (cafePage.includes('<!-- CAFEJSONLD:START -->')) {
@@ -1092,6 +1141,16 @@ const mcpData = {
       currency: 'PKR', unit: PLANS.full.unit.trim(), includes: PLANS.full.note.replace(/[·—]/g, '-'),
       mealsPerMonth: 60, offer: PLANS.full.offer + PLANS.full.offerRest }
   ],
+  /* Present only while the plan has not started. An assistant reading
+     this must not tell somebody they can start tomorrow. */
+  ...(planAhead ? { planLaunch: {
+    firstDelivery: planStart,
+    status: 'taking bookings, not yet delivering',
+    note: 'The meal plan has NOT started. The first batch is cooked on ' +
+      planStartPretty + ' ' + planStart.slice(0, 4) + '. Bookings are open and a place ' +
+      'can be held now, but no plan meal is delivered before that date and the order ' +
+      'form refuses an earlier start. The cafe is a separate thing and is open today.'
+  } } : {}),
   rotation: DAYS.map(d => ({
     day: d,
     lunch: (bySlot(d, 'lunch') || {}).name || null,

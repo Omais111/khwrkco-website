@@ -1836,3 +1836,22 @@ html.cm-open,html.cm-open body{overflow:hidden}
   font:inherit;font-size:.84rem;font-weight:600;cursor:pointer}
 .cm-pay-copy:hover{border-color:var(--brand);color:var(--brand)}
 .cm-pay-shot{margin:12px 0 0;font-size:.88rem;color:var(--ink);line-height:1.5}
+
+/* A note at the foot of a chatbot answer: the thing the answer above
+   would be misleading without. Set apart from the answer's own prose
+   so it is not read as another sentence of it. */
+.bot-note{margin:12px 0 0;padding:10px 12px;border-radius:10px;
+  background:var(--brand-soft);color:var(--ink);font-size:.9rem;line-height:1.5}
+.bot-note a{color:var(--brand);font-weight:600}
+
+/* The launch banner on the plan sections. Written by the builder from
+   PLAN_START and gone by itself once that date passes. */
+.plan-launch{margin:0 0 14px;padding:12px 14px;border-radius:12px;
+  border:1px solid color-mix(in srgb,var(--brand) 35%,var(--line));
+  background:var(--brand-soft);color:var(--ink);line-height:1.55;max-width:62ch}
+.plan-launch b{font-weight:700}
+.plan-launch a{color:var(--brand);font-weight:600}
+
+/* The line under the first-delivery date box. */
+.field-note{margin:7px 0 0;font-size:.86rem;color:var(--muted);line-height:1.45}
+.field-note b{color:var(--ink)}

@@ -58,10 +58,35 @@
   }
   var tomorrow = new Date(); tomorrow.setDate(tomorrow.getDate() + 1);
   var horizon = new Date(); horizon.setDate(horizon.getDate() + 120);
+  /* The kitchen cooks the plan in batches, and the date of the next one
+     is set in menu.js. Until that day comes round, tomorrow is not a
+     start date anybody can have: somebody who picked it would be
+     promised sixty meals beginning on a morning when nothing is
+     cooked. So the earliest start is the later of the two. With no
+     batch date set, the plan runs every day and tomorrow is right. */
+  var earliest = tomorrow;
+  if (typeof PLAN_START === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(PLAN_START) &&
+      PLAN_START > ymd(tomorrow)) {
+    var p = PLAN_START.split('-');
+    earliest = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+  }
+  if (horizon < earliest) { horizon = new Date(earliest); horizon.setDate(horizon.getDate() + 120); }
   if (startEl) {
-    startEl.min = ymd(tomorrow);
+    startEl.min = ymd(earliest);
     startEl.max = ymd(horizon);
-    startEl.value = ymd(tomorrow);
+    startEl.value = ymd(earliest);
+  }
+  /* Say why the date box will not go back any further. A greyed-out
+     day with no explanation reads as a broken form; one line saying
+     the first batch starts then reads as a queue worth joining. */
+  var startNote = $('start-note');
+  if (startNote && earliest !== tomorrow) {
+    var MON = ['January','February','March','April','May','June','July',
+               'August','September','October','November','December'];
+    startNote.hidden = false;
+    startNote.innerHTML = 'The first batch is cooked on <b>' + earliest.getDate() + ' ' +
+      MON[earliest.getMonth()] + '</b>, so that is the earliest start. ' +
+      'Book now and your place is held.';
   }
 
   /* ---- the people stepper -------------------------------------------- */

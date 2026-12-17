@@ -220,6 +220,41 @@ exactly what arrives at the door, and nobody else on the internet has
 it.
 
 
+WHEN THE MEAL PLAN STARTS
+-------------------------
+The plan is cooked in batches. The date of the next one is written in
+ONE place:
+
+    menu.js, near the top, the line   var PLAN_START = "2027-01-01";
+
+Right now that is the 1st of January 2027. While that date is still in
+the future, the whole site behaves as though the plan is opening rather
+than running:
+
+  * the order form's date box opens on that day and REFUSES anything
+    earlier, so nobody can book a start when nothing will be cooked,
+    and a line under it says why;
+  * the plan section on the home page and the top of the order page
+    carry a banner: "First batch starts 1 January. Booking is open
+    now", with a link to the cafe for anyone hungry tonight;
+  * the chatbot adds the same line to its answers about prices,
+    ordering and trials;
+  * llms.txt and the MCP data tell AI assistants, in capital letters,
+    not to say the plan is running or that somebody can start
+    tomorrow.
+
+THE CAFE IS NOT AFFECTED BY ANY OF THIS. It cooks to order, every day,
+and its pages never mention the batch date.
+
+WHEN THE PLAN IS RUNNING EVERY DAY
+  Change the date to the next batch, or set it to "" if people can
+  start whenever they like. Run the builder. Every banner, note and
+  warning above disappears by itself. There is nothing to undo by hand.
+
+TO MOVE THE DATE
+  Change it, run the builder, upload. That is the whole job.
+
+
 TAKING PAYMENT BEFORE THE FOOD GOES OUT
 ---------------------------------------
 The cafe menu can ask for the money before the order reaches you. It

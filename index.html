@@ -40,7 +40,7 @@
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@1,800&family=Barlow+Condensed:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@1,800&family=Barlow+Condensed:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" media="print" onload="this.media='all';this.onload=null">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@1,800&family=Barlow+Condensed:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap"></noscript>
-<link rel="stylesheet" href="styles.css?v=39c47853">
+<link rel="stylesheet" href="styles.css?v=9d3a47b0">
 <!-- JSONLD:START -->
 <script type="application/ld+json">
 {
@@ -973,6 +973,11 @@
 <section id="plan" data-reveal>
   <div class="wrap">
     <h2>Pick your plan</h2>
+    <!-- PLANSTART:START -->
+    <p class="plan-launch"><b>First batch starts 1 January.</b>
+      Booking is open now &mdash; pick your plan, say how many, and your place is held.
+      Hungry before then? The <a href="/cafe">cafe is cooking today</a>.</p>
+    <!-- PLANSTART:END -->
     <p class="sec-intro">Per person, per month. One person or forty — same rate, no joining fee, no contract to sign. And no deciding at one o'clock. No "yaar aaj kya khayein". No walk to the bazaar between classes. It just arrives.</p>
     <div class="cards">
 
@@ -1477,7 +1482,7 @@
   </div>
 </footer>
 
-<script src="menu.js?v=aac5f70d"></script>
+<script src="menu.js?v=020a26c6"></script>
 <script>
 (function () {
   'use strict';
@@ -1917,13 +1922,33 @@
     return '<a href="' + WA + '?text=' + encodeURIComponent(text) + '">' + esc(label) + '</a>';
   };
 
+  /* The plan is cooked in batches and menu.js holds the date of the next
+     one. While it is still ahead of us the bot must not tell anybody
+     they can start tomorrow -- the order form will not even let them.
+     Reads the same single setting the form does, so the two can never
+     drift apart. The cafe is unaffected: it cooks today. */
+  function planLaunchLine() {
+    if (typeof PLAN_START !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(PLAN_START)) return '';
+    var now = new Date(), two = function (n) { return (n < 10 ? '0' : '') + n; };
+    var todayIso = now.getFullYear() + '-' + two(now.getMonth() + 1) + '-' + two(now.getDate());
+    if (PLAN_START <= todayIso) return '';
+    var MON = ['January','February','March','April','May','June','July',
+               'August','September','October','November','December'];
+    var bits = PLAN_START.split('-');
+    return '<p class="bot-note"><b>The first batch is cooked on ' +
+      Number(bits[2]) + ' ' + MON[Number(bits[1]) - 1] + '.</b> ' +
+      'Booking is open now and your place is held \u2014 no plan meal goes out before ' +
+      'then. Hungry tonight? The <a href="/cafe">cafe is cooking today</a>.</p>';
+  }
+
   var answers = {
     price: function () {
       return 'Two plans, priced per person per month. One person or forty, the rate is the same:<ul>' +
         '<li><b>Lunch only</b> — ' + esc(plans.lunch.price) + ' (' + esc(plans.lunch.note) + ')</li>' +
         '<li><b>Lunch and dinner</b> — ' + esc(plans.full.price) + ' (' + esc(plans.full.note) + ')</li>' +
         '</ul><br>' + esc(plans.full.offer) + esc(plans.full.offerRest) +
-        '<br><br>' + waLink('Assalam o Alaikum, I want to start a meal plan. How many people: ', 'Get your rate on WhatsApp');
+        '<br><br>' + waLink('Assalam o Alaikum, I want to start a meal plan. How many people: ', 'Get your rate on WhatsApp') +
+        planLaunchLine();
     },
     menu: function () {
       return 'The same seven-day rotation every week:<ul>' + days.map(function (d) {
@@ -1970,11 +1995,13 @@
         '<li><b>By phone</b> — we take it down ourselves.</li></ul>' +
         '<a class="bot-cta" href="/order">Order on the website</a><br><br>' +
         waLink('Assalam o Alaikum, I want to start a meal plan. How many people: ', 'Order on WhatsApp') +
-        ' &nbsp;·&nbsp; <a href="tel:+923233338936">0323-3338936</a>';
+        ' &nbsp;·&nbsp; <a href="tel:+923233338936">0323-3338936</a>' + planLaunchLine();
     },
     trial: function () {
       return 'Yes. We can run a few days so you can judge the food before paying for a month. ' +
-        'We set a daily rate for the trial.<br><br>' + waLink('Assalam o Alaikum, I would like a trial. How many people: ', 'Arrange a trial');
+        'We set a daily rate for the trial.<br><br>' +
+        waLink('Assalam o Alaikum, I would like a trial. How many people: ', 'Arrange a trial') +
+        planLaunchLine();
     },
     pay: function () {
       return '<b>Bank transfer</b>, monthly in advance. Order on the website and the last step gives you the ' +

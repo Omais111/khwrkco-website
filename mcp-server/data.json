@@ -65,6 +65,11 @@
       "offer": "PKR 15,000 for your first month when you pay in advance. Anyone starting a new plan, first month only."
     }
   ],
+  "planLaunch": {
+    "firstDelivery": "2027-01-01",
+    "status": "taking bookings, not yet delivering",
+    "note": "The meal plan has NOT started. The first batch is cooked on 1 January 2027. Bookings are open and a place can be held now, but no plan meal is delivered before that date and the order form refuses an earlier start. The cafe is a separate thing and is open today."
+  },
   "rotation": [
     {
       "day": "Monday",
