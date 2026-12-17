@@ -397,11 +397,30 @@
       lines.appendChild(li);
     });
     document.getElementById('cm-food').textContent = 'PKR ' + money(total());
-    if (!count()) closeSheet();
+    /* Taking the last thing out of the basket closes the sheet, because
+       an empty basket has nothing to show.
+
+       But placing an order ALSO empties the basket, and at that moment
+       the sheet is showing the receipt and has to stay up. This rule
+       used to fire anyway and swallow the confirmation whole: you
+       pressed "Place the order", the sheet vanished, and you were left
+       with no reference, no WhatsApp link, and no way to tell whether
+       the kitchen had heard you. So: close an empty basket only when
+       there is no receipt on the screen. */
+    var receipt = document.getElementById('cm-done');
+    if (!count() && (!receipt || receipt.hidden)) closeSheet();
   }
 
   function openSheet() {
     if (!sheet) return;
+    /* Always open on the form. The receipt from the last order is still
+       sitting in the sheet, hidden; without this a customer ordering a
+       second time was shown the OLD reference and no form to fill in,
+       and could not order again without reloading the page. */
+    var receipt = document.getElementById('cm-done');
+    var form = document.getElementById('cm-form');
+    if (receipt) receipt.hidden = true;
+    if (form) form.hidden = false;
     paintSheet();
     sheet.hidden = false;
     sheet.setAttribute('data-open', 'yes');
