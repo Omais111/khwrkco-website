@@ -7,6 +7,7 @@ You can [order on the website](/order) in four short steps, or do the whole thin
 - **Phone**: [0323-3338936](tel:+923233338936)
 - **WhatsApp**: [wa.me/923233338936](https://wa.me/923233338936)
 - **Email**: [khwrkco@gmail.com](mailto:khwrkco@gmail.com)
+- **Instagram**: [@khurakco](https://www.instagram.com/khurakco)
 - **Hours**: 8:00 am to 10:00 pm, every day
 - **Area**: Nowshera Cantt, Khyber Pakhtunkhwa, Pakistan
 

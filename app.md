@@ -121,7 +121,7 @@ Cafe & meal delivery
 Nowshera
 
 © 2026 Khurak Co, Nowshera Cantt. Daily meal plans, Nowshera Cantt.
-[About](/about) · [Contact](/contact) · [Terms](/terms) · [Get the app](/app)
+[About](/about) · [Contact](/contact) · [Terms](/terms) · [Get the app](/app) · [Instagram](https://www.instagram.com/khurakco)
 
 /* Which phone is this? Only to move the right instructions to the front:
 both sets are on the page either way, and with JavaScript off you see

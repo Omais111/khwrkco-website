@@ -40,7 +40,7 @@
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@1,800&family=Barlow+Condensed:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@1,800&family=Barlow+Condensed:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" media="print" onload="this.media='all';this.onload=null">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@1,800&family=Barlow+Condensed:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap"></noscript>
-<link rel="stylesheet" href="styles.css?v=c9a385cf">
+<link rel="stylesheet" href="styles.css?v=dd15e7e5">
 <!-- JSONLD:START -->
 <script type="application/ld+json">
 {
@@ -64,6 +64,9 @@
       "email": "khwrkco@gmail.com",
       "telephone": "+92-323-3338936",
       "foundingDate": "2008",
+      "sameAs": [
+        "https://www.instagram.com/khurakco"
+      ],
       "slogan": "Two hot meals a day. Zero cooking.",
       "description": "Khurak Co delivers a daily lunch and dinner meal plan in Nowshera Cantt, Khyber Pakhtunkhwa, mainly to students at Nowshera Medical College, Northern University, Government Degree College and Government Postgraduate College, and to hostelites, working people, new mothers, families and companies. No minimum: one person can take a plan.",
       "address": {
@@ -198,6 +201,9 @@
         "ur",
         "en",
         "ps"
+      ],
+      "sameAs": [
+        "https://www.instagram.com/khurakco"
       ]
     },
     {
@@ -1465,7 +1471,7 @@
     </div>
     <div class="foot-note">
       <span>© <span id="yr">2026</span> Khurak Co, Nowshera Cantt. Daily meal plans, Nowshera Cantt.</span>
-      <span><a href="/about">About us</a> &middot; <a href="/contact">Contact</a> &middot; <a href="/terms">Terms &amp; privacy</a> &middot; <a href="/app">Get the app</a></span>
+      <span><a href="/about">About us</a> &middot; <a href="/contact">Contact</a> &middot; <a href="/terms">Terms &amp; privacy</a> &middot; <a href="/app">Get the app</a> &middot; <a class="foot-ig" href="https://www.instagram.com/khurakco" rel="me noopener" target="_blank">Instagram</a></span>
       <span>60 meals a month · 14 dishes · Sealed containers</span>
     </div>
   </div>
@@ -2048,6 +2054,15 @@
         '<li><b>Leaguer Cafe</b> — established 2019. Cafe service and contract catering, including tea break and Ramzan menus.</li></ul>' +
         'Ask me about the brands that go <i>in</i> the food and I will list those separately.';
     },
+    social: function () {
+      return 'We are on <b>Instagram</b>: ' +
+        '<b><a href="https://www.instagram.com/khurakco" rel="me noopener" target="_blank">' +
+        '@khurakco</a></b> \u2014 today\u2019s cooking, the cafe card and whatever is ' +
+        'coming out of the kitchen.<ul>' +
+        '<li>That is our only page. If you see another account using our name, it is not us</li>' +
+        '<li>To <b>order</b>, WhatsApp beats a DM \u2014 it reaches the kitchen straight away</li></ul>' +
+        waLink('Assalam o Alaikum, I found you on Instagram.', 'Message us on WhatsApp');
+    },
     cafe: function () {
       return 'Yes \u2014 you do <b>not</b> need a plan to eat with us. The cafe card is open to anyone, ' +
         'one dish or twenty:<ul>' +
@@ -2157,6 +2172,10 @@
     [/trial|try|sample|test|demo|few days|taste/i, 'trial'],
     [/pay|payment|invoice|bill|bank|easypaisa|advance|cash|cheque|account/i, 'pay'],
     [/monday|tuesday|wednesday|thursday|friday|saturday|sunday|\btoday\b|\btomorrow\b|\baaj\b|\bkal\b/i, 'day'],
+    /* Above 'order' on purpose: "facebook" holds the word "book", which
+       the ordering rule below matches, so asking where to follow us was
+       being answered with the four steps of a meal plan. */
+    [/instagram|insta\b|\bigs?\b|facebook|\bfb\b|social( media)?|follow (you|us|khurak)|your (page|profile|handle)|tiktok|twitter|youtube/i, 'social'],
     [/order|start|sign ?up|begin|book|how do we|contact|whatsapp|call you|phone|number/i, 'order'],
     [/deliver|area|location|timing|time|window|cantt|address|where|kahan|late|driver/i, 'delivery'],
     [/menu|dish|food|rotation|weekly|what.*(cook|serve|eat)|khana/i, 'menu']
@@ -2169,7 +2188,8 @@
                ['How do I order?', 'order'], ['Payment', 'pay'],
                ['Which brands?', 'ingredients'],
                ['Cafe menu \u2014 no plan', 'cafe'],
-               ['Get the app', 'app']];
+               ['Get the app', 'app'],
+               ['Follow us', 'social']];
 
   function respond(key, text) { think(answers[key](text)); }
 

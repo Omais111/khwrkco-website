@@ -1,5 +1,6 @@
 /* Layout: phone-first single column; dish grid is the centre of the page, with a type filter above it. */
 :root{
+  --ig-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2'%3E%3Crect x='2.4' y='2.4' width='19.2' height='19.2' rx='5.4'/%3E%3Ccircle cx='12' cy='12' r='4.4'/%3E%3Ccircle cx='17.4' cy='6.6' r='1.25' fill='%23000' stroke='none'/%3E%3C/svg%3E");
   --paper:#faf7f5; --surface:#ffffff; --ink:#1c1617; --muted:#6d5e5f; --line:#e8dedc;
   --brand:#b81d22; --brand-deep:#8e1418; --brand-soft:#fbeceb;
   --veg:#2f7d4f; --veg-soft:#e6f2ea;
@@ -259,6 +260,17 @@ footer .foot-note{border-top-color:var(--band-line);color:var(--band-muted)}
 .foot-note{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:32px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:.88rem}
 .foot-note a{color:inherit;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:1px}
 .foot-note a:hover{color:#fff}
+/* The Instagram link in the footer. The glyph is a CSS mask painted in
+   the footer's own text colour, the same trick the WhatsApp button
+   uses, so it follows light and dark without a second file to load and
+   without a coloured logo sitting in a row of grey text. inline-flex
+   keeps the mark beside the word when the row wraps on a phone, and
+   the mark is decoration only -- the word "Instagram" is what a screen
+   reader announces. */
+.foot-ig{display:inline-flex;align-items:center;gap:.4em;border-bottom:1px solid currentColor}
+.foot-ig::before{content:"";width:1.02em;height:1.02em;flex:none;background:currentColor;
+  -webkit-mask:var(--ig-mask) center/contain no-repeat;
+  mask:var(--ig-mask) center/contain no-repeat}
 
 .action-bar{position:fixed;left:0;right:0;bottom:0;z-index:45;display:none;gap:10px;padding:10px 14px;background:var(--surface);border-top:1px solid var(--line)}
 .action-bar .btn{flex:1}

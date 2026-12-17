@@ -37,8 +37,8 @@ const SITE = 'https://khurak.co';
      'https://www.facebook.com/khurakco',
    --------------------------------------------------------------- */
 const SAME_AS = [
+  'https://www.instagram.com/khurakco',
   // 'https://www.facebook.com/...',
-  // 'https://www.instagram.com/...',
   // 'https://maps.app.goo.gl/...',
 ];
 const r = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8');
@@ -1056,7 +1056,10 @@ const mcpData = {
     description: 'Daily lunch and dinner meal plans delivered in Nowshera Cantt, Khyber Pakhtunkhwa, Pakistan, mainly to students of the four campuses in Nowshera, and to hostelites, working people, new mothers, families and companies. No minimum number of people.',
     url: SITE + '/',
     founded: '2008',
-    sisterBrands: ['HFC Nowshera (Hot Fried Chicks)', 'Leaguer Cafe (est. 2019)']
+    sisterBrands: ['HFC Nowshera (Hot Fried Chicks)', 'Leaguer Cafe (est. 2019)'],
+    /* The same list the JSON-LD publishes as sameAs: the profiles that
+       confirm this is one real business across the web. */
+    ...(SAME_AS.length ? { profiles: SAME_AS } : {})
   },
   contact: {
     phone: '+92 323 3338936',
