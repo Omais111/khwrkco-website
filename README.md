@@ -48,6 +48,9 @@ THE TWO FILES YOU EDIT
   cafe-menu.js      The CAFE CARD: every item and price on it, the cafe
                     hours and the delivery charges.
 
+  deals.js          The cafe's DEALS. Empty by default. See "Deals on the
+                    cafe menu" below.
+
 FILES FOR GOOGLE AND FOR AI ASSISTANTS  (generated — do not hand-edit)
   sitemap.xml                         List of pages, for search engines.
   robots.txt                          Rules for crawlers.
@@ -232,6 +235,35 @@ Nothing else needs touching.
 Do not put the plan's number on the cafe page or the cafe's number on
 the plan pages. A customer ringing the wrong line is an order lost.
 
+
+DEALS ON THE CAFE MENU
+----------------------
+Open deals.js. That file alone. It explains itself at the top: copy a
+block, change the words and the price, then run
+
+    node tools/build-agent-files.js
+
+Running the builder is the part people forget; without it nothing on
+the site changes.
+
+A deal shows as a wide card in a row across the top of /cafe, above
+every section, with a "Deals" chip first in the jump strip. People can
+put one straight in the basket like any dish, and the WhatsApp order
+says "(Deal)" after the name so the kitchen knows what it is.
+
+If you give a deal a "was" price the page works out the saving itself
+and prints it on the corner of the card. Only put a "was" price in if
+it is honestly what the same food costs off the card. An invented one
+is the sort of thing people notice.
+
+A picture is optional: deals-photos/<the deal's id>.jpg. There is a
+README in that folder.
+
+WHEN THERE ARE NO DEALS, and right now there are none, the whole thing
+disappears: no row, no "Deals" chip, no empty heading, nothing on the
+home page. The site never advertises an offer that does not exist. The
+deals also go into cafe.md, llms.txt and the MCP data, so an assistant
+asked "any deals on?" either quotes a real one or says there are none.
 
 PICTURES OF THE FOOD — TWO FOLDERS
 ----------------------------------

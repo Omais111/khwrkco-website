@@ -155,6 +155,92 @@
     return b;
   }
 
+  /* ---- THE DEALS -----------------------------------------------------
+     A row across the top of the menu, before any section, because that
+     is where a deal earns its keep. It draws nothing at all when
+     deals.js has no deals in it: an empty "Deals" heading advertises
+     that there are none. */
+  function drawDeals() {
+    var host = document.getElementById('cm-deals');
+    if (!host) return 0;
+    var D = (typeof DEALS !== 'undefined' && DEALS.items) ? DEALS.items : [];
+    if (!D.length) return 0;
+
+    var sec = el('section', 'cm-sec cm-deals-sec');
+    sec.id = 'sec-deals';
+    sec.appendChild(el('h2', null, 'Deals'));
+    if (DEALS.note) sec.appendChild(el('p', 'cm-note', DEALS.note));
+
+    var ul = el('ul', 'cm-deals');
+    D.forEach(function (d) {
+      var li = el('li', 'cm-deal');
+      var key = 'deal:' + d.id;
+
+      var shot = el('span', 'cm-shot');
+      var pic = (typeof DEAL_PHOTOS !== 'undefined') ? DEAL_PHOTOS[d.id] : null;
+      if (pic) {
+        shot.className = 'cm-shot has-photo';
+        var img = el('img');
+        img.src = pic;
+        img.alt = d.name;
+        img.loading = 'lazy';
+        img.decoding = 'async';
+        img.width = 400; img.height = 300;
+        img.onerror = function () {
+          shot.className = 'cm-shot';
+          if (img.parentNode) img.parentNode.removeChild(img);
+        };
+        shot.appendChild(img);
+      }
+      var ico = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      ico.setAttribute('class', 'cm-ico');
+      ico.setAttribute('aria-hidden', 'true');
+      ico.setAttribute('focusable', 'false');
+      var use = document.createElementNS('http://www.w3.org/2000/svg', 'use');
+      use.setAttribute('href', '#ic-' + (d.icon || 'burger'));
+      ico.appendChild(use);
+      shot.appendChild(ico);
+      /* The corner flag. A deal's own tag if it has one, otherwise the
+         saving, which is the thing worth shouting. Putting it here
+         rather than beside the price keeps the foot to one line on a
+         narrow card: price, old price, button. */
+      var flag = d.tag ||
+        (d.was && d.was > d.price ? 'Save PKR ' + money(d.was - d.price) : '');
+      if (flag) shot.appendChild(el('span', 'cm-deal-tag', flag));
+      li.appendChild(shot);
+
+      var body = el('div', 'cm-body');
+      body.appendChild(el('h3', 'cm-dname', d.name));
+      if (d.what && d.what.length) {
+        var w = el('ul', 'cm-deal-what');
+        d.what.forEach(function (t) { w.appendChild(el('li', null, t)); });
+        body.appendChild(w);
+      }
+      if (d.until) body.appendChild(el('p', 'cm-deal-until', 'Until ' + d.until));
+
+      var foot = el('div', 'cm-foot');
+      var prices = el('span', 'cm-deal-price');
+      prices.appendChild(el('span', 'cm-price', money(d.price)));
+      if (d.was && d.was > d.price) {
+        prices.appendChild(el('s', 'cm-was', 'PKR ' + money(d.was)));
+      }
+      foot.appendChild(prices);
+      foot.appendChild(addButton(key, d.name, 'Deal', d.price));
+      body.appendChild(foot);
+      li.appendChild(body);
+      ul.appendChild(li);
+    });
+    sec.appendChild(ul);
+    host.appendChild(sec);
+
+    if (nav) {
+      var jump = el('a', null, 'Deals');
+      jump.href = '#sec-deals';
+      nav.appendChild(jump);        /* drawn first, so it leads the strip */
+    }
+    return D.length;
+  }
+
   function drawMenu() {
     CAFE.sections.forEach(function (sec) {
       var block = el('section', 'cm-sec');
@@ -234,7 +320,9 @@
   /* Redraw only the buttons whose count changed, not the whole menu: on
      a 117-card page rebuilding everything on every tap would stutter. */
   function paint() {
-    var btns = list.querySelectorAll('.cm-add');
+    /* The whole page, not just #cm-list: the deals row sits above the
+       list and its Add buttons have to light up too. */
+    var btns = document.querySelectorAll('.cm-add');
     for (var i = 0; i < btns.length; i++) {
       var b = btns[i], key = b.getAttribute('data-key');
       var q = cart[key] ? cart[key].q : 0;
@@ -245,11 +333,21 @@
       b.lastChild.textContent = q ? String(q) : '+';
       b.firstChild.textContent = (q ? q + ' in your order. Add another ' : 'Add ')
         + b.getAttribute('data-what');
-      var card = b;
-      while (card && card.className.indexOf('cm-card') !== 0) card = card.parentNode;
-      if (card) {
-        var base = card.querySelector('.cm-sizes') ? 'cm-card cm-card-v' : 'cm-card';
-        card.className = card.querySelector('.cm-add.on') ? base + ' cm-on' : base;
+      /* Light up the card this button belongs to. Two kinds of card
+         now: a dish (.cm-card) and a deal (.cm-deal). nodeType 1 keeps
+         the walk inside elements, so it cannot run off the top of the
+         document and set a class on something that is not a card. */
+      var card = b.parentNode;
+      while (card && card.nodeType === 1 &&
+             card.className.indexOf('cm-card') !== 0 &&
+             card.className.indexOf('cm-deal') !== 0) card = card.parentNode;
+      if (card && card.nodeType === 1) {
+        if (card.className.indexOf('cm-deal') === 0) {
+          card.className = card.querySelector('.cm-add.on') ? 'cm-deal cm-on' : 'cm-deal';
+        } else {
+          var base = card.querySelector('.cm-sizes') ? 'cm-card cm-card-v' : 'cm-card';
+          card.className = card.querySelector('.cm-add.on') ? base + ' cm-on' : base;
+        }
       }
     }
     paintBar();
@@ -411,6 +509,7 @@
   /* Wiring                                                             */
   /* ---------------------------------------------------------------- */
   load();
+  drawDeals();
   drawMenu();
   sayHours();
   paint();
@@ -447,7 +546,7 @@
      plain question on every scroll — which heading was the last one to
      pass under the strip — and that is always answerable. */
   if (nav) {
-    var secs = [].slice.call(list.querySelectorAll('.cm-sec'));
+    var secs = [].slice.call(document.querySelectorAll('.cm-sec'));
     var links = {};
     [].slice.call(nav.querySelectorAll('a')).forEach(function (a) {
       links[a.getAttribute('href').slice(1)] = a;

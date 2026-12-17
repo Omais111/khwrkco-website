@@ -1596,3 +1596,117 @@ html.cm-open,html.cm-open body{overflow:hidden}
   font-size:.84rem;color:var(--muted);display:block;list-style:disc}
 .cafe-page .cm-credits li{margin:0 0 6px;max-width:none}
 .cm-credits a{color:var(--brand)}
+
+/* ---- THE DEALS ------------------------------------------------------
+   A deal is not a dish and must not look like one, or it disappears
+   into a page of 117 cards. So: wider, darker at the top, the saving
+   shouted in red, and on a phone a side-swiping row rather than a
+   grid, which is how every delivery app in the country shows them and
+   therefore how people already know to read them.
+   Every rule carries ".cafe-page" for the reason written above the
+   card grid: the page's prose styles beat a lone class. */
+.cafe-page .cm-deals-sec{padding-top:34px}
+.cafe-page .cm-deals{list-style:none;margin:14px 0 0;
+  display:grid;gap:14px;grid-auto-flow:column;
+  grid-auto-columns:minmax(252px,76%);
+  overflow-x:auto;overscroll-behavior-x:contain;
+  scroll-snap-type:x proximity;
+  /* The row runs to the edge of the screen, not the edge of the text,
+     so a half-shown card on the right says "swipe me". 20px is .wrap's
+     own padding; if that ever changes, change it here too. */
+  margin-inline:-20px;padding:6px 20px 20px;
+  /* contain:paint, and it is not decoration. Without it Chromium adds
+     this row's off-screen columns to the WHOLE page's scroll width.
+     On a phone that widens the layout viewport to ~767px: the page
+     zooms out, every tap lands in the wrong place, and the sticky
+     order bar stops responding. overflow-x:auto alone does not stop
+     it; this does. The padding above pays for the card shadows and
+     the hover lift, which this now clips. */
+  contain:paint;
+  scrollbar-width:thin}
+.cafe-page .cm-deals > li{scroll-snap-align:start}
+@media (min-width:760px){
+  .cafe-page .cm-deals{grid-auto-flow:row;grid-auto-columns:auto;
+    grid-template-columns:repeat(2,minmax(0,1fr));overflow:visible;
+    margin-inline:0;padding-inline:0;gap:18px}
+}
+@media (min-width:1100px){
+  .cafe-page .cm-deals{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+
+.cafe-page .cm-deal{--cm-r:15px;
+  display:flex;flex-direction:column;background:var(--surface);
+  border:1px solid var(--line);border-radius:var(--cm-r);overflow:hidden;
+  box-shadow:0 1px 2px rgba(0,0,0,.05),0 8px 22px -14px rgba(0,0,0,.28);
+  transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+@media (hover:hover){
+  .cafe-page .cm-deal:hover{transform:translateY(-3px);border-color:var(--brand);
+    box-shadow:0 2px 4px rgba(0,0,0,.06),0 18px 34px -18px rgba(0,0,0,.4)}
+}
+.cafe-page .cm-deal.cm-on{border-color:var(--brand);
+  box-shadow:0 0 0 2px var(--brand) inset}
+
+/* The picture sits wider than a dish card's: 16:9, because a deal is a
+   tray of several things and a square crops it to one of them. */
+.cafe-page .cm-deal .cm-shot{position:relative;display:block;width:100%;
+  aspect-ratio:16/9;background:var(--brand-dark,#7a0f10);overflow:hidden}
+/* Until a deal has a photograph there is nothing to show, and 16:9 of
+   nothing is a lot of nothing. Shrink the band to just enough room for
+   the corner flag and the drawn tile. */
+.cafe-page .cm-deal .cm-shot:not(.has-photo){aspect-ratio:auto;height:78px}
+.cafe-page .cm-deal .cm-shot:not(.has-photo) .cm-ico{width:38px;height:38px;
+  left:auto;right:14px;transform:translateY(-50%)}
+.cafe-page .cm-deal .cm-shot img{width:100%;height:100%;object-fit:cover;display:block}
+.cafe-page .cm-deal .cm-ico{position:absolute;top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  width:56px;height:56px;color:rgba(255,255,255,.4)}
+.cafe-page .cm-deal .cm-shot.has-photo .cm-ico{display:none}
+.cm-deal-tag{position:absolute;top:10px;left:10px;z-index:2;
+  background:var(--brand);color:#fff;border-radius:999px;
+  font:800 .68rem/1 var(--font-ui);letter-spacing:.09em;
+  text-transform:uppercase;padding:7px 11px}
+
+.cafe-page .cm-deal .cm-body{display:flex;flex-direction:column;flex:1 1 auto;
+  padding:14px 15px 15px;gap:9px}
+.cm-dname{margin:0;font:800 1.16rem/1.15 var(--font-display);
+  letter-spacing:.012em;text-transform:uppercase}
+/* The what-is-in-it list. ".cafe-page .cm-deal-what" again, not a lone
+   class, for the same reason as the grid above. */
+.cafe-page .cm-deal-what{list-style:none;margin:0;padding:0;
+  display:flex;flex-direction:column;gap:3px;
+  font:400 .9rem/1.45 var(--font-ui);color:var(--ink-2)}
+.cafe-page .cm-deal-what li{position:relative;padding-left:16px}
+.cafe-page .cm-deal-what li::before{content:"";position:absolute;left:0;top:.56em;
+  width:6px;height:6px;border-radius:50%;background:var(--brand)}
+.cm-deal-until{margin:0;font:600 .78rem/1.3 var(--font-ui);color:var(--ink-3)}
+
+.cafe-page .cm-deal .cm-foot{display:flex;align-items:center;justify-content:space-between;
+  gap:12px;margin-top:auto;padding-top:4px}
+/* One line: new price, old price. No wrapping — the saving has moved to
+   the corner of the picture, which is what freed the room. */
+.cm-deal-price{display:flex;align-items:baseline;gap:8px;min-width:0}
+.cafe-page .cm-deal .cm-price{flex:none;white-space:nowrap;
+  font:800 1.3rem/1 var(--font-display)}
+.cm-was{color:var(--ink-3);white-space:nowrap;
+  font:500 .88rem/1 var(--font-ui);text-decoration-thickness:1.5px}
+.cm-save{background:var(--brand);color:#fff;border-radius:999px;
+  font:800 .72rem/1 var(--font-ui);padding:6px 10px;white-space:nowrap}
+
+/* The deals banner inside the dark cafe band on the home page. */
+.cafe-deals{margin:22px 0 0;padding:16px 18px;border-radius:12px;
+  background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.12)}
+.cafe-deals-kicker{margin:0 0 10px;font:800 .72rem/1 var(--font-ui);
+  letter-spacing:.14em;text-transform:uppercase;color:#fff}
+.cafe-deals-kicker::before{content:"";display:inline-block;width:8px;height:8px;
+  border-radius:50%;background:var(--brand);margin-right:8px;vertical-align:middle}
+.cafe-band .cafe-deals ul{list-style:none;margin:0;padding:0;
+  display:flex;flex-direction:column;gap:7px}
+.cafe-band .cafe-deals li{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px;
+  justify-content:space-between;font:400 .95rem/1.4 var(--font-ui);color:#fff}
+.cafe-band .cafe-deals li b{font-weight:700}
+.cafe-band .cafe-deals li span{font:800 1rem/1 var(--font-display);white-space:nowrap}
+.cafe-band .cafe-deals li s{color:rgba(255,255,255,.55);font:500 .82rem/1 var(--font-ui)}
+.cafe-deals-more{margin:12px 0 0;font:600 .9rem/1.3 var(--font-ui)}
+.cafe-band .cafe-deals-more a{color:#fff;text-decoration:underline;
+  text-decoration-color:var(--brand);text-decoration-thickness:2px;
+  text-underline-offset:3px;display:inline-flex;align-items:center;min-height:44px}

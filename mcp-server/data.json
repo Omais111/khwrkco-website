@@ -246,6 +246,7 @@
     "note": "The cafe card from the same kitchen. Ordered item by item, with no minimum and no plan. Separate from the monthly meal plan above.",
     "url": "https://khurak.co/cafe",
     "markdown": "https://khurak.co/cafe.md",
+    "deals": [],
     "hours": {
       "opens": "11:00",
       "closes": "23:00",

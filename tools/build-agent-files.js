@@ -47,6 +47,7 @@ const w = (f, s) => { fs.writeFileSync(path.join(ROOT, f), s); console.log('wrot
 /* --- load the menu ------------------------------------------------ */
 eval(r('menu.js'));                       // defines PLANS and MENU
 eval(r('cafe-menu.js'));                  // defines CAFE, the cafe card
+eval(r('deals.js'));                      // defines DEALS, the cafe's offers
 const CAFE_ITEMS  = CAFE.sections.reduce((n, s) => n + s.items.length, 0);
 const CAFE_PRICES = CAFE.sections.reduce((n, s) =>
   n + s.items.reduce((m, i) => m + (i.v ? i.v.length : 1), 0), 0);
@@ -126,7 +127,12 @@ The cafe has its own phone number, ${CAFE.phone.pretty} (WhatsApp
 https://wa.me/${CAFE.phone.intl}). That number is for single cafe orders only. The
 monthly meal plan is a different number, +92 323 3338936. Do not use one for the
 other.
-
+${(DEALS.items || []).length
+  ? 'The cafe currently has ' + DEALS.items.length + ' deal' +
+    (DEALS.items.length === 1 ? '' : 's') + ' on: ' +
+    DEALS.items.map(d => d.name + ' at PKR ' + d.price).join(', ') +
+    '. Each one is listed in full, with what is in it, at ' + SITE + '/cafe.md.\n'
+  : 'The cafe has no deals running at the moment. Do not quote one.\n'}
 There is an Android app, free, at ${SITE}/app: a signed APK downloaded straight
 from the site, not from the Play Store. It is the same site in an app shell, so
 the menu and the prices it shows are always live. Package name co.khurak.app.
@@ -412,6 +418,28 @@ Object.keys(stock).forEach(k => {
   }
 });
 
+/* The deals' pictures. One flat folder, one file per deal, named after
+   the deal's id: deals-photos/family-feast.jpg. A deal with no picture
+   still shows; it gets the drawn tile instead. */
+const dealPhotos = {};
+const dealDir = path.join(ROOT, 'deals-photos');
+if (fs.existsSync(dealDir)) {
+  const ids = new Set((DEALS.items || []).map(d => d.id));
+  fs.readdirSync(dealDir)
+    .filter(f => PHOTO_EXT.includes(path.extname(f).toLowerCase()))
+    .forEach(f => {
+      const id = path.basename(f, path.extname(f));
+      if (!ids.has(id)) {
+        console.log('  !! deals-photos/' + f + ' matches no deal id - not shown');
+        return;
+      }
+      const rank = (n) => PHOTO_EXT.indexOf(path.extname(n).toLowerCase());
+      if (!dealPhotos[id] || rank(f) < rank(dealPhotos[id])) {
+        dealPhotos[id] = 'deals-photos/' + f;
+      }
+    });
+}
+
 w('cafe-photos.js',
 `/* WRITTEN BY THE BUILDER — do not edit by hand.
    Every picture that is really on disk, keyed by section and dish.
@@ -420,6 +448,7 @@ w('cafe-photos.js',
    README says where) and run: node tools/build-agent-files.js */
 var CAFE_PHOTOS = ${JSON.stringify(photos, null, 2)};
 var CAFE_STOCK = ${JSON.stringify(stock, null, 2)};
+var DEAL_PHOTOS = ${JSON.stringify(dealPhotos, null, 2)};
 `);
 const dishCount = CAFE.sections.reduce((n, s) => n + s.items.length, 0);
 const ownCount = Object.keys(photos).length - Object.keys(stock).length;
@@ -429,6 +458,18 @@ if (strays.length) {
   console.log('  !! these files match no dish and will not be shown:');
   strays.forEach(f => console.log('     cafe-photos/' + f));
 }
+
+/* The deals, as Markdown. Empty string when there are none, so the
+   heading never appears over an empty list. */
+const dealsMd = (DEALS.items || []).length
+  ? '## Deals\n\n' + (DEALS.note ? DEALS.note + '\n\n' : '') +
+    DEALS.items.map(d =>
+      `### ${d.name} — PKR ${d.price}` +
+      (d.was && d.was > d.price ? ` (was PKR ${d.was}, you save PKR ${d.was - d.price})` : '') +
+      (d.until ? `\n\nAvailable until ${d.until}.` : '') +
+      '\n\n' + (d.what || []).map(t => '- ' + t).join('\n')
+    ).join('\n\n') + '\n\n'
+  : '';
 
 /* The cafe page draws itself from cafe-menu.js in the browser, so there
    is no menu in its HTML to convert. The Markdown copy is written from
@@ -452,7 +493,7 @@ Cafe phone and WhatsApp: ${CAFE.phone.pretty} (https://wa.me/${CAFE.phone.intl})
 cafe's own line, not the meal-plan number; the monthly meal plan is +92 323 3338936.
 All prices are in Pakistani rupees (PKR) and include tax.
 
-${CAFE.sections.map(sec => `## ${sec.name}${sec.note ? '\n\n' + sec.note : ''}
+${dealsMd}${CAFE.sections.map(sec => `## ${sec.name}${sec.note ? '\n\n' + sec.note : ''}
 
 ${sec.items.map(i => i.v
   ? `- ${i.n} — ` + i.v.map(v => `${v.l} PKR ${v.p}`).join(', ')
@@ -859,6 +900,30 @@ if (page.includes('<!-- CAFESHOTS:START -->')) {
   w('index.html', page);
 }
 console.log('cafe band pictures:', shots.length);
+
+/* Prices with the thousands comma, the way the rest of the site writes
+   them. "PKR 1350" next to "PKR 1,350" looks like two different shops. */
+const money = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+
+/* The deals banner on the home page. Names the deals and their prices
+   rather than saying "deals available", which tells nobody anything. */
+const liveDeals = DEALS.items || [];
+const dealBanner = liveDeals.length ? `<!-- CAFEDEALS:START -->
+    <div class="cafe-deals">
+      <p class="cafe-deals-kicker">${liveDeals.length === 1 ? 'Deal on now' : 'Deals on now'}</p>
+      <ul>
+${liveDeals.map(d => `        <li><b>${esc(d.name)}</b> <span>PKR ${esc(money(d.price))}` +
+  (d.was && d.was > d.price ? ` <s>PKR ${esc(money(d.was))}</s>` : '') +
+  `</span></li>`).join('\n')}
+      </ul>
+      <p class="cafe-deals-more"><a href="/cafe#sec-deals">See what is in ${liveDeals.length === 1 ? 'it' : 'them'}</a></p>
+    </div>
+    <!-- CAFEDEALS:END -->` : '<!-- CAFEDEALS:START -->\n    <!-- CAFEDEALS:END -->';
+if (page.includes('<!-- CAFEDEALS:START -->')) {
+  page = page.replace(/<!-- CAFEDEALS:START -->[\s\S]*?<!-- CAFEDEALS:END -->/, dealBanner);
+  w('index.html', page);
+}
+console.log('deals:', liveDeals.length);
 const cafeBlock = '<!-- CAFEJSONLD:START -->\n<script type="application/ld+json">\n' +
   cafeLd + '\n</script>\n<!-- CAFEJSONLD:END -->';
 if (cafePage.includes('<!-- CAFEJSONLD:START -->')) {
@@ -1020,6 +1085,18 @@ const mcpData = {
       'and no plan. Separate from the monthly meal plan above.',
     url: SITE + '/cafe',
     markdown: SITE + '/cafe.md',
+    /* Deals, so an assistant quotes a real one or says there are none.
+       Never an empty list dressed up as an offer. */
+    deals: (DEALS.items || []).map(d => ({
+      id: d.id,
+      name: d.name,
+      includes: d.what || [],
+      price: d.price,
+      wasPrice: d.was || null,
+      saving: (d.was && d.was > d.price) ? d.was - d.price : null,
+      availableUntil: d.until || null,
+      currency: 'PKR'
+    })),
     hours: { opens: String(CAFE.hours.from).padStart(2, '0') + ':00',
              closes: String(CAFE.hours.to).padStart(2, '0') + ':00',
              days: 'every day', timezone: 'Asia/Karachi' },
@@ -1111,7 +1188,7 @@ w('.well-known/mcp/server-card.json', JSON.stringify({
    This runs last, after everything else has been written.
    ============================================================ */
 const crypto = require('crypto');
-const ASSETS = ['styles.css', 'nav.js', 'menu.js', 'cafe-menu.js', 'cafe-photos.js', 'app.js', 'order.js', 'offer.js', 'cafe.js'];
+const ASSETS = ['styles.css', 'nav.js', 'menu.js', 'cafe-menu.js', 'cafe-photos.js', 'app.js', 'order.js', 'offer.js', 'cafe.js', 'deals.js'];
 const PAGES  = ['index.html', 'about.html', 'contact.html', 'terms.html', 'order.html', 'cafe.html', 'app.html'];
 
 const stamp = {};

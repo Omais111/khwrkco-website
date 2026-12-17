@@ -39,7 +39,7 @@
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@1,800&family=Barlow+Condensed:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@1,800&family=Barlow+Condensed:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" media="print" onload="this.media='all';this.onload=null">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@1,800&family=Barlow+Condensed:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap"></noscript>
-<link rel="stylesheet" href="styles.css?v=83ddd50f">
+<link rel="stylesheet" href="styles.css?v=93f44e9b">
 <style>.page{padding:54px 0 64px}.page h1{color:var(--ink);max-width:22ch;font-size:clamp(2.2rem,5vw,3.2rem)}.page h2{margin-top:38px}.page p,.page li{max-width:68ch}.page p{margin:14px 0 0;color:var(--muted)}.page ul{color:var(--muted);margin:12px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:8px}.page .lead{font-size:var(--step-1);color:var(--ink)}.crumb{color:var(--muted);font-size:.9rem;margin:0 0 6px}.crumb a{color:var(--brand);text-decoration:none;font-weight:600}.page dl{margin:14px 0 0;display:grid;grid-template-columns:auto 1fr;gap:10px 20px;max-width:620px}.page dt{font-weight:600}.page dd{margin:0;color:var(--muted)}</style>
 <!-- CAFEJSONLD:START -->
 <script type="application/ld+json">
@@ -3196,6 +3196,10 @@
   <nav id="cm-nav" class="cm-nav" aria-label="Menu sections"></nav>
 
   <div class="wrap">
+    <!-- The deals, if there are any. cafe.js fills this from deals.js and
+         leaves it completely empty when no deal is set, so an empty
+         "Deals" heading never advertises that we have none. -->
+    <div id="cm-deals"></div>
     <div id="cm-list"></div>
     <noscript>
       <p class="cm-nojs">This menu needs JavaScript to add things up. With it switched off, call or WhatsApp
@@ -3290,7 +3294,8 @@
 <script src="nav.js?v=454f6227"></script>
 <script src="app.js?v=185b72ba" defer></script>
 <script src="cafe-menu.js?v=d37226fb"></script>
-<script src="cafe-photos.js?v=18811647"></script>
-<script src="cafe.js?v=ad697d9d"></script>
+<script src="cafe-photos.js?v=84db75aa"></script>
+<script src="deals.js?v=714dd89f"></script>
+<script src="cafe.js?v=58979df0"></script>
 </body>
 </html>

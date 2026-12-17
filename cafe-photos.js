@@ -5,3 +5,4 @@
    README says where) and run: node tools/build-agent-files.js */
 var CAFE_PHOTOS = {};
 var CAFE_STOCK = {};
+var DEAL_PHOTOS = {};
