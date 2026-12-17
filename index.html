@@ -40,7 +40,7 @@
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@1,800&family=Barlow+Condensed:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@1,800&family=Barlow+Condensed:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" media="print" onload="this.media='all';this.onload=null">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@1,800&family=Barlow+Condensed:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap"></noscript>
-<link rel="stylesheet" href="styles.css?v=93f44e9b">
+<link rel="stylesheet" href="styles.css?v=944066bf">
 <!-- JSONLD:START -->
 <script type="application/ld+json">
 {
@@ -929,7 +929,11 @@
       <p class="lede">Lunch and dinner at your door, sealed and still hot. Mess ka khana, daily hotel bills, cooking after a 12-hour shift — none of it, for less than you spend now.<span class="lede-rest"> Fourteen dishes on a seven-day rotation, so Monday never tastes like Thursday. One person is enough to start.</span></p>
       <div class="cta-row">
         <a class="btn btn-primary btn-shine" href="/order">Start my plan</a>
-        <a class="btn btn-ghost" href="#rotation">What’s cooking this week</a>
+        <!-- The second button points at the cafe, not at the weekly
+             rotation. Not everyone who lands here wants a month of
+             food; plenty of them just want dinner, and the cafe is the
+             older, busier half of this kitchen. -->
+        <a class="btn btn-ghost" href="/cafe">Just order dinner tonight</a>
       </div>
       <dl class="trust">
         <div><dt data-count="60">60</dt><dd>Meals a month<span class="dd-rest">, per person — lunch and dinner every day</span></dd></div>
@@ -959,6 +963,89 @@
 <div class="ticker" aria-hidden="true">
   <div class="ticker-row" id="ticker-row"></div>
 </div>
+
+<section id="plan" data-reveal>
+  <div class="wrap">
+    <h2>Pick your plan</h2>
+    <p class="sec-intro">Per person, per month. One person or forty — same rate, no joining fee, no contract to sign. And no deciding at one o'clock. No "yaar aaj kya khayein". No walk to the bazaar between classes. It just arrives.</p>
+    <div class="cards">
+
+      <article class="card">
+        <span class="pill">Lunch only</span>
+        <h3>One meal a day</h3>
+        <p class="price"><span id="price-lunch">PKR 12,000</span> <span class="unit" id="unit-lunch">/ person / month</span></p>
+        <p class="per-meal" id="note-lunch">30 meals · PKR 400 a meal</p>
+        <ul>
+          <li>One lunch per person, every day</li>
+          <li>Follows the same 7-day rotation</li>
+          <li>Sealed container per meal</li>
+          <li>Delivered 12:30 pm – 2:30 pm</li>
+        </ul>
+        <a class="btn btn-primary" href="/order?plan=lunch">Order lunch only</a>
+        <a class="btn btn-ghost card-alt" href="https://wa.me/923233338936?text=Assalam%20o%20Alaikum%2C%20I%20want%20the%20lunch-only%20plan.%20How%20many%20people%3A%20">or order on WhatsApp</a>
+      </article>
+
+      <article class="card featured">
+        <span class="pill">Full plan</span>
+        <h3>Lunch and dinner</h3>
+        <p class="price"><span id="price-full">PKR 21,000</span> <span class="unit" id="unit-full">/ person / month</span></p>
+        <p class="per-meal" id="note-full">60 meals · PKR 350 a meal — save PKR 50 on every meal</p>
+        <p class="offer" id="offer-full"><strong>PKR 15,000 for your first month</strong> when you pay in advance. Anyone starting a new plan, first month only.</p>
+        <ul>
+          <li>One lunch and one dinner per person, every day</li>
+          <li>All 14 dishes across the week</li>
+          <li>Separate sealed container for each meal</li>
+          <li>Two deliveries a day, at fixed times</li>
+        </ul>
+        <a class="btn btn-primary" href="/order?plan=full">Order the full plan</a>
+        <a class="btn btn-ghost card-alt" href="https://wa.me/923233338936?text=Assalam%20o%20Alaikum%2C%20I%20want%20the%20lunch%20and%20dinner%20plan.%20How%20many%20people%3A%20">or order on WhatsApp</a>
+      </article>
+
+    </div>
+    <p class="sec-intro" style="margin-top:22px">Vegetarian only? No beef? Mirch kam? Set it per person when you sign up — one plan in a room of three can be different from the other two. Tell us how many and where, and we confirm the rate and the delivery window the same day.</p>
+  </div>
+</section>
+
+<section id="cafe" class="cafe-band" data-reveal>
+  <div class="wrap">
+    <p class="cafe-eyebrow">Leaguer Cafe &middot; open since 2019 &middot; no plan needed</p>
+    <h2>Hungry tonight? Order in two taps.</h2>
+    <p class="sec-intro">No plan, no commitment, no minimum order. The full cafe card &mdash; <b data-cafe-count>117</b> things across <b data-cafe-secs>21</b> sections, burgers to mojitos &mdash; straight to your door across Nowshera, free inside the Cantt.</p>
+
+    <!-- CAFESHOTS:START -->
+    <!-- CAFESHOTS:END -->
+
+    <!-- The deals banner. Written by the builder from deals.js and left
+         completely empty when no deal is running, so this band never
+         promises an offer that does not exist. -->
+    <!-- CAFEDEALS:START -->
+    <!-- CAFEDEALS:END -->
+
+    <div class="cafe-teaser">
+      <ul class="cafe-tags">
+        <li>Burgers</li><li>Steaks</li><li>Pizza</li><li>Pasta</li>
+        <li>Chinese</li><li>Wings</li><li>Coffee</li><li>Shakes</li><li>Mojitos</li>
+      </ul>
+      <!-- Buttons before the small print, not after it. Four bordered
+           lines of terms used to stand between somebody wanting dinner
+           and the way to order it. -->
+      <p class="cafe-cta">
+        <a class="btn btn-primary cm-wa-btn" data-cafe-wa
+           href="https://wa.me/923343338936">Order now on WhatsApp</a>
+        <a class="btn btn-ghost" href="/cafe">See the whole card</a>
+      </p>
+      <ul class="cafe-facts">
+        <li><b>11am &ndash; 11pm</b> every day</li>
+        <li><b>Free delivery</b> inside the Cantt</li>
+        <li><b>PKR 50&ndash;150</b> rest of Nowshera</li>
+        <li><b>Cash</b> to the rider</li>
+      </ul>
+      <p class="cafe-fine">WhatsApp goes to the cafe&rsquo;s own line, not the meal
+        plan. Send what you want and we reply with the time and, outside the
+        Cantt, the delivery charge.</p>
+    </div>
+  </div>
+</section>
 
 <section id="who" data-reveal>
   <div class="wrap">
@@ -1030,48 +1117,6 @@
       </button>
     </div>
     <p class="reel-foot">Urdu, with captions on screen &middot; 40 seconds</p>
-  </div>
-</section>
-
-<section id="plan" data-reveal>
-  <div class="wrap">
-    <h2>Pick your plan</h2>
-    <p class="sec-intro">Per person, per month. One person or forty — same rate, no joining fee, no contract to sign. And no deciding at one o'clock. No "yaar aaj kya khayein". No walk to the bazaar between classes. It just arrives.</p>
-    <div class="cards">
-
-      <article class="card">
-        <span class="pill">Lunch only</span>
-        <h3>One meal a day</h3>
-        <p class="price"><span id="price-lunch">PKR 12,000</span> <span class="unit" id="unit-lunch">/ person / month</span></p>
-        <p class="per-meal" id="note-lunch">30 meals · PKR 400 a meal</p>
-        <ul>
-          <li>One lunch per person, every day</li>
-          <li>Follows the same 7-day rotation</li>
-          <li>Sealed container per meal</li>
-          <li>Delivered 12:30 pm – 2:30 pm</li>
-        </ul>
-        <a class="btn btn-primary" href="/order?plan=lunch">Order lunch only</a>
-        <a class="btn btn-ghost card-alt" href="https://wa.me/923233338936?text=Assalam%20o%20Alaikum%2C%20I%20want%20the%20lunch-only%20plan.%20How%20many%20people%3A%20">or order on WhatsApp</a>
-      </article>
-
-      <article class="card featured">
-        <span class="pill">Full plan</span>
-        <h3>Lunch and dinner</h3>
-        <p class="price"><span id="price-full">PKR 21,000</span> <span class="unit" id="unit-full">/ person / month</span></p>
-        <p class="per-meal" id="note-full">60 meals · PKR 350 a meal — save PKR 50 on every meal</p>
-        <p class="offer" id="offer-full"><strong>PKR 15,000 for your first month</strong> when you pay in advance. Anyone starting a new plan, first month only.</p>
-        <ul>
-          <li>One lunch and one dinner per person, every day</li>
-          <li>All 14 dishes across the week</li>
-          <li>Separate sealed container for each meal</li>
-          <li>Two deliveries a day, at fixed times</li>
-        </ul>
-        <a class="btn btn-primary" href="/order?plan=full">Order the full plan</a>
-        <a class="btn btn-ghost card-alt" href="https://wa.me/923233338936?text=Assalam%20o%20Alaikum%2C%20I%20want%20the%20lunch%20and%20dinner%20plan.%20How%20many%20people%3A%20">or order on WhatsApp</a>
-      </article>
-
-    </div>
-    <p class="sec-intro" style="margin-top:22px">Vegetarian only? No beef? Mirch kam? Set it per person when you sign up — one plan in a room of three can be different from the other two. Tell us how many and where, and we confirm the rate and the delivery window the same day.</p>
   </div>
 </section>
 
@@ -1194,41 +1239,6 @@
      in a plain bordered box that read like a footnote. Dark, full
      width, with real food across the top: on a page about a monthly
      plan, this is the thing for somebody who only wants dinner. -->
-<section id="cafe" class="cafe-band" data-reveal>
-  <div class="wrap">
-    <p class="cafe-eyebrow">Leaguer Cafe &middot; no plan needed</p>
-    <h2>Or just order dinner tonight</h2>
-    <p class="sec-intro">No plan, no commitment, no minimum order. The full cafe card &mdash; <b data-cafe-count>117</b> things across <b data-cafe-secs>21</b> sections &mdash; straight to your door across Nowshera.</p>
-
-    <!-- CAFESHOTS:START -->
-    <!-- CAFESHOTS:END -->
-
-    <!-- The deals banner. Written by the builder from deals.js and left
-         completely empty when no deal is running, so this band never
-         promises an offer that does not exist. -->
-    <!-- CAFEDEALS:START -->
-    <!-- CAFEDEALS:END -->
-
-    <div class="cafe-teaser">
-      <ul class="cafe-tags">
-        <li>Burgers</li><li>Steaks</li><li>Pizza</li><li>Pasta</li>
-        <li>Chinese</li><li>Wings</li><li>Coffee</li><li>Shakes</li><li>Mojitos</li>
-      </ul>
-      <ul class="checks cafe-checks">
-        <li>Open 11am to 11pm, every day</li>
-        <li>Free delivery inside Nowshera Cantt</li>
-        <li>PKR 50&ndash;150 elsewhere in Nowshera &mdash; told to you before we cook</li>
-        <li>Pay the rider at the door</li>
-      </ul>
-      <p class="cafe-cta">
-        <a class="btn btn-primary" href="/cafe">See the cafe menu</a>
-        <a class="btn btn-ghost" href="tel:+923343338936">Call the cafe &mdash; 0334&nbsp;3338936</a>
-      </p>
-      <p class="cafe-fine">The cafe has its own line. The monthly meal plan is 0323&nbsp;3338936.</p>
-    </div>
-  </div>
-</section>
-
 <section id="getapp" data-reveal>
   <div class="wrap">
     <div class="appband">
@@ -2041,9 +2051,9 @@
         '<li>Pay the rider at the door \u2014 no advance, no bank transfer</li></ul>' +
         'The whole card with every price is on the <a href="/cafe">cafe menu page</a> \u2014 ' +
         'tap the <b>+</b> next to anything and it builds the order for you.<br><br>' +
-        '<b>The cafe has its own number: <a href="tel:+923343338936">0334\u00a03338936</a></b> ' +
-        '(<a href="https://wa.me/923343338936">WhatsApp</a>). The monthly meal plan is a ' +
-        'different line \u2014 0323 3338936.';
+        '<b><a href="https://wa.me/923343338936">Order now on WhatsApp</a></b> \u2014 that is ' +
+        'the cafe\u2019s own line, and ordering there means we both have it in writing. ' +
+        'The monthly meal plan is a different line, 0323 3338936.';
     },
     app: function () {
       return 'Yes \u2014 there is an <b>Android app</b>, and it is free:<ul>' +

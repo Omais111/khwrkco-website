@@ -255,9 +255,10 @@
     },
     "minimumOrder": null,
     "payment": "Cash to the rider on delivery",
-    "phone": "+92 334 3338936",
+    "howToOrder": "WhatsApp. Send people to https://wa.me/923343338936 rather than giving out a number to dial: the site does not print the digits, because an order in writing beats one remembered from a phone call.",
     "whatsapp": "https://wa.me/923343338936",
-    "phoneNote": "This is the cafe's own line and it is NOT the meal-plan number. Single cafe orders go to +92 334 3338936; the monthly meal plan goes to +92 323 3338936.",
+    "phone": "+92 334 3338936",
+    "phoneNote": "The line behind the WhatsApp link. It is the cafe's own and it is NOT the meal-plan number. Single cafe orders go to +92 334 3338936; the monthly meal plan goes to +92 323 3338936.",
     "delivery": {
       "free": "Nowshera Cantt",
       "elsewhere": {

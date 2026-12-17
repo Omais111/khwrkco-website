@@ -1232,6 +1232,9 @@ html.offerpop-open,html.offerpop-open body{overflow:hidden}
    set ".page ul{display:flex;flex-direction:column}", which ties on
    specificity and wins on order. This is the third time that rule has
    quietly flattened a grid on this page. */
+/* This strip now lives at the FOOT of the menu, under the food, not
+   above it. It stays dark on the light page on purpose: it reads as a
+   separate panel of small print rather than more menu. */
 .cafe-page .cm-strip{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:1px;
   grid-template-columns:repeat(2,minmax(0,1fr));background:var(--band-line);
   border:1px solid var(--band-line);border-radius:13px;overflow:hidden}
@@ -1242,10 +1245,6 @@ html.offerpop-open,html.offerpop-open body{overflow:hidden}
 .cm-strip b{font-family:var(--font-display);font-weight:700;letter-spacing:.01em;
   font-size:1.14rem;color:#fff;line-height:1.1}
 .cm-strip span{font-size:.86rem;line-height:1.3}
-.cm-strip-tel b a{color:#fff;text-decoration:underline;text-decoration-color:var(--brand);
-  text-decoration-thickness:2px;text-underline-offset:3px;
-  display:inline-flex;align-items:center;min-height:44px;margin:-13px 0}
-.cm-strip-tel b a:hover{text-decoration-color:#fff}
 .cafe-page .cm-head .cm-note{margin-top:18px;color:var(--band-muted);max-width:70ch}
 .cm-head .cm-note b{color:#fff}
 
@@ -1710,3 +1709,74 @@ html.cm-open,html.cm-open body{overflow:hidden}
 .cafe-band .cafe-deals-more a{color:#fff;text-decoration:underline;
   text-decoration-color:var(--brand);text-decoration-thickness:2px;
   text-underline-offset:3px;display:inline-flex;align-items:center;min-height:44px}
+
+/* ---- THE FLYING BANNER ----------------------------------------------
+   The four things worth shouting, sliding past the top of the cafe
+   menu. Two identical sets run end to end and the track is moved by
+   exactly half its width, so the loop has no visible seam.
+   It is aria-hidden and the strip carries the same words in its label,
+   because a screen reader should not have to listen to it twice. */
+.cm-ticker{background:var(--brand);color:#fff;overflow:hidden;
+  border-top:1px solid rgba(0,0,0,.18);border-bottom:1px solid rgba(0,0,0,.18)}
+.cm-ticker-run{display:flex;width:max-content;
+  animation:cm-slide 34s linear infinite}
+/* display:block, NOT flex. As a flex container every text node became
+   a flex item and lost its leading space, so "Free delivery" ran
+   straight into "inside Nowshera Cantt". */
+.cm-ticker-set{display:block;white-space:nowrap;
+  font:600 .92rem/1.4 var(--font-ui);padding:11px 0}
+.cm-ticker-set b{font-weight:800}
+/* The separator: a small diamond between claims, drawn rather than
+   typed so it never breaks across a line. */
+.cm-ticker-set i{display:inline-block;width:6px;height:6px;margin:0 22px;
+  vertical-align:middle;background:rgba(255,255,255,.75);transform:rotate(45deg)}
+@keyframes cm-slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+/* Someone who has asked their phone to stop moving things gets the
+   words standing still, not a banner they cannot read. */
+@media (prefers-reduced-motion:reduce){
+  .cm-ticker-run{animation:none}
+  .cm-ticker{overflow-x:auto;scrollbar-width:none}
+  .cm-ticker-run{width:auto}
+  .cm-ticker-set:nth-child(2){display:none}
+}
+@media (min-width:760px){
+  .cm-ticker-set{font-size:1rem;padding:13px 0}
+  .cm-ticker-run{animation-duration:46s}
+}
+
+/* The one button at the top of the cafe menu, and its twin at the foot. */
+.cm-act{margin:18px 0 0}
+.cafe-page .cm-head .cm-act{margin-bottom:2px}
+/* inline-flex, not inline-block: on a narrow phone the label wraps to
+   two lines, and as inline-block the glyph sat on the first line while
+   the text drifted around it. */
+.cm-wa-btn{display:inline-flex;align-items:center;justify-content:center;
+  gap:10px;font-size:1.02rem;padding:15px 24px;line-height:1.25;text-align:left}
+.cm-wa-btn::before{content:"";flex:none;width:19px;height:19px;
+  background:currentColor;
+  /* the WhatsApp glyph, drawn as a mask so it takes the button's colour */
+  -webkit-mask:var(--wa-mask) center/contain no-repeat;
+  mask:var(--wa-mask) center/contain no-repeat}
+:root{--wa-mask:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.32 4.96L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm0 1.67c2.2 0 4.27.86 5.83 2.42a8.2 8.2 0 0 1 2.41 5.82c0 4.54-3.7 8.24-8.25 8.24a8.23 8.23 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24zm-2.6 4.1c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1s.9 2.44 1.03 2.6c.13.18 1.76 2.7 4.28 3.78.6.26 1.06.41 1.42.53.6.19 1.14.16 1.57.1.48-.07 1.48-.6 1.69-1.19.21-.58.21-1.08.15-1.19-.06-.1-.23-.16-.48-.29-.25-.12-1.48-.73-1.71-.81-.23-.09-.4-.13-.56.12-.17.25-.65.81-.79.98-.15.16-.29.19-.54.06-.25-.12-1.06-.39-2.01-1.24-.74-.66-1.25-1.48-1.39-1.73-.15-.25-.02-.38.11-.5.11-.11.25-.29.37-.44.12-.15.16-.25.25-.42.08-.16.04-.31-.02-.44-.06-.12-.56-1.35-.77-1.85-.2-.48-.4-.42-.56-.43h-.47z'/%3E%3C/svg%3E")}
+
+/* ---- THE SMALL PRINT, now at the foot of the cafe menu -------------- */
+.cm-terms{margin:46px 0 0;padding:28px 0 0;border-top:2px solid var(--line)}
+.cafe-page .cm-terms h2{margin:0 0 16px;font:800 1.4rem/1.1 var(--font-display);
+  letter-spacing:.012em;text-transform:uppercase}
+.cafe-page .cm-terms .cm-strip{margin:0 0 20px}
+.cm-act-foot{margin-top:22px}
+/* The one inline link in the small print, given a thumb's worth of
+   height. The negative margin cancels the extra again so the paragraph
+   keeps its own line spacing. */
+.cm-terms p a{display:inline-flex;align-items:center;min-height:44px;margin:-11px 0}
+.cm-terms .cm-act a{margin:0}
+
+/* The cafe band's facts, under the buttons now rather than above them.
+   One quiet line each: this is reassurance, not the offer. */
+.cafe-band .cafe-facts{list-style:none;margin:18px 0 0;padding:0;
+  display:flex;flex-wrap:wrap;gap:8px 20px}
+.cafe-band .cafe-facts li{margin:0;max-width:none;display:flex;align-items:baseline;
+  gap:6px;font:400 .9rem/1.4 var(--font-ui);color:rgba(255,255,255,.72)}
+.cafe-band .cafe-facts li b{color:#fff;font-weight:700}
+.cafe-band .cafe-facts li::before{content:"";width:5px;height:5px;border-radius:50%;
+  background:var(--brand);flex:none;transform:translateY(-3px)}

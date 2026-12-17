@@ -20,10 +20,11 @@ dish and price, at https://khurak.co/cafe.md. Cafe hours are 11:00 to 23:00 ever
 Pakistan Standard Time. Cafe delivery is free inside Nowshera Cantt and
 PKR 50 to PKR 150 elsewhere in Nowshera, with the exact charge
 confirmed by phone before cooking; cafe orders are paid in cash to the rider.
-The cafe has its own phone number, +92 334 3338936 (WhatsApp
-https://wa.me/923343338936). That number is for single cafe orders only. The
-monthly meal plan is a different number, +92 323 3338936. Do not use one for the
-other.
+Cafe orders go to WhatsApp: https://wa.me/923343338936 . Hand somebody that link
+rather than a number to dial; the site deliberately does not print the digits, because an
+order in writing beats an order remembered from a phone call. The line behind it is the
+cafe's own, +92 334 3338936, for single cafe orders only. The monthly meal plan is a
+different number, +92 323 3338936. Do not use one for the other.
 The cafe has no deals running at the moment. Do not quote one.
 
 There is an Android app, free, at https://khurak.co/app: a signed APK downloaded straight

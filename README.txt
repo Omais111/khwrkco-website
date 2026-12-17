@@ -236,6 +236,36 @@ Do not put the plan's number on the cafe page or the cafe's number on
 the plan pages. A customer ringing the wrong line is an order lost.
 
 
+HOW THE CAFE MENU IS LAID OUT, AND WHY
+--------------------------------------
+The food comes first. The page opens with the title, one button, and
+then the dishes. The hours, the delivery charges, the minimum order,
+the payment and the "this is the Leaguer Cafe card" note all sit at the
+FOOT of the page, under the menu, in a section called "How it works".
+They used to be at the top and they pushed the first dish off the
+screen on a phone.
+
+The red strip that slides past under the title is the ticker. Its words
+are in cafe.html, written twice in a row so the loop has no seam -- if
+you change one copy, change the other. It stands still for anyone whose
+phone is set to reduce motion.
+
+THE NUMBER IS NOT PRINTED ANYWHERE
+----------------------------------
+Every way of ordering on the site goes to WhatsApp: the big button at
+the top of the cafe menu, the one at the foot, the one on the home
+page, and the basket when you send an order. The digits are not shown.
+That is deliberate -- an order on WhatsApp is in writing, so neither
+you nor the customer has to remember what was said on a call, and you
+have the address and the list to read back.
+
+The one exception is in the order sheet, after an order is built: a
+small "call the cafe" link for somebody with no WhatsApp. It dials
+without showing the number.
+
+The number itself lives in ONE place, cafe-menu.js, and everything else
+reads it from there. See "The cafe's own phone number" below.
+
 DEALS ON THE CAFE MENU
 ----------------------
 Open deals.js. That file alone. It explains itself at the top: copy a

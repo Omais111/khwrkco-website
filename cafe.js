@@ -21,10 +21,16 @@
   var PHONE_SHOW = PHONE.display || '0334 3338936';
   var EMAIL = 'khwrkco@gmail.com';
 
-  /* Every "call us" on the page is written once, here, from that data.
-     The markup carries the right number too, so it is still correct
+  /* Every "order" link on the page is written once, here, from that
+     data. The markup carries the right number too, so it still works
      with JavaScript switched off; this only keeps it in step when the
-     number in cafe-menu.js changes. */
+     number in cafe-menu.js changes.
+
+     The number is NOT printed anywhere on the page any more. Every way
+     of ordering goes to WhatsApp, so the order arrives in writing and
+     neither side has to remember what was said on a call. The one
+     tel: link left says "call the cafe" and dials without showing the
+     digits, for anyone who has no WhatsApp. */
   (function () {
     var tels = document.querySelectorAll('[data-cafe-tel]');
     for (var i = 0; i < tels.length; i++) {

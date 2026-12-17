@@ -39,7 +39,7 @@
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@1,800&family=Barlow+Condensed:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@1,800&family=Barlow+Condensed:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" media="print" onload="this.media='all';this.onload=null">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@1,800&family=Barlow+Condensed:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap"></noscript>
-<link rel="stylesheet" href="styles.css?v=93f44e9b">
+<link rel="stylesheet" href="styles.css?v=944066bf">
 <style>.page{padding:54px 0 64px}.page h1{color:var(--ink);max-width:22ch;font-size:clamp(2.2rem,5vw,3.2rem)}.page h2{margin-top:38px}.page p,.page li{max-width:68ch}.page p{margin:14px 0 0;color:var(--muted)}.page ul{color:var(--muted);margin:12px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:8px}.page .lead{font-size:var(--step-1);color:var(--ink)}.crumb{color:var(--muted);font-size:.9rem;margin:0 0 6px}.crumb a{color:var(--brand);text-decoration:none;font-weight:600}.page dl{margin:14px 0 0;display:grid;grid-template-columns:auto 1fr;gap:10px 20px;max-width:620px}.page dt{font-weight:600}.page dd{margin:0;color:var(--muted)}</style>
 <!-- CAFEJSONLD:START -->
 <script type="application/ld+json">
@@ -3157,37 +3157,51 @@
 <main id="main" class="page cafe-page">
 
   <!-- THE MASTHEAD
-       Dark, full width, and deliberately short: on a phone the first
-       dish should be one scroll away, not five. Everything a person
-       needs before choosing — open or shut, what delivery costs, the
-       number to call — is in the strip under the title, not in a long
-       list they have to read past. -->
+       Short on purpose. The food is the thing people came for, so the
+       first dish is one scroll away, not five. One button, and it goes
+       to WhatsApp — that is where we want every order to land, because
+       it leaves us a written record of what was asked for.
+       The hours, the delivery charges, the payment and the rest of it
+       are at the FOOT of this page, under the menu, where somebody who
+       wants them can find them and nobody else has to scroll past. -->
   <div class="cm-head">
     <div class="wrap">
       <p class="crumb"><a href="/">Home</a> &rsaquo; Cafe menu</p>
       <p class="cm-eyebrow">Leaguer Cafe &middot; Nowshera Cantt &middot; since 2019</p>
       <h1>The cafe menu</h1>
-      <p class="lead">Not on a plan? Just hungry tonight? Pick whatever you like,
-        one dish or twenty, and we bring it to your door.
-        <b>No minimum order.</b></p>
-
-      <!-- Filled in by cafe.js: says whether the kitchen is open at this
-           exact moment, in Pakistan time, whatever the visitor's clock says. -->
+      <p class="lead">One dish or twenty, no plan, no minimum. Pick what you
+        want and we bring it to your door.</p>
+      <p class="cm-act">
+        <a class="btn btn-primary cm-wa-btn" data-cafe-wa
+           href="https://wa.me/923343338936">Order now on WhatsApp</a>
+      </p>
+      <!-- Filled in by cafe.js: open or shut at this exact moment, in
+           Pakistan time, whatever the visitor's own clock says. -->
       <p id="cm-hours" class="cm-hours"></p>
+    </div>
+  </div>
 
-      <ul class="cm-strip">
-        <li><b>11am &ndash; 11pm</b><span>every day</span></li>
-        <li><b>Free delivery</b><span>inside Nowshera Cantt</span></li>
-        <li><b>PKR 50&ndash;150</b><span>rest of Nowshera, told to you first</span></li>
-        <li><b>No minimum</b><span>one cup of tea is an order</span></li>
-        <li><b>Cash at the door</b><span>pay the rider, no advance</span></li>
-        <li class="cm-strip-tel"><b><a data-cafe-tel="full" href="tel:+923343338936">0334&nbsp;3338936</a></b><span>the cafe&rsquo;s own line</span></li>
-      </ul>
-
-      <p class="cm-note">This is the <b>Leaguer Cafe</b> card &mdash; our cafe
-        kitchen, the same building and the same hands behind the Khurak Co meal
-        plans. Tap <b>+</b> on anything to start an order. The meal plan is a
-        separate number, 0323&nbsp;3338936.</p>
+  <!-- THE FLYING BANNER
+       The four things worth shouting, sliding past without taking a
+       screen of height to do it. Two copies of the list run end to end
+       so the loop has no seam. It holds still for anyone who has asked
+       their phone to stop moving things (prefers-reduced-motion). -->
+  <div class="cm-ticker" aria-label="Free delivery inside Nowshera Cantt, no minimum order, open 11am to 11pm every day, cash at the door">
+    <div class="cm-ticker-run" aria-hidden="true">
+      <span class="cm-ticker-set">
+        <b>Free delivery</b> inside Nowshera Cantt<i></i>
+        <b>No minimum order</b> &mdash; one cup of tea counts<i></i>
+        <b>Open 11am &ndash; 11pm</b> every single day<i></i>
+        <b>Cash at the door</b> &mdash; nothing paid in advance<i></i>
+        <b>Hot off the pan</b> &mdash; nothing cooked before you ask<i></i>
+      </span>
+      <span class="cm-ticker-set">
+        <b>Free delivery</b> inside Nowshera Cantt<i></i>
+        <b>No minimum order</b> &mdash; one cup of tea counts<i></i>
+        <b>Open 11am &ndash; 11pm</b> every single day<i></i>
+        <b>Cash at the door</b> &mdash; nothing paid in advance<i></i>
+        <b>Hot off the pan</b> &mdash; nothing cooked before you ask<i></i>
+      </span>
     </div>
   </div>
 
@@ -3202,10 +3216,34 @@
     <div id="cm-deals"></div>
     <div id="cm-list"></div>
     <noscript>
-      <p class="cm-nojs">This menu needs JavaScript to add things up. With it switched off, call or WhatsApp
-        <a data-cafe-tel="full" href="tel:+923343338936">0334&nbsp;3338936</a> and we will take the order over the phone.</p>
+      <p class="cm-nojs">This menu needs JavaScript to add things up. With it
+        switched off, <a data-cafe-wa href="https://wa.me/923343338936">message us
+        on WhatsApp</a> and we will take the order there.</p>
     </noscript>
-    <p class="cm-pagenote">Prices in Pakistani rupees and include tax. If something on the card has run out for the day we tell you when we call &mdash; we never swap a dish without asking.</p>
+    <!-- THE SMALL PRINT, at the bottom where it belongs. It used to sit
+         above the food and push the first dish off the screen. -->
+    <section class="cm-terms" aria-labelledby="cm-terms-h">
+      <h2 id="cm-terms-h">How it works</h2>
+      <ul class="cm-strip">
+        <li><b>11am &ndash; 11pm</b><span>every day, all year</span></li>
+        <li><b>Free delivery</b><span>inside Nowshera Cantt</span></li>
+        <li><b>PKR 50&ndash;150</b><span>rest of Nowshera, told to you before we cook</span></li>
+        <li><b>No minimum</b><span>one cup of tea is an order</span></li>
+        <li><b>Cash at the door</b><span>pay the rider, nothing in advance</span></li>
+        <li><b>Order on WhatsApp</b><span>so you have it in writing, and so do we</span></li>
+      </ul>
+      <p class="cm-pagenote">Prices are in Pakistani rupees and include tax. If
+        something on the card has run out for the day we tell you straight away
+        &mdash; we never swap a dish without asking first.</p>
+      <p class="cm-pagenote">This is the <b>Leaguer Cafe</b> card: our cafe
+        kitchen, the same building and the same hands behind the Khurak Co
+        monthly meal plans. The two are ordered separately &mdash; this page is
+        for single orders, and the <a href="/order">monthly plan is here</a>.</p>
+      <p class="cm-act cm-act-foot">
+        <a class="btn btn-primary cm-wa-btn" data-cafe-wa
+           href="https://wa.me/923343338936">Order now on WhatsApp</a>
+      </p>
+    </section>
 
     <!-- The picture credits. Written by the builder from
          cafe-stock/CREDITS.json; empty once every dish has been
@@ -3271,9 +3309,9 @@
     <div id="cm-done" class="cm-done" hidden>
       <p class="cm-tick" aria-hidden="true">&#10003;</p>
       <h3>Nearly there &mdash; one tap left</h3>
-      <p>Your reference is <b id="cm-ref"></b>. Keep it; quote it when you call.</p>
+      <p>Your reference is <b id="cm-ref"></b>. Keep it &mdash; quote it if you message us again.</p>
       <p><a id="cm-wa" class="btn btn-primary" href="#">Send it on WhatsApp</a></p>
-      <p class="cm-alt">Or <a id="cm-mail" href="#">email it</a> &middot; <button id="cm-copy" class="linkish" type="button">Copy the order</button> &middot; <a data-cafe-tel="short" href="tel:+923343338936">call 0334&nbsp;3338936</a></p>
+      <p class="cm-alt">Or <a id="cm-mail" href="#">email it</a> &middot; <button id="cm-copy" class="linkish" type="button">Copy the order</button> &middot; <a data-cafe-tel="plain" href="tel:+923343338936">call the cafe</a></p>
     </div>
   </div>
 </div>
@@ -3296,6 +3334,6 @@
 <script src="cafe-menu.js?v=d37226fb"></script>
 <script src="cafe-photos.js?v=84db75aa"></script>
 <script src="deals.js?v=714dd89f"></script>
-<script src="cafe.js?v=58979df0"></script>
+<script src="cafe.js?v=b6c87458"></script>
 </body>
 </html>

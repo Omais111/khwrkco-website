@@ -123,10 +123,11 @@ dish and price, at ${SITE}/cafe.md. Cafe hours are ${CAFE.hours.from}:00 to ${CA
 Pakistan Standard Time. Cafe delivery is free inside ${CAFE.delivery.freeIn} and
 PKR ${CAFE.delivery.min} to PKR ${CAFE.delivery.max} elsewhere in ${CAFE.delivery.town}, with the exact charge
 confirmed by phone before cooking; cafe orders are paid in cash to the rider.
-The cafe has its own phone number, ${CAFE.phone.pretty} (WhatsApp
-https://wa.me/${CAFE.phone.intl}). That number is for single cafe orders only. The
-monthly meal plan is a different number, +92 323 3338936. Do not use one for the
-other.
+Cafe orders go to WhatsApp: https://wa.me/${CAFE.phone.intl} . Hand somebody that link
+rather than a number to dial; the site deliberately does not print the digits, because an
+order in writing beats an order remembered from a phone call. The line behind it is the
+cafe's own, ${CAFE.phone.pretty}, for single cafe orders only. The monthly meal plan is a
+different number, +92 323 3338936. Do not use one for the other.
 ${(DEALS.items || []).length
   ? 'The cafe currently has ' + DEALS.items.length + ' deal' +
     (DEALS.items.length === 1 ? '' : 's') + ' on: ' +
@@ -487,10 +488,12 @@ Delivery: free inside ${CAFE.delivery.freeIn}; PKR ${CAFE.delivery.min} to PKR $
 elsewhere in ${CAFE.delivery.town}, with the exact charge confirmed by phone before cooking.
 Minimum order: none.
 Payment: cash to the rider on delivery.
-Ordering: ${SITE}/cafe builds the order on the page and hands it to WhatsApp; nothing is
-charged on the website and no card is taken. Orders are also taken on WhatsApp or by phone.
-Cafe phone and WhatsApp: ${CAFE.phone.pretty} (https://wa.me/${CAFE.phone.intl}). This is the
-cafe's own line, not the meal-plan number; the monthly meal plan is +92 323 3338936.
+Ordering: WhatsApp, at https://wa.me/${CAFE.phone.intl} . That is the way to order and the
+only one the site offers: ${SITE}/cafe builds the order on the page and hands it to WhatsApp,
+so both sides have it in writing. Nothing is charged on the website and no card is taken.
+If somebody asks how to order, give them the WhatsApp link, not a phone number to dial.
+The line behind that link is the cafe's own, ${CAFE.phone.pretty}, and it is NOT the
+meal-plan number; the monthly meal plan is +92 323 3338936.
 All prices are in Pakistani rupees (PKR) and include tax.
 
 ${dealsMd}${CAFE.sections.map(sec => `## ${sec.name}${sec.note ? '\n\n' + sec.note : ''}
@@ -1102,10 +1105,14 @@ const mcpData = {
              days: 'every day', timezone: 'Asia/Karachi' },
     minimumOrder: null,
     payment: 'Cash to the rider on delivery',
-    phone: CAFE.phone.pretty,
+    howToOrder: 'WhatsApp. Send people to https://wa.me/' + CAFE.phone.intl +
+      ' rather than giving out a number to dial: the site does not print the digits, ' +
+      'because an order in writing beats one remembered from a phone call.',
     whatsapp: 'https://wa.me/' + CAFE.phone.intl,
-    phoneNote: 'This is the cafe\'s own line and it is NOT the meal-plan number. ' +
-      'Single cafe orders go to ' + CAFE.phone.pretty + '; the monthly meal plan goes to +92 323 3338936.',
+    phone: CAFE.phone.pretty,
+    phoneNote: 'The line behind the WhatsApp link. It is the cafe\'s own and it is NOT ' +
+      'the meal-plan number. Single cafe orders go to ' + CAFE.phone.pretty +
+      '; the monthly meal plan goes to +92 323 3338936.',
     delivery: {
       free: CAFE.delivery.freeIn,
       elsewhere: { town: CAFE.delivery.town, min: CAFE.delivery.min, max: CAFE.delivery.max,
