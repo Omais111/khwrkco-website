@@ -11,6 +11,8 @@ Minimum order: none.
 Payment: cash to the rider on delivery.
 Ordering: https://khurak.co/cafe builds the order on the page and hands it to WhatsApp; nothing is
 charged on the website and no card is taken. Orders are also taken on WhatsApp or by phone.
+Cafe phone and WhatsApp: +92 334 3338936 (https://wa.me/923343338936). This is the
+cafe's own line, not the meal-plan number; the monthly meal plan is +92 323 3338936.
 All prices are in Pakistani rupees (PKR) and include tax.
 
 ## Soups

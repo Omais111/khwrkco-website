@@ -40,7 +40,7 @@
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@1,800&family=Barlow+Condensed:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@1,800&family=Barlow+Condensed:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" media="print" onload="this.media='all';this.onload=null">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@1,800&family=Barlow+Condensed:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap"></noscript>
-<link rel="stylesheet" href="styles.css?v=7e1948e6">
+<link rel="stylesheet" href="styles.css?v=83ddd50f">
 <!-- JSONLD:START -->
 <script type="application/ld+json">
 {
@@ -1189,10 +1189,20 @@
      plain about the two things people ask first: no minimum, and what
      delivery costs. The counts come out of cafe-menu.js at build time,
      so they cannot drift away from the real card. -->
-<section id="cafe" data-reveal>
+<!-- THE CAFE BAND
+     The cafe is half the business and it used to sit on the home page
+     in a plain bordered box that read like a footnote. Dark, full
+     width, with real food across the top: on a page about a monthly
+     plan, this is the thing for somebody who only wants dinner. -->
+<section id="cafe" class="cafe-band" data-reveal>
   <div class="wrap">
+    <p class="cafe-eyebrow">Leaguer Cafe &middot; no plan needed</p>
     <h2>Or just order dinner tonight</h2>
     <p class="sec-intro">No plan, no commitment, no minimum order. The full cafe card &mdash; <b data-cafe-count>117</b> things across <b data-cafe-secs>21</b> sections &mdash; straight to your door across Nowshera.</p>
+
+    <!-- CAFESHOTS:START -->
+    <!-- CAFESHOTS:END -->
+
     <div class="cafe-teaser">
       <ul class="cafe-tags">
         <li>Burgers</li><li>Steaks</li><li>Pizza</li><li>Pasta</li>
@@ -1204,7 +1214,11 @@
         <li>PKR 50&ndash;150 elsewhere in Nowshera &mdash; told to you before we cook</li>
         <li>Pay the rider at the door</li>
       </ul>
-      <p class="cafe-cta"><a class="btn btn-primary" href="/cafe">See the cafe menu</a></p>
+      <p class="cafe-cta">
+        <a class="btn btn-primary" href="/cafe">See the cafe menu</a>
+        <a class="btn btn-ghost" href="tel:+923343338936">Call the cafe &mdash; 0334&nbsp;3338936</a>
+      </p>
+      <p class="cafe-fine">The cafe has its own line. The monthly meal plan is 0323&nbsp;3338936.</p>
     </div>
   </div>
 </section>
@@ -2020,7 +2034,10 @@
         'and we tell you the exact charge on the phone <i>before</i> we cook</li>' +
         '<li>Pay the rider at the door \u2014 no advance, no bank transfer</li></ul>' +
         'The whole card with every price is on the <a href="/cafe">cafe menu page</a> \u2014 ' +
-        'tap the <b>+</b> next to anything and it builds the order for you.';
+        'tap the <b>+</b> next to anything and it builds the order for you.<br><br>' +
+        '<b>The cafe has its own number: <a href="tel:+923343338936">0334\u00a03338936</a></b> ' +
+        '(<a href="https://wa.me/923343338936">WhatsApp</a>). The monthly meal plan is a ' +
+        'different line \u2014 0323 3338936.';
     },
     app: function () {
       return 'Yes \u2014 there is an <b>Android app</b>, and it is free:<ul>' +

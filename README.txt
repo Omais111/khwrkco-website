@@ -184,13 +184,8 @@ so the site never looks broken.
 
 ADDING PHOTOS — THE 117 CAFE DISHES
 -----------------------------------
-Every dish on the cafe menu has a picture slot waiting for it. Until
-a real photo is in it you get a drawn line picture of that kind of
-food — a burger outline on a burger, a cup on a coffee. Drawings, not
-photographs, on purpose: a stock photo of someone else's burger is a
-promise your kitchen cannot keep.
-
-To fill one in:
+See "PICTURES OF THE FOOD — TWO FOLDERS" above for how the three
+kinds of picture rank. To add one of your own:
 
   1. Take the photo on your phone.
   2. Save it as  cafe-photos/<section>/<dish>.jpg
@@ -212,10 +207,60 @@ shakes and mojitos first — they sell on looks more than anything else
 on the card.
 
 There are no computer-generated food pictures on this site, and there
-should never be. A made-up picture of a burger is not your burger. The
-customer orders what they saw, gets something that does not match, and
-you are the one dealing with it at the door. After eighteen years the
-real food is the strongest thing you have.
+should never be. An invented picture of a burger is not a picture of
+anything at all, and it cannot be credited to anybody, because nobody
+took it. The stand-ins in cafe-stock/ are real photographs of real food
+by named photographers, used under a licence that allows it. That is a
+different thing, and it is the most we should do until your own
+photographs replace them.
+
+
+THE CAFE'S OWN PHONE NUMBER
+---------------------------
+The cafe takes its orders on 0334 3338936. The monthly meal plan takes
+its orders on 0323 3338936. They are deliberately different lines.
+
+It is written in ONE place:
+
+    cafe-menu.js, near the top, the "phone" block
+
+Change it there, run the builder, and it changes on the menu page, in
+the WhatsApp message the order button builds, on the home page, in the
+Markdown copy of the menu and in everything the AI assistants read.
+Nothing else needs touching.
+
+Do not put the plan's number on the cafe page or the cafe's number on
+the plan pages. A customer ringing the wrong line is an order lost.
+
+
+PICTURES OF THE FOOD — TWO FOLDERS
+----------------------------------
+    cafe-photos/   OUR OWN photographs. These always win.
+    cafe-stock/    licensed stand-in pictures, with credits.
+
+A dish shows, in this order: our own photograph if there is one, else
+a licensed stand-in, else a drawn line icon of that kind of food.
+
+The stand-ins are there so the menu is not a wall of drawings while the
+photography gets done. They are honest about themselves: each one wears
+a small "Stock picture" label on the card, and every one is credited by
+name, author and licence at the bottom of the cafe page. That credit is
+not optional — it is the condition the pictures are used under, and the
+builder refuses to publish a stand-in that has no credit line.
+
+They are NOT photographs of your food. A customer who orders from a
+stand-in picture and gets something that looks different is a customer
+you have to deal with at the door. So:
+
+    EVERY REAL PHOTOGRAPH YOU ADD REPLACES ONE OF THEM, AUTOMATICALLY.
+
+Put the photo in cafe-photos/<section>/<dish>.jpg, run the builder, and
+the stand-in and its credit line both disappear by themselves. You never
+have to delete anything. Start with the burgers, pizzas, steaks, shakes
+and mojitos — they sell on looks more than anything else on the card.
+
+cafe-photos/README.txt has the naming rules and a guide to taking food
+photographs on a phone. Read it before a photo session.
 
 
 THE ANDROID APP
@@ -315,6 +360,9 @@ UPLOADING TO HOSTINGER
            server-card.json
        cafe-photos/
          (your cafe dish photos, in their section folders)
+       cafe-stock/
+         CREDITS.json
+         (the stand-in pictures, in their section folders)
        app-icons/
          (the icons — leave them alone)
        mcp-server/

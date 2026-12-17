@@ -29,6 +29,22 @@
 
 var CAFE = {
 
+  /* The cafe's OWN phone number — not the meal-plan number.
+     Cafe orders, on WhatsApp and by phone, go here; the monthly meal
+     plan still goes to 0323 3338936. Change it in this one place and
+     it changes on the menu page, in the WhatsApp message, in the
+     Markdown copy and in everything the AI assistants read.
+
+       display  how it is printed on the page
+       intl     the same number for WhatsApp and tel: links, country
+                code first, no plus, no spaces, no leading zero
+       pretty   the international way of writing it                   */
+  phone: {
+    display: "0334 3338936",
+    intl:    "923343338936",
+    pretty:  "+92 334 3338936"
+  },
+
   /* The hours the kitchen takes cafe orders. 11 means 11am, 23 means
      11pm. Outside these hours the page still takes the order but says
      plainly that it will be cooked when the cafe opens. */

@@ -1196,23 +1196,58 @@ html.offerpop-open,html.offerpop-open body{overflow:hidden}
 
 /* The inline .page rules cap prose at 68ch, which is right for a
    paragraph and wrong for a menu row that must span the column. */
-.cafe-page .cm-items li,.cafe-page .cm-facts dd{max-width:none}
-.cafe-page h1{margin-bottom:0}
+.cafe-page .cm-items li{max-width:none}
 
-.cm-hours{margin:18px 0 0;padding:12px 14px;border-radius:var(--radius);
-  border:1px solid var(--line);font-size:.96rem;line-height:1.45}
-.cm-hours.open{background:var(--veg-soft);border-color:color-mix(in srgb,var(--veg) 35%,transparent);color:var(--ink)}
-.cm-hours.shut{background:var(--brand-soft);border-color:color-mix(in srgb,var(--brand) 30%,transparent);color:var(--ink)}
-.cm-hours b{color:var(--ink)}
+/* ---- THE MASTHEAD ---------------------------------------------------
+   The cafe page used to open with a six-row list of facts, so on a
+   phone you scrolled a whole screen of admin before you saw any food.
+   This is the same information in a dark band a third of the height:
+   the title, whether we are open right now, and one strip of the five
+   things somebody actually wants to know before they choose. */
+.page.cafe-page{padding-top:0}
+.cm-head{background:var(--band);color:var(--band-ink);
+  border-bottom:5px solid var(--brand);padding:26px 0 30px}
+.cm-head .crumb{color:var(--band-muted)}
+.cm-head .crumb a{color:#fff}
+.cafe-page .cm-head h1{color:var(--band-ink);margin:6px 0 0;max-width:16ch}
+.cafe-page .cm-head .lead{color:#fff;opacity:.92;max-width:52ch;margin-top:12px}
+.cm-head .lead b{color:#fff}
+.cm-eyebrow{margin:10px 0 0;font-family:var(--font-display);font-weight:700;
+  letter-spacing:.17em;text-transform:uppercase;font-size:.82rem;
+  color:var(--brand-deep)}
+@media (prefers-color-scheme:dark){.cm-eyebrow{color:var(--brand-deep)}}
 
-.cafe-page .cm-facts{margin:22px 0 0;display:grid;grid-template-columns:auto 1fr;
-  gap:9px 20px;max-width:640px;font-size:.95rem}
-.cm-facts dt{font-weight:600;color:var(--ink)}
-.cm-facts dd{margin:0;color:var(--muted)}
-@media (max-width:520px){
-  .cafe-page .cm-facts{grid-template-columns:1fr;gap:2px 0}
-  .cm-facts dd{margin:0 0 10px}
-}
+/* open / shut, worked out in Pakistan time whatever the phone says */
+.cm-hours{margin:16px 0 0;display:inline-flex;align-items:center;gap:9px;
+  padding:7px 14px 7px 12px;border-radius:999px;font-size:.93rem;line-height:1.3;
+  border:1px solid var(--band-line);background:rgba(255,255,255,.06);color:#fff}
+.cm-hours::before{content:"";width:9px;height:9px;border-radius:50%;
+  background:currentColor;flex:none}
+.cm-hours.open{color:#6cc48c}
+.cm-hours.shut{color:#f2706a}
+.cm-hours b{color:#fff;font-weight:600}
+.cm-hours.open b,.cm-hours.shut b{color:#fff}
+
+/* ".cafe-page .cm-strip", not ".cm-strip": the page's own inline styles
+   set ".page ul{display:flex;flex-direction:column}", which ties on
+   specificity and wins on order. This is the third time that rule has
+   quietly flattened a grid on this page. */
+.cafe-page .cm-strip{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:1px;
+  grid-template-columns:repeat(2,minmax(0,1fr));background:var(--band-line);
+  border:1px solid var(--band-line);border-radius:13px;overflow:hidden}
+@media (min-width:760px){.cafe-page .cm-strip{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:1060px){.cafe-page .cm-strip{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.cafe-page .cm-strip li{margin:0;max-width:none;display:flex;flex-direction:column;
+  gap:2px;padding:12px 13px;background:var(--band);color:var(--band-muted)}
+.cm-strip b{font-family:var(--font-display);font-weight:700;letter-spacing:.01em;
+  font-size:1.14rem;color:#fff;line-height:1.1}
+.cm-strip span{font-size:.86rem;line-height:1.3}
+.cm-strip-tel b a{color:#fff;text-decoration:underline;text-decoration-color:var(--brand);
+  text-decoration-thickness:2px;text-underline-offset:3px;
+  display:inline-flex;align-items:center;min-height:44px;margin:-13px 0}
+.cm-strip-tel b a:hover{text-decoration-color:#fff}
+.cafe-page .cm-head .cm-note{margin-top:18px;color:var(--band-muted);max-width:70ch}
+.cm-head .cm-note b{color:#fff}
 
 /* ---- the jump strip ------------------------------------------------
    Twenty-one sections. On a phone that is a very long scroll, so this
@@ -1225,7 +1260,7 @@ html.offerpop-open,html.offerpop-open body{overflow:hidden}
    scroll-margin and by the script's "which section am I on" line. */
 :root{--cm-top:63px}
 @media (min-width:900px){:root{--cm-top:72px}}
-.cm-nav{position:sticky;top:var(--cm-top);z-index:30;margin:30px 0 0;
+.cm-nav{position:sticky;top:var(--cm-top);z-index:30;margin:0;
   background:color-mix(in srgb,var(--paper) 94%,transparent);backdrop-filter:blur(8px);
   border-top:1px solid var(--line);border-bottom:1px solid var(--line);
   display:flex;gap:6px;overflow-x:auto;padding:9px 20px;
@@ -1241,11 +1276,17 @@ html.offerpop-open,html.offerpop-open body{overflow:hidden}
 .cm-nav a.on{background:var(--brand);color:#fff;border-color:var(--brand)}
 
 /* ---- a section ----------------------------------------------------- */
-.cm-sec{padding-top:34px;scroll-margin-top:calc(var(--cm-top) + 66px)}
+.cm-sec{padding-top:42px;scroll-margin-top:calc(var(--cm-top) + 66px)}
+/* The heading used to be an inline block with a red underline, which on
+   a wide screen left a short red stub floating next to a lot of nothing.
+   A rule that runs the width of the grid ties the heading to the food
+   under it. */
 .cafe-page .cm-sec h2{margin:0;font-family:var(--font-display);text-transform:uppercase;
-  letter-spacing:.02em;font-size:1.6rem;color:var(--ink);
-  border-bottom:2px solid var(--brand);display:inline-block;padding-bottom:3px}
-.cm-note{margin:8px 0 0;color:var(--muted);font-size:.9rem}
+  letter-spacing:.02em;font-size:clamp(1.55rem,3.4vw,2rem);color:var(--ink);
+  display:flex;align-items:baseline;gap:14px;line-height:1}
+.cafe-page .cm-sec h2::after{content:"";flex:1 1 auto;height:2px;
+  background:linear-gradient(90deg,var(--brand),transparent)}
+.cm-note{margin:9px 0 0;color:var(--muted);font-size:.9rem}
 
 /* ---- THE CARD GRID --------------------------------------------------
    This used to be full-width rows: the dish name hard against the left
@@ -1262,15 +1303,21 @@ html.offerpop-open,html.offerpop-open body{overflow:hidden}
 @media (min-width:700px){.cafe-page .cm-items{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}}
 @media (min-width:1000px){.cafe-page .cm-items{grid-template-columns:repeat(4,minmax(0,1fr))}}
 
-.cafe-page .cm-card{display:flex;flex-direction:column;background:var(--surface);
-  border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+/* A 6px corner is right for a form field and mean on a food card; the
+   whole grid reads softer at 13. The lift on hover is small on purpose:
+   on a page of 117 cards, a big one is a page that will not sit still. */
+.cafe-page .cm-card{--cm-r:13px;
+  display:flex;flex-direction:column;background:var(--surface);
+  border:1px solid var(--line);border-radius:var(--cm-r);overflow:hidden;
   scroll-margin-top:calc(var(--cm-top) + 70px);
-  transition:border-color .16s ease,box-shadow .16s ease,transform .16s ease}
+  box-shadow:0 1px 2px rgba(0,0,0,.04);
+  transition:border-color .18s ease,box-shadow .18s ease,transform .18s ease}
 .cafe-page .cm-card:hover{border-color:color-mix(in srgb,var(--brand) 45%,var(--line));
-  box-shadow:0 10px 26px rgba(0,0,0,.08)}
+  box-shadow:0 14px 30px rgba(0,0,0,.11);transform:translateY(-3px)}
 /* Anything already in the basket is marked, so a long card grid still
    tells you at a glance what you have picked. */
-.cafe-page .cm-card.cm-on{border-color:var(--brand);box-shadow:0 0 0 1px var(--brand) inset}
+.cafe-page .cm-card.cm-on{border-color:var(--brand);
+  box-shadow:0 0 0 2px var(--brand) inset,0 10px 24px rgba(0,0,0,.1)}
 
 /* ---- the picture ----------------------------------------------------
    Until a real photograph is dropped into cafe-photos/ this is a drawn
@@ -1279,19 +1326,28 @@ html.offerpop-open,html.offerpop-open body{overflow:hidden}
 .cm-shot{position:relative;display:block;aspect-ratio:3/2;overflow:hidden;
   background:linear-gradient(145deg,var(--brand-soft),color-mix(in srgb,var(--paper) 70%,var(--brand-soft)));
   border-bottom:1px solid var(--line)}
-.cm-shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.cm-shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;
+  transition:transform .4s ease}
+.cafe-page .cm-card:hover .cm-shot img{transform:scale(1.045)}
+/* A whisper of shade along the bottom of the photograph, so the dish
+   name below it has something to sit against instead of floating. */
+.cm-shot.has-photo::after{content:"";position:absolute;inset:auto 0 0 0;height:34%;
+  background:linear-gradient(to top,rgba(0,0,0,.26),transparent);pointer-events:none}
 .cm-ico{position:absolute;top:50%;left:50%;width:38%;height:38%;
   transform:translate(-50%,-50%);color:var(--brand);opacity:.32}
 .cm-shot.has-photo .cm-ico{display:none}
 
-.cafe-page .cm-body{display:flex;flex-direction:column;flex:1 1 auto;padding:11px 12px 12px;gap:8px}
-.cm-cname{font-weight:600;color:var(--ink);line-height:1.3;font-size:.97rem}
+.cafe-page .cm-body{display:flex;flex-direction:column;flex:1 1 auto;padding:12px 13px 13px;gap:9px}
+.cm-cname{font-weight:600;color:var(--ink);line-height:1.28;font-size:1rem;
+  letter-spacing:-.005em}
 /* margin-top:auto pins the price and the button to the bottom, so every
    card in a row lines up however long the dish name runs. */
 .cm-foot{margin-top:auto;display:flex;align-items:center;gap:8px}
-.cm-price{flex:1 1 auto;color:var(--muted);font-variant-numeric:tabular-nums;
-  font-weight:700;font-size:.98rem;white-space:nowrap}
-.cm-price::before{content:"PKR\00a0";font-size:.72em;font-weight:600;opacity:.7}
+.cm-price{flex:1 1 auto;color:var(--ink);font-family:var(--font-display);
+  font-variant-numeric:tabular-nums;font-weight:700;font-size:1.22rem;
+  letter-spacing:.01em;white-space:nowrap;line-height:1}
+.cm-price::before{content:"PKR\00a0";font-family:var(--font-body);font-size:.6em;
+  font-weight:600;color:var(--muted);letter-spacing:.04em}
 
 /* ---- sizes and kinds (steaks, pizzas, mojitos) ---------------------- */
 .cafe-page .cm-sizes{margin-top:auto;display:flex;flex-direction:column;gap:5px}
@@ -1451,15 +1507,47 @@ html.cm-open,html.cm-open body{overflow:hidden}
 @media (prefers-reduced-motion:reduce){.pick-card:hover{transform:none}}
 
 /* ---- the cafe card on the home page --------------------------------- */
-.cafe-teaser{margin:22px 0 0;padding:24px 22px;border:1px solid var(--line);
-  border-radius:var(--radius);background:var(--surface)}
+/* ======================================================================
+   THE CAFE BAND  (home page, #cafe)
+   ====================================================================== */
+.cafe-band{background:var(--band);color:var(--band-ink);
+  border-top:5px solid var(--brand);border-bottom:5px solid var(--brand);
+  padding:54px 0 58px;margin:46px 0}
+.cafe-band h2{color:var(--band-ink)}
+.cafe-band .sec-intro{color:var(--band-muted)}
+.cafe-band .sec-intro b{color:#fff}
+.cafe-eyebrow{margin:0 0 8px;font-family:var(--font-display);font-weight:700;
+  letter-spacing:.17em;text-transform:uppercase;font-size:.82rem;color:var(--brand-deep)}
+
+/* the strip of food across the top of the band */
+.cafe-shots{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:10px;
+  grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (min-width:760px){.cafe-shots{grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}}
+.cafe-shots li{margin:0;position:relative;aspect-ratio:1/1;overflow:hidden;
+  border-radius:13px;background:var(--band-line)}
+.cafe-shots img{width:100%;height:100%;object-fit:cover;display:block}
+.cafe-shots figcaption,.cafe-shots .cap{position:absolute;inset:auto 0 0 0;
+  padding:16px 9px 7px;font-size:.74rem;font-weight:600;color:#fff;line-height:1.2;
+  background:linear-gradient(to top,rgba(0,0,0,.72),transparent)}
+
+.cafe-teaser{margin:26px 0 0;padding:24px 22px;border:1px solid var(--band-line);
+  border-radius:13px;background:rgba(255,255,255,.04)}
 .cafe-tags{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
 .cafe-tags li{font-family:var(--font-display);text-transform:uppercase;letter-spacing:.03em;
-  font-size:1.02rem;font-weight:700;color:var(--brand);background:var(--brand-soft);
+  font-size:1.02rem;font-weight:700;color:#fff;background:var(--brand);
   padding:5px 13px;border-radius:999px}
-.cafe-checks{margin-top:20px}
-.cafe-cta{margin:22px 0 0}
+/* .checks is a light-theme component: white cards, dark text. On the
+   dark band that came out as white slabs with text you could not read.
+   Same for .btn-ghost, whose background is var(--surface). */
+.cafe-band .cafe-checks{margin-top:20px}
+.cafe-band .cafe-checks li{background:transparent;border-color:var(--band-line);
+  color:#fff;opacity:.9}
+.cafe-band .cafe-checks li:hover{border-color:var(--brand);transform:none}
+.cafe-cta{margin:22px 0 0;display:flex;flex-wrap:wrap;gap:10px}
 .cafe-cta .btn{min-height:52px;display:inline-flex;align-items:center;padding:0 28px}
+.cafe-band .btn-ghost{border-color:var(--band-line);color:#fff;background:transparent}
+.cafe-band .btn-ghost:hover{border-color:#fff;color:#fff;background:rgba(255,255,255,.08)}
+.cafe-fine{margin:14px 0 0;font-size:.84rem;color:var(--band-muted)}
 
 /* ======================================================================
    THE APP BAND  (home page, #getapp)
@@ -1489,3 +1577,22 @@ html.cm-open,html.cm-open body{overflow:hidden}
   letter-spacing:.14em;text-transform:uppercase;font-size:.82rem;color:var(--brand)}
 .appband-say h2{margin-top:0}
 .appband-cta{margin:20px 0 0;display:flex;flex-wrap:wrap;gap:10px}
+
+/* ---- stand-in pictures and their credits ----------------------------
+   A picture we did not take ourselves says so, quietly, in the corner
+   of the card. Small, but it is the difference between showing someone
+   what a dish is and claiming it is a photograph of their dinner. */
+.cm-shot.is-stock::before{content:"Stock picture";position:absolute;z-index:2;
+  top:7px;left:7px;font-size:.62rem;font-weight:600;letter-spacing:.04em;
+  text-transform:uppercase;color:#fff;background:rgba(14,10,11,.62);
+  padding:3px 7px;border-radius:999px;backdrop-filter:blur(3px)}
+.cm-credits{margin:18px 0 0;border:1px solid var(--line);border-radius:13px;
+  background:var(--surface);padding:0}
+.cm-credits summary{cursor:pointer;padding:14px 16px;font-weight:600;
+  color:var(--ink);font-size:.92rem;min-height:44px;display:flex;align-items:center}
+.cm-credits[open] summary{border-bottom:1px solid var(--line)}
+.cafe-page .cm-credits p{margin:14px 16px 0;font-size:.88rem}
+.cafe-page .cm-credits ul{margin:12px 16px 16px;padding-left:18px;gap:6px;
+  font-size:.84rem;color:var(--muted);display:block;list-style:disc}
+.cafe-page .cm-credits li{margin:0 0 6px;max-width:none}
+.cm-credits a{color:var(--brand)}

@@ -122,6 +122,10 @@ dish and price, at ${SITE}/cafe.md. Cafe hours are ${CAFE.hours.from}:00 to ${CA
 Pakistan Standard Time. Cafe delivery is free inside ${CAFE.delivery.freeIn} and
 PKR ${CAFE.delivery.min} to PKR ${CAFE.delivery.max} elsewhere in ${CAFE.delivery.town}, with the exact charge
 confirmed by phone before cooking; cafe orders are paid in cash to the rider.
+The cafe has its own phone number, ${CAFE.phone.pretty} (WhatsApp
+https://wa.me/${CAFE.phone.intl}). That number is for single cafe orders only. The
+monthly meal plan is a different number, +92 323 3338936. Do not use one for the
+other.
 
 There is an Android app, free, at ${SITE}/app: a signed APK downloaded straight
 from the site, not from the Play Store. It is the same site in an app shell, so
@@ -349,43 +353,78 @@ w('app.md',     pageToMarkdown('app.html'));
    the menu page never asks the server for a picture that does not
    exist. Drop a file in the folder, run this, and it appears.
    ============================================================ */
-const PHOTO_DIR = path.join(ROOT, 'cafe-photos');
 const PHOTO_EXT = ['.jpg', '.jpeg', '.png', '.webp', '.avif'];
 const slugify = (t) => t.toLowerCase().replace(/&/g, 'and')
   .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-const photos = {};
-const strays = [];
-if (fs.existsSync(PHOTO_DIR)) {
-  /* Every dish's expected name, so a misspelt file is reported rather
-     than silently ignored. */
-  const wanted = new Set();
-  CAFE.sections.forEach(sec => sec.items.forEach(i => wanted.add(sec.id + '/' + slugify(i.n))));
-  fs.readdirSync(PHOTO_DIR, { withFileTypes: true })
+
+/* Two folders, in this order of authority:
+
+     cafe-photos/   our own photographs of our own food. Always wins.
+     cafe-stock/    licensed stand-in pictures, shown only for a dish
+                    nobody has photographed yet.
+
+   So dropping a real photo into cafe-photos/ takes over from the
+   stand-in on the next build, with nothing else to change and nothing
+   to delete. */
+const wanted = new Set();
+CAFE.sections.forEach(sec => sec.items.forEach(i => wanted.add(sec.id + '/' + slugify(i.n))));
+
+function scan(folder) {
+  const dir = path.join(ROOT, folder), found = {}, strays = [];
+  if (!fs.existsSync(dir)) return { found, strays };
+  fs.readdirSync(dir, { withFileTypes: true })
     .filter(d => d.isDirectory())
-    .forEach(dir => {
-      fs.readdirSync(path.join(PHOTO_DIR, dir.name))
+    .forEach(sub => {
+      fs.readdirSync(path.join(dir, sub.name))
         .filter(f => PHOTO_EXT.includes(path.extname(f).toLowerCase()))
         .forEach(f => {
-          const key = dir.name + '/' + path.basename(f, path.extname(f));
-          /* Prefer the smallest format if a dish has more than one. */
-          if (wanted.has(key)) {
-            const rank = (n) => PHOTO_EXT.indexOf(path.extname(n).toLowerCase());
-            if (!photos[key] || rank(f) < rank(photos[key])) photos[key] = dir.name + '/' + f;
-          } else {
-            strays.push(dir.name + '/' + f);
+          const key = sub.name + '/' + path.basename(f, path.extname(f));
+          if (!wanted.has(key)) { strays.push(folder + '/' + sub.name + '/' + f); return; }
+          const rank = (n) => PHOTO_EXT.indexOf(path.extname(n).toLowerCase());
+          if (!found[key] || rank(f) < rank(found[key])) {
+            found[key] = folder + '/' + sub.name + '/' + f;
           }
         });
     });
+  return { found, strays };
 }
+
+const mine  = scan('cafe-photos');
+const stand = scan('cafe-stock');
+const photos = {};
+const stock = {};
+Object.keys(stand.found).forEach(k => { photos[k] = stand.found[k]; stock[k] = true; });
+Object.keys(mine.found).forEach(k => { photos[k] = mine.found[k]; delete stock[k]; });
+const strays = mine.strays.concat(stand.strays);
+
+/* Who took each stand-in picture and under what licence. Written by
+   tools/fetch-stock-photos, read here, shown on the page. A picture
+   with no credit line is not published: that is the deal with the
+   people whose work it is. */
+let stockCredits = {};
+const credFile = path.join(ROOT, 'cafe-stock', 'CREDITS.json');
+if (fs.existsSync(credFile)) stockCredits = JSON.parse(fs.readFileSync(credFile, 'utf8'));
+Object.keys(stock).forEach(k => {
+  if (!stockCredits[k]) {
+    console.log('  !! no credit for stand-in picture ' + photos[k] + ' - not published');
+    delete photos[k];
+    delete stock[k];
+  }
+});
+
 w('cafe-photos.js',
 `/* WRITTEN BY THE BUILDER — do not edit by hand.
-   Every photograph that is really in cafe-photos/, keyed by section and
-   dish. To add one, put the file in that folder (its README says where)
-   and run: node tools/build-agent-files.js */
+   Every picture that is really on disk, keyed by section and dish.
+   CAFE_STOCK marks the ones that are licensed stand-ins rather than our
+   own food. To add a real photograph, put it in cafe-photos/ (its
+   README says where) and run: node tools/build-agent-files.js */
 var CAFE_PHOTOS = ${JSON.stringify(photos, null, 2)};
+var CAFE_STOCK = ${JSON.stringify(stock, null, 2)};
 `);
 const dishCount = CAFE.sections.reduce((n, s) => n + s.items.length, 0);
-console.log('cafe photos found:', Object.keys(photos).length, 'of', dishCount, 'dishes');
+const ownCount = Object.keys(photos).length - Object.keys(stock).length;
+console.log('cafe pictures:', Object.keys(photos).length, 'of', dishCount, 'dishes —',
+            ownCount, 'our own,', Object.keys(stock).length, 'licensed stand-ins');
 if (strays.length) {
   console.log('  !! these files match no dish and will not be shown:');
   strays.forEach(f => console.log('     cafe-photos/' + f));
@@ -409,6 +448,8 @@ Minimum order: none.
 Payment: cash to the rider on delivery.
 Ordering: ${SITE}/cafe builds the order on the page and hands it to WhatsApp; nothing is
 charged on the website and no card is taken. Orders are also taken on WhatsApp or by phone.
+Cafe phone and WhatsApp: ${CAFE.phone.pretty} (https://wa.me/${CAFE.phone.intl}). This is the
+cafe's own line, not the meal-plan number; the monthly meal plan is +92 323 3338936.
 All prices are in Pakistani rupees (PKR) and include tax.
 
 ${CAFE.sections.map(sec => `## ${sec.name}${sec.note ? '\n\n' + sec.note : ''}
@@ -728,6 +769,7 @@ const cafeGraph = [
     hasMenu: { '@id': `${SITE}/cafe#menu` },
     servesCuisine: ['Fast food', 'Continental', 'Chinese', 'Pakistani', 'Cafe'],
     priceRange: `PKR ${CAFE_LOW}-${CAFE_HIGH}`,
+    telephone: CAFE.phone.pretty,
     openingHoursSpecification: [{
       '@type': 'OpeningHoursSpecification',
       dayOfWeek: ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'],
@@ -753,6 +795,70 @@ const cafeGraph = [
 ];
 const cafeLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': cafeGraph }, null, 2);
 let cafePage = r('cafe.html');
+
+/* ---- the picture credits -------------------------------------------
+   Every stand-in picture is somebody's work, used under a licence that
+   asks to be credited. The block is written from CREDITS.json, so it
+   can never fall out of step with what is actually on the page, and it
+   disappears on its own as real photographs replace the stand-ins. */
+const stockUsed = Object.keys(stock).sort();
+const creditBlock = stockUsed.length ? `<!-- CAFECREDITS:START -->
+    <details class="cm-credits">
+      <summary>Where the pictures come from (${stockUsed.length} of ${CAFE_ITEMS})</summary>
+      <p>We are photographing the kitchen's own food dish by dish. Until a
+        dish has its own photograph, we show a licensed picture of that kind
+        of food so you can see what you are ordering. Those are marked
+        <b>stock picture</b> on the card, and they are credited here. A
+        picture of the dish is not a photograph of the plate we will bring
+        you &mdash; if the two ever disagree, the card and the price are
+        what we are selling.</p>
+      <ul>
+${stockUsed.map(k => {
+  const c = stockCredits[k];
+  const esc = (t) => String(t || '').replace(/&/g, '&amp;').replace(/</g, '&lt;')
+                      .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  const dish = k.split('/')[1].replace(/-/g, ' ');
+  return `        <li><b>${esc(dish)}</b> &mdash; &ldquo;${esc(c.title)}&rdquo; by ` +
+         `${esc(c.author)}, ${esc(c.licence)}, via ` +
+         `<a href="${esc(c.source)}" rel="noopener">Wikimedia Commons</a></li>`;
+}).join('\n')}
+      </ul>
+    </details>
+    <!-- CAFECREDITS:END -->` : '<!-- CAFECREDITS:START -->\n    <!-- CAFECREDITS:END -->';
+if (cafePage.includes('<!-- CAFECREDITS:START -->')) {
+  cafePage = cafePage.replace(/<!-- CAFECREDITS:START -->[\s\S]*?<!-- CAFECREDITS:END -->/, creditBlock);
+}
+console.log('picture credits listed:', stockUsed.length);
+
+/* ---- the strip of food on the home page -----------------------------
+   Six pictures across the top of the cafe band, chosen from what is
+   actually on disk: one per section so the strip is not six burgers,
+   and the sections that sell best first. */
+const SHOT_ORDER = ['burgers-beef', 'burgers-chicken', 'pizza', 'signature-pizza',
+                    'steaks', 'shakes', 'mojitos', 'chinese', 'pasta', 'fries',
+                    'appetizers', 'twisters', 'hot-drinks', 'mocktails'];
+const shots = [];
+SHOT_ORDER.forEach(secId => {
+  if (shots.length >= 6) return;
+  const sec = CAFE.sections.find(x => x.id === secId);
+  if (!sec) return;
+  for (const item of sec.items) {
+    const key = secId + '/' + slugify(item.n);
+    if (photos[key]) { shots.push({ key, src: photos[key], name: item.n, sec: sec.name }); break; }
+  }
+});
+const esc = (t) => String(t || '').replace(/&/g, '&amp;').replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const shotBlock = shots.length >= 3 ? `<!-- CAFESHOTS:START -->
+    <ul class="cafe-shots" aria-label="A few things off the cafe card">
+${shots.map(sh => `      <li><img src="${esc(sh.src)}" alt="${esc(sh.name)}" width="360" height="240" loading="lazy" decoding="async"><span class="cap">${esc(sh.name)}</span></li>`).join('\n')}
+    </ul>
+    <!-- CAFESHOTS:END -->` : '<!-- CAFESHOTS:START -->\n    <!-- CAFESHOTS:END -->';
+if (page.includes('<!-- CAFESHOTS:START -->')) {
+  page = page.replace(/<!-- CAFESHOTS:START -->[\s\S]*?<!-- CAFESHOTS:END -->/, shotBlock);
+  w('index.html', page);
+}
+console.log('cafe band pictures:', shots.length);
 const cafeBlock = '<!-- CAFEJSONLD:START -->\n<script type="application/ld+json">\n' +
   cafeLd + '\n</script>\n<!-- CAFEJSONLD:END -->';
 if (cafePage.includes('<!-- CAFEJSONLD:START -->')) {
@@ -919,6 +1025,10 @@ const mcpData = {
              days: 'every day', timezone: 'Asia/Karachi' },
     minimumOrder: null,
     payment: 'Cash to the rider on delivery',
+    phone: CAFE.phone.pretty,
+    whatsapp: 'https://wa.me/' + CAFE.phone.intl,
+    phoneNote: 'This is the cafe\'s own line and it is NOT the meal-plan number. ' +
+      'Single cafe orders go to ' + CAFE.phone.pretty + '; the monthly meal plan goes to +92 323 3338936.',
     delivery: {
       free: CAFE.delivery.freeIn,
       elsewhere: { town: CAFE.delivery.town, min: CAFE.delivery.min, max: CAFE.delivery.max,

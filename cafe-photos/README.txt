@@ -17,7 +17,8 @@ WHERE EACH ONE GOES
       Chicken Tikka        -> pizza/chicken-tikka.jpg
       Two Cheese Melt      -> burgers-chicken/two-cheese-melt.jpg
       Fish & Chips         -> appetizers/fish-and-chips.jpg
-      Chef's Special       -> sandwiches/chefs-special.jpg
+      Chef's Special       -> sandwiches/chef-s-special.jpg
+                              (the apostrophe becomes a hyphen too)
 
   .jpg, .jpeg, .png and .webp all work. One photo covers every size of
   a dish — one picture of Chicken Tikka serves small, medium and large.

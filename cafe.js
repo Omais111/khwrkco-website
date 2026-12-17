@@ -12,8 +12,30 @@
 (function () {
   if (typeof CAFE === 'undefined') return;
 
-  var PHONE_INTL = '923233338936';   /* 0323 3338936 in the form WhatsApp wants */
+  /* The CAFE's own number, out of cafe-menu.js. The meal plan has a
+     different one; nothing on this page should ever use that. The
+     fallbacks are only for the case where someone deletes the phone
+     block from the data file by accident. */
+  var PHONE = CAFE.phone || {};
+  var PHONE_INTL = PHONE.intl || '923343338936';
+  var PHONE_SHOW = PHONE.display || '0334 3338936';
   var EMAIL = 'khwrkco@gmail.com';
+
+  /* Every "call us" on the page is written once, here, from that data.
+     The markup carries the right number too, so it is still correct
+     with JavaScript switched off; this only keeps it in step when the
+     number in cafe-menu.js changes. */
+  (function () {
+    var tels = document.querySelectorAll('[data-cafe-tel]');
+    for (var i = 0; i < tels.length; i++) {
+      tels[i].href = 'tel:+' + PHONE_INTL;
+      if (tels[i].getAttribute('data-cafe-tel') === 'full') {
+        tels[i].textContent = PHONE_SHOW.replace(/ /g, '\u00a0');
+      }
+    }
+    var was = document.querySelectorAll('[data-cafe-wa]');
+    for (var j = 0; j < was.length; j++) was[j].href = 'https://wa.me/' + PHONE_INTL;
+  })();
 
   var list   = document.getElementById('cm-list');
   var nav    = document.getElementById('cm-nav');
@@ -91,9 +113,14 @@
     'ice-tea':'icecup', shakes:'shake', mocktails:'glass', mojitos:'glass'
   };
 
-  /* A dish's photograph, if one has been put in cafe-photos/. The list
-     is written by the builder from whatever is really in that folder, so
-     the page never asks for a picture that is not there. */
+  /* A dish's picture. The builder writes the list from what is really
+     on disk, so the page never asks for a file that is not there.
+
+     Two folders feed it. cafe-photos/ holds our own photographs and
+     always wins. cafe-stock/ holds licensed stand-in pictures, used
+     only for a dish we have not shot yet; those are marked, because a
+     stand-in is a picture of the dish, not of the plate we will bring
+     you, and the page says so rather than pretending otherwise. */
   function slug(t) {
     return t.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-')
             .replace(/^-|-$/g, '');
@@ -101,6 +128,10 @@
   function photoFor(sec, item) {
     if (typeof CAFE_PHOTOS === 'undefined') return null;
     return CAFE_PHOTOS[sec.id + '/' + slug(item.n)] || null;
+  }
+  function isStock(sec, item) {
+    return typeof CAFE_STOCK !== 'undefined' &&
+           !!CAFE_STOCK[sec.id + '/' + slug(item.n)];
   }
 
   function addButton(key, n, l, p) {
@@ -140,10 +171,12 @@
         shot.setAttribute('data-sec', sec.name);
         var pic = photoFor(sec, item);
         if (pic) {
-          shot.className = 'cm-shot has-photo';
+          var stock = isStock(sec, item);
+          shot.className = stock ? 'cm-shot has-photo is-stock' : 'cm-shot has-photo';
           var img = el('img');
-          img.src = 'cafe-photos/' + pic;
-          img.alt = item.n;
+          img.src = pic;
+          img.alt = stock ? item.n + ' \u2014 picture of the dish, not of ours'
+                          : item.n;
           img.loading = 'lazy';
           img.decoding = 'async';
           img.width = 400; img.height = 300;
@@ -426,7 +459,11 @@
          live in --cm-top in the stylesheet, so one change moves both. */
       var top = parseInt(getComputedStyle(document.documentElement)
                   .getPropertyValue('--cm-top'), 10) || 63;
-      var line = top + 62, best = secs[0];
+      /* The line has to sit just BELOW where a jumped-to section comes
+         to rest. CSS parks it at --cm-top + 66 (scroll-margin-top), so
+         at 62 the section landed a few pixels under the line and the
+         strip highlighted the one before it, every time. */
+      var line = top + 72, best = secs[0];
       for (var i = 0; i < secs.length; i++) {
         if (secs[i].getBoundingClientRect().top <= line) best = secs[i]; else break;
       }
