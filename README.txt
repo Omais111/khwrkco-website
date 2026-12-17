@@ -297,6 +297,20 @@ asked "any deals on?" either quotes a real one or says there are none.
 
 PICTURES OF THE FOOD — TWO FOLDERS
 ----------------------------------
+A WORD ON THE STAND-IN PICTURES FIRST. They are not chosen by a
+machine on its own. Every one was looked at by eye before it went on
+the page, and most of what came back was thrown away. A few of the
+ones rejected, so you know what the sorting is protecting you from: a
+photograph of a live chicken offered for Buffalo Wings, a parade float
+carrying a giant plastic steak offered for Mexican Steak, stacks of
+raw dry lasagne sheets for the lasagne, a pizza for the Crispy
+Jalapeno Burger, and a plate of fries with a cappuccino beside it.
+
+A picture goes on the menu only if it is plainly that dish, cooked and
+plated, and something you would be happy to serve. Everything else
+gets the drawn tile, which tells no lies. That is why the count climbs
+slowly: it is not the fetching that is slow, it is the judging.
+
     cafe-photos/   OUR OWN photographs. These always win.
     cafe-stock/    licensed stand-in pictures, with credits.
 

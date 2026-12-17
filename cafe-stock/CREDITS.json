@@ -1,0 +1,86 @@
+{
+ "appetizers/bbq-wings": {
+  "author": "Judgefloro",
+  "file": "cafe-stock/appetizers/bbq-wings.webp",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:9814Chicken_of_the_Philippines_18.jpg",
+  "title": "9814Chicken of the Philippines 18.jpg"
+ },
+ "appetizers/finger-fish": {
+  "author": "Andy Li",
+  "file": "cafe-stock/appetizers/finger-fish.webp",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Fish_Fingers_-_RYBKA_2024-01-25.jpg",
+  "title": "Fish Fingers - RYBKA 2024-01-25.jpg"
+ },
+ "appetizers/fish-and-chips": {
+  "author": "RegionVisitor90",
+  "file": "cafe-stock/appetizers/fish-and-chips.webp",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Peninsula_Hotel_Motel,_Taperoo_20260113-122106.jpg",
+  "title": "Peninsula Hotel Motel, Taperoo 20260113-122106.jpg"
+ },
+ "burgers-beef/smoked": {
+  "author": "Amebrahtu1997",
+  "file": "cafe-stock/burgers-beef/smoked.webp",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:A_Homemade_Cheeseburger.jpg",
+  "title": "A Homemade Cheeseburger.jpg"
+ },
+ "fries/loaded-fries": {
+  "author": "T.Tseng",
+  "file": "cafe-stock/fries/loaded-fries.webp",
+  "licence": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Chili_cheese_fries_(25145052653).jpg",
+  "title": "Chili cheese fries (25145052653).jpg"
+ },
+ "grilled-rice/teriyaki": {
+  "author": "GALAXY 2018 A7",
+  "file": "cafe-stock/grilled-rice/teriyaki.webp",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Pork_teriyaki_meal.jpg",
+  "title": "Pork teriyaki meal.jpg"
+ },
+ "pasta/jalapeno": {
+  "author": "Valereee",
+  "file": "cafe-stock/pasta/jalapeno.webp",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Green_spaghetti_or_espaghetti_verde_or_espagueti_verde.jpg",
+  "title": "Green spaghetti or espaghetti verde or espagueti verde.jpg"
+ },
+ "pasta/penne-arrabiata": {
+  "author": "Horacio Cambeiro",
+  "file": "cafe-stock/pasta/penne-arrabiata.webp",
+  "licence": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Penne_rigate_con_salsa_de_carne_en_proceso_de_cocci%C3%B3n_en_olla_dom%C3%A9stica.jpg",
+  "title": "Penne rigate con salsa de carne en proceso de cocci\u00f3n en olla dom\u00e9stica.jpg"
+ },
+ "pizza/thin-crust": {
+  "author": "Missvain",
+  "file": "cafe-stock/pizza/thin-crust.webp",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:L%27Oro_di_Napoli_-_January_2025_-_Sarah_Stierch_18.jpg",
+  "title": "L'Oro di Napoli - January 2025 - Sarah Stierch 18.jpg"
+ },
+ "sandwiches/sicilian": {
+  "author": "Packer1028",
+  "file": "cafe-stock/sandwiches/sicilian.webp",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Bodo%27s_Bagels_order,_partially_eaten.jpg",
+  "title": "Bodo's Bagels order, partially eaten.jpg"
+ },
+ "soups/soup-of-the-day": {
+  "author": "Valereee",
+  "file": "cafe-stock/soups/soup-of-the-day.webp",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Acorda.jpg",
+  "title": "Acorda.jpg"
+ },
+ "twisters/crunch-wrap": {
+  "author": "samuelfernandezrivera",
+  "file": "cafe-stock/twisters/crunch-wrap.webp",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Burrito.JPG",
+  "title": "Burrito.JPG"
+ }
+}

@@ -888,15 +888,23 @@ SHOT_ORDER.forEach(secId => {
   if (!sec) return;
   for (const item of sec.items) {
     const key = secId + '/' + slugify(item.n);
-    if (photos[key]) { shots.push({ key, src: photos[key], name: item.n, sec: sec.name }); break; }
+    if (photos[key]) { shots.push({ key, src: photos[key], name: item.n, sec: sec.name, stock: !!stock[key] }); break; }
   }
 });
 const esc = (t) => String(t || '').replace(/&/g, '&amp;').replace(/</g, '&lt;')
                     .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+/* If any picture in the strip is a licensed stand-in rather than our
+   own food, the strip has to say so. Six appetising photographs under
+   our own name, unlabelled, is a claim we cannot back. The cafe menu
+   marks each card; this is the home page's version of that. */
+const shotsAreStock = shots.some(sh => sh.stock);
+const shotNote = shotsAreStock
+  ? '\n    <p class="cafe-shots-note">Pictures of the kind of thing we cook, not of our own plates &mdash; our photographs are being taken now. <a href="/cafe">Every one is credited on the menu page</a>.</p>'
+  : '';
 const shotBlock = shots.length >= 3 ? `<!-- CAFESHOTS:START -->
     <ul class="cafe-shots" aria-label="A few things off the cafe card">
 ${shots.map(sh => `      <li><img src="${esc(sh.src)}" alt="${esc(sh.name)}" width="360" height="240" loading="lazy" decoding="async"><span class="cap">${esc(sh.name)}</span></li>`).join('\n')}
-    </ul>
+    </ul>${shotNote}
     <!-- CAFESHOTS:END -->` : '<!-- CAFESHOTS:START -->\n    <!-- CAFESHOTS:END -->';
 if (page.includes('<!-- CAFESHOTS:START -->')) {
   page = page.replace(/<!-- CAFESHOTS:START -->[\s\S]*?<!-- CAFESHOTS:END -->/, shotBlock);
