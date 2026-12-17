@@ -73,9 +73,11 @@ header{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--paper
 .bar{display:flex;align-items:center;gap:16px;padding:11px 0;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-size:1.3rem}
 .brand img{width:42px;height:30px;flex:none}
-nav{display:flex;gap:18px;margin-left:auto;flex-wrap:wrap}
-nav a{text-decoration:none;color:var(--muted);font-size:.95rem;font-weight:500}
-nav a:hover{color:var(--ink)}
+/* Scoped to the header: a bare "nav" would also catch the cafe page's
+   jump strip, which is a nav too. */
+header nav{display:flex;gap:18px;margin-left:auto;flex-wrap:wrap}
+header nav a{text-decoration:none;color:var(--muted);font-size:.95rem;font-weight:500}
+header nav a:hover{color:var(--ink)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 20px;border-radius:4px;text-decoration:none;font-weight:700;font-size:.9rem;letter-spacing:.04em;text-transform:uppercase;border:1px solid transparent;cursor:pointer;font-family:inherit}
 .btn-primary{background:var(--brand);color:#fff}
 .btn-primary:hover{background:var(--brand-deep)}
@@ -374,8 +376,9 @@ header[data-nav="open"] .nav-toggle span:nth-child(3){transform:translateY(-7px)
   .brand img{width:34px;height:24px}
   .nav-toggle{display:flex}
 
-  /* --- the menu drops down under the header ----------------------- */
-  nav{
+  /* --- the menu drops down under the header -----------------------
+     "header nav", not "nav": the cafe page has a nav of its own. */
+  header nav{
     position:absolute;left:0;right:0;top:100%;margin:0;padding:4px 20px 10px;
     display:none;flex-direction:column;flex-wrap:nowrap;align-items:stretch;
     gap:0;background:var(--surface);
@@ -383,9 +386,9 @@ header[data-nav="open"] .nav-toggle span:nth-child(3){transform:translateY(-7px)
     max-height:calc(100dvh - 70px);overflow-y:auto
   }
   header[data-nav="open"] nav{display:flex}
-  nav a{display:block;padding:14px 2px;font-size:1.05rem;color:var(--ink);
+  header nav a{display:block;padding:14px 2px;font-size:1.05rem;color:var(--ink);
     border-bottom:1px solid var(--line)}
-  nav a:last-child{border-bottom:0}
+  header nav a:last-child{border-bottom:0}
 }
 
 @media (max-width:760px){
@@ -501,7 +504,7 @@ header[data-nav="open"] .nav-toggle span:nth-child(3){transform:translateY(-7px)
 @media (max-width:560px){
   .nav-cta{display:inline-flex;margin:12px 0 4px;border-bottom:0;width:100%;
     padding:14px 18px;color:#fff;font-size:.95rem}
-  nav a.nav-cta:last-child{border-bottom:0}
+  header nav a.nav-cta:last-child{border-bottom:0}
 }
 
 /* --- the open menu must not fight the floating buttons -------------- */
@@ -520,7 +523,7 @@ header[data-nav="open"] .nav-toggle span:nth-child(3){transform:translateY(-7px)
 
 /* --- the whole menu fits above the bottom bar on short phones ------- */
 @media (max-width:560px){
-  nav a{padding:12px 2px;font-size:1rem}
+  header nav a{padding:12px 2px;font-size:1rem}
   header[data-nav="open"] nav{
     padding-bottom:14px;
     max-height:calc(100dvh - 63px - 76px - env(safe-area-inset-bottom))
@@ -1060,6 +1063,10 @@ html.offerpop-open,html.offerpop-open body{overflow:hidden}
    area a thumb can hit without changing the line box, so the paragraph is
    laid out exactly as it was before. */
 .steps p a,#faq details p a,.sec-intro a,.page p a,.reel-foot a{padding:9px 0;margin:-9px 0}
+/* The crumb sets 0.9rem, so it needs a shade more to clear 44px. */
+/* The crumb line is 0.9rem with a tight leading, so padding alone left
+   it at 41px. A minimum height is the reliable way to clear 44. */
+.crumb a,.fallback-note a{display:inline-flex;align-items:center;min-height:44px;margin:-10px 0}
 
 /* ======================================================================
    THE CAMPUSES (#who)
@@ -1177,3 +1184,219 @@ html.offerpop-open,html.offerpop-open body{overflow:hidden}
 @media (prefers-reduced-motion:reduce){
   .js-reveal [data-reveal] .stagger{opacity:1;transform:none;transition:none}
 }
+
+/* ======================================================================
+   THE CAFE MENU PAGE  (/cafe)
+   ======================================================================
+   Every class here starts "cm-", for cafe menu. That prefix is not
+   decoration: twice already a short class name on a new page has
+   collided with one the home page was using (.steps, then .offer) and
+   quietly wrecked the layout. Nothing else on the site uses "cm-".
+   ====================================================================== */
+
+/* The inline .page rules cap prose at 68ch, which is right for a
+   paragraph and wrong for a menu row that must span the column. */
+.cafe-page .cm-items li,.cafe-page .cm-facts dd{max-width:none}
+.cafe-page h1{margin-bottom:0}
+
+.cm-hours{margin:18px 0 0;padding:12px 14px;border-radius:var(--radius);
+  border:1px solid var(--line);font-size:.96rem;line-height:1.45}
+.cm-hours.open{background:var(--veg-soft);border-color:color-mix(in srgb,var(--veg) 35%,transparent);color:var(--ink)}
+.cm-hours.shut{background:var(--brand-soft);border-color:color-mix(in srgb,var(--brand) 30%,transparent);color:var(--ink)}
+.cm-hours b{color:var(--ink)}
+
+.cafe-page .cm-facts{margin:22px 0 0;display:grid;grid-template-columns:auto 1fr;
+  gap:9px 20px;max-width:640px;font-size:.95rem}
+.cm-facts dt{font-weight:600;color:var(--ink)}
+.cm-facts dd{margin:0;color:var(--muted)}
+@media (max-width:520px){
+  .cafe-page .cm-facts{grid-template-columns:1fr;gap:2px 0}
+  .cm-facts dd{margin:0 0 10px}
+}
+
+/* ---- the jump strip ------------------------------------------------
+   Twenty-one sections. On a phone that is a very long scroll, so this
+   rides under the header and scrolls sideways; the chip for the section
+   you are reading is pulled into view by cafe.js. */
+/* top: the header's exact height, measured — 63px on phones and small
+   tablets, 72px from 900px up, where the bar grows. A guess leaves
+   either a stripe of page showing through between the two or the top of
+   the strip tucked under the header. --cm-top is reused below by
+   scroll-margin and by the script's "which section am I on" line. */
+:root{--cm-top:63px}
+@media (min-width:900px){:root{--cm-top:72px}}
+.cm-nav{position:sticky;top:var(--cm-top);z-index:30;margin:30px 0 0;
+  background:color-mix(in srgb,var(--paper) 94%,transparent);backdrop-filter:blur(8px);
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  display:flex;gap:6px;overflow-x:auto;padding:9px 20px;
+  scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.cm-nav::-webkit-scrollbar{display:none}
+/* min-height 44px: a chip is the main way through 21 sections on a
+   phone, and at 39px it was under the size a thumb reliably hits. */
+.cm-nav a{flex:none;text-decoration:none;color:var(--muted);font-weight:600;
+  font-size:.88rem;padding:0 14px;min-height:44px;display:inline-flex;align-items:center;
+  border-radius:999px;border:1px solid transparent;
+  white-space:nowrap;transition:background .15s ease,color .15s ease}
+.cm-nav a:hover{color:var(--ink);background:var(--surface)}
+.cm-nav a.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+
+/* ---- a section ----------------------------------------------------- */
+.cm-sec{padding-top:34px;scroll-margin-top:calc(var(--cm-top) + 66px)}
+.cafe-page .cm-sec h2{margin:0;font-family:var(--font-display);text-transform:uppercase;
+  letter-spacing:.02em;font-size:1.6rem;color:var(--ink);
+  border-bottom:2px solid var(--brand);display:inline-block;padding-bottom:3px}
+.cm-note{margin:8px 0 0;color:var(--muted);font-size:.9rem}
+
+.cm-items{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-direction:column}
+/* scroll-margin-top keeps a row clear of the header plus the sticky jump
+   strip when anything scrolls it into view — a deep link, a keyboard tab,
+   or the browser bringing a tapped control into sight. Without it the row
+   lands underneath the strip and the + cannot be hit. */
+.cm-row{display:flex;align-items:center;gap:12px;padding:11px 2px;
+  border-bottom:1px solid var(--line);min-height:44px;
+  scroll-margin-top:calc(var(--cm-top) + 70px)}
+.cm-var{scroll-margin-top:calc(var(--cm-top) + 70px)}
+.cm-row:last-child{border-bottom:0}
+.cm-row.cm-on{background:color-mix(in srgb,var(--brand-soft) 70%,transparent);
+  border-radius:var(--radius);padding-left:10px;padding-right:10px;border-bottom-color:transparent}
+.cm-name{flex:1 1 auto;font-weight:500;color:var(--ink);line-height:1.35}
+.cm-price{flex:none;color:var(--muted);font-variant-numeric:tabular-nums;font-weight:600;
+  font-size:.95rem}
+.cm-price::before{content:"PKR\00a0"; font-size:.78em;font-weight:500;opacity:.75}
+
+/* ---- the add button and the stepper -------------------------------- */
+.cm-buy{flex:none;display:inline-flex;align-items:center;gap:2px}
+.cm-add,.cm-step{appearance:none;-webkit-appearance:none;cursor:pointer;
+  width:44px;height:44px;border-radius:999px;border:1.5px solid var(--line);
+  background:var(--surface);color:var(--brand);font-size:1.35rem;line-height:1;
+  font-weight:600;display:inline-flex;align-items:center;justify-content:center;
+  transition:background .14s ease,border-color .14s ease,transform .1s ease}
+.cm-add:hover,.cm-step:hover{border-color:var(--brand);background:var(--brand-soft)}
+.cm-add:active,.cm-step:active{transform:scale(.92)}
+.cm-add{border-color:color-mix(in srgb,var(--brand) 40%,var(--line))}
+.cm-qty{min-width:26px;text-align:center;font-weight:700;color:var(--ink);
+  font-variant-numeric:tabular-nums}
+
+/* ---- an item that comes in sizes or kinds --------------------------- */
+.cm-row-v{flex-direction:column;align-items:stretch;gap:0;padding-bottom:6px}
+.cm-row-v .cm-name{font-weight:600;padding-bottom:2px}
+.cm-vars{display:flex;flex-direction:column}
+.cm-var{display:flex;align-items:center;gap:12px;padding:5px 0 5px 14px;
+  border-left:2px solid var(--line);margin-left:2px}
+.cm-vl{flex:1 1 auto;color:var(--muted);font-size:.95rem}
+
+/* ---- the basket bar ------------------------------------------------- */
+.cm-bar{position:fixed;left:0;right:0;bottom:0;z-index:45;
+  background:var(--band);color:var(--band-ink);
+  border-top:1px solid var(--band-line);
+  padding-bottom:env(safe-area-inset-bottom);
+  box-shadow:0 -8px 28px rgba(0,0,0,.22)}
+.cm-bar[hidden]{display:none}
+.cm-bar .wrap{display:flex;align-items:center;gap:14px;padding-top:11px;padding-bottom:11px}
+.cm-bar-sum{flex:1 1 auto;display:flex;flex-direction:column;line-height:1.25;min-width:0}
+.cm-bar-sum b{font-size:.84rem;font-weight:600;color:var(--band-muted);
+  text-transform:uppercase;letter-spacing:.06em}
+#cm-bar-t{font-family:var(--font-display);font-size:1.5rem;font-weight:700}
+.cm-bar .btn{flex:none}
+/* Keeps the bar off the last dish on the card. */
+body.cm-has-bar .cafe-page{padding-bottom:120px}
+
+/* ---- the order sheet ------------------------------------------------ */
+html.cm-open,html.cm-open body{overflow:hidden}
+.cm-sheet{position:fixed;inset:0;z-index:60;display:flex;align-items:flex-end;justify-content:center}
+.cm-sheet[hidden]{display:none}
+.cm-backdrop{position:absolute;inset:0;background:rgba(14,10,11,.62);
+  animation:cmFade .22s ease}
+.cm-panel{position:relative;width:100%;max-width:540px;max-height:92vh;overflow-y:auto;
+  -webkit-overflow-scrolling:touch;background:var(--surface);color:var(--ink);
+  border-radius:16px 16px 0 0;padding:22px 20px calc(26px + env(safe-area-inset-bottom));
+  box-shadow:0 -10px 50px rgba(0,0,0,.3);animation:cmUp .26s cubic-bezier(.2,.8,.25,1)}
+@keyframes cmFade{from{opacity:0}to{opacity:1}}
+@keyframes cmUp{from{transform:translateY(22px);opacity:.4}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){
+  .cm-backdrop,.cm-panel{animation:none}
+}
+@media (min-width:640px){
+  .cm-sheet{align-items:center}
+  .cm-panel{border-radius:14px;max-height:88vh}
+}
+.cm-panel h2{margin:0 44px 0 0;font-family:var(--font-display);text-transform:uppercase;
+  font-size:1.8rem;color:var(--ink)}
+.cm-close{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:999px;
+  border:1px solid var(--line);background:var(--surface);color:var(--muted);
+  font-size:1.6rem;line-height:1;cursor:pointer}
+.cm-close:hover{color:var(--ink);border-color:var(--brand)}
+
+.cm-lines{list-style:none;margin:16px 0 0;padding:0}
+.cm-lines li{display:flex;align-items:center;gap:10px;padding:9px 0;
+  border-bottom:1px solid var(--line)}
+.cm-sl-name{flex:1 1 auto;font-weight:500;line-height:1.35}
+.cm-sl-sum{flex:none;color:var(--muted);font-variant-numeric:tabular-nums;font-size:.92rem}
+
+.cm-sum{margin:16px 0 0;display:grid;grid-template-columns:1fr auto;gap:7px 16px;
+  padding:12px 14px;background:var(--paper);border-radius:var(--radius);border:1px solid var(--line)}
+.cafe-page .cm-sum{max-width:none}
+.cm-sum dt{font-weight:600}
+.cm-sum dd{margin:0;text-align:right;font-variant-numeric:tabular-nums;color:var(--muted)}
+
+.cm-area{margin:18px 0 0;border:0;padding:0}
+.cm-area legend{font-weight:600;padding:0;margin-bottom:8px}
+.cm-area label{display:flex;align-items:center;gap:9px;min-height:44px;cursor:pointer;
+  font-size:.96rem}
+.cm-tag{margin-left:auto;font-size:.85rem;font-weight:700;color:var(--brand);
+  background:var(--brand-soft);padding:3px 9px;border-radius:999px;white-space:nowrap}
+
+.cm-opt{font-weight:400;color:var(--muted);font-size:.85rem}
+.cm-warn{margin:14px 0 0;padding:11px 13px;border-radius:var(--radius);
+  background:var(--brand-soft);border:1px solid var(--brand);color:var(--brand-deep);
+  font-size:.94rem;font-weight:500}
+.cm-warn[hidden]{display:none}
+.cm-send{width:100%;margin-top:18px;min-height:52px;font-size:1.05rem}
+.cm-smallprint{margin:12px 0 0;font-size:.85rem;color:var(--muted);line-height:1.5}
+
+.cm-done{text-align:center;padding:10px 0 0}
+.cm-done[hidden]{display:none}
+.cm-tick{margin:6px 0 0;font-size:2.6rem;line-height:1;color:var(--veg)}
+.cm-done h3{margin:8px 0 0;font-family:var(--font-display);text-transform:uppercase;font-size:1.5rem}
+.cm-done p{margin:10px 0 0}
+.cm-done .btn{min-height:52px;display:inline-flex;align-items:center;justify-content:center;
+  padding-left:26px;padding-right:26px}
+.cm-alt{font-size:.9rem;color:var(--muted)}
+.cm-alt a,.linkish{color:var(--brand);font-weight:600}
+.linkish{background:none;border:0;padding:9px 0;margin:-9px 0;font:inherit;cursor:pointer;
+  text-decoration:underline}
+
+.cm-nojs{margin:24px 0 0;padding:14px;border:1px solid var(--brand);border-radius:var(--radius);
+  background:var(--brand-soft)}
+.cm-foot{margin-top:34px;font-size:.88rem;border-top:1px solid var(--line);padding-top:16px}
+
+/* ---- the plan-or-cafe fork on /order --------------------------------
+   Checked first: nothing else on the site uses a "pick" class. */
+.pick[hidden]{display:none}
+.pick-grid{margin:22px 0 0;display:grid;gap:14px}
+@media (min-width:760px){.pick-grid{grid-template-columns:1fr 1fr}}
+.pick-card{display:flex;flex-direction:column;gap:5px;text-align:left;
+  padding:22px 20px;border:1.5px solid var(--line);border-radius:var(--radius);
+  background:var(--surface);color:var(--ink);text-decoration:none;cursor:pointer;
+  font:inherit;width:100%;transition:border-color .16s ease,transform .16s ease,box-shadow .16s ease}
+.pick-card:hover{border-color:var(--brand);transform:translateY(-2px);
+  box-shadow:0 14px 34px rgba(0,0,0,.09)}
+.pick-card:active{transform:none}
+.pick-kicker{font-size:.85rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--brand)}
+.pick-card b{font-family:var(--font-display);text-transform:uppercase;font-size:1.65rem;
+  line-height:1.05;font-weight:700}
+.pick-sub{color:var(--muted);font-size:.95rem;line-height:1.5}
+.pick-go{margin-top:8px;font-weight:700;color:var(--brand);font-size:.95rem}
+@media (prefers-reduced-motion:reduce){.pick-card:hover{transform:none}}
+
+/* ---- the cafe card on the home page --------------------------------- */
+.cafe-teaser{margin:22px 0 0;padding:24px 22px;border:1px solid var(--line);
+  border-radius:var(--radius);background:var(--surface)}
+.cafe-tags{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.cafe-tags li{font-family:var(--font-display);text-transform:uppercase;letter-spacing:.03em;
+  font-size:1.02rem;font-weight:700;color:var(--brand);background:var(--brand-soft);
+  padding:5px 13px;border-radius:999px}
+.cafe-checks{margin-top:20px}
+.cafe-cta{margin:22px 0 0}
+.cafe-cta .btn{min-height:52px;display:inline-flex;align-items:center;padding:0 28px}

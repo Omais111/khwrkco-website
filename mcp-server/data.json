@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-16",
+  "generated": "2026-12-17",
   "business": {
     "name": "Khurak Co",
     "description": "Daily lunch and dinner meal plans delivered in Nowshera Cantt, Khyber Pakhtunkhwa, Pakistan, mainly to students of the four campuses in Nowshera, and to hostelites, working people, new mothers, families and companies. No minimum number of people.",
@@ -225,6 +225,859 @@
       "portion": "65 g chicken, 100 g fries"
     }
   ],
+  "cafe": {
+    "name": "Leaguer Cafe",
+    "note": "The cafe card from the same kitchen. Ordered item by item, with no minimum and no plan. Separate from the monthly meal plan above.",
+    "url": "https://khurak.co/cafe",
+    "markdown": "https://khurak.co/cafe.md",
+    "hours": {
+      "opens": "11:00",
+      "closes": "23:00",
+      "days": "every day",
+      "timezone": "Asia/Karachi"
+    },
+    "minimumOrder": null,
+    "payment": "Cash to the rider on delivery",
+    "delivery": {
+      "free": "Nowshera Cantt",
+      "elsewhere": {
+        "town": "Nowshera",
+        "min": 50,
+        "max": 150,
+        "currency": "PKR",
+        "note": "The exact charge depends on the area and is confirmed by phone before cooking."
+      }
+    },
+    "currency": "PKR",
+    "priceRange": {
+      "min": 80,
+      "max": 2250
+    },
+    "counts": {
+      "sections": 21,
+      "items": 117,
+      "pricePoints": 145
+    },
+    "sections": [
+      {
+        "id": "soups",
+        "name": "Soups",
+        "note": null,
+        "items": [
+          {
+            "name": "Fish Cracker",
+            "price": 140
+          },
+          {
+            "name": "Chicken Soup",
+            "price": 220
+          },
+          {
+            "name": "Hot & Sour",
+            "price": 250
+          },
+          {
+            "name": "Thai Clear",
+            "price": 250
+          },
+          {
+            "name": "Cream of Mushroom",
+            "price": 350
+          },
+          {
+            "name": "Soup of the Day",
+            "price": 360
+          }
+        ]
+      },
+      {
+        "id": "appetizers",
+        "name": "Appetizers",
+        "note": null,
+        "items": [
+          {
+            "name": "Nachos",
+            "price": 550
+          },
+          {
+            "name": "Chicken Bites",
+            "price": 490
+          },
+          {
+            "name": "Crispy Wings",
+            "price": 550
+          },
+          {
+            "name": "Buffalo Wings",
+            "price": 550
+          },
+          {
+            "name": "BBQ Wings",
+            "price": 600
+          },
+          {
+            "name": "Honey Chilli Wings",
+            "price": 650
+          },
+          {
+            "name": "Finger Fish",
+            "price": 650
+          },
+          {
+            "name": "Fish & Chips",
+            "price": 800
+          }
+        ]
+      },
+      {
+        "id": "fries",
+        "name": "Fries",
+        "note": null,
+        "items": [
+          {
+            "name": "Pizza Fries",
+            "price": 580
+          },
+          {
+            "name": "Loaded Fries",
+            "price": 480
+          },
+          {
+            "name": "Garlic Mayo",
+            "price": 400
+          },
+          {
+            "name": "Masala",
+            "price": 370
+          },
+          {
+            "name": "Plain",
+            "price": 330
+          }
+        ]
+      },
+      {
+        "id": "sandwiches",
+        "name": "Sandwiches",
+        "note": null,
+        "items": [
+          {
+            "name": "Sicilian",
+            "price": 850
+          },
+          {
+            "name": "Club",
+            "price": 760
+          },
+          {
+            "name": "Grill Chicken",
+            "price": 550
+          },
+          {
+            "name": "Chef's Special",
+            "price": 750
+          },
+          {
+            "name": "Crunch Panini",
+            "price": 600
+          },
+          {
+            "name": "Special Panini",
+            "price": 650
+          },
+          {
+            "name": "Beef Panini",
+            "price": 700
+          }
+        ]
+      },
+      {
+        "id": "burgers-chicken",
+        "name": "Burgers — Chicken",
+        "note": null,
+        "items": [
+          {
+            "name": "Two Cheese Melt",
+            "price": 800
+          },
+          {
+            "name": "Crispy Jalapeno",
+            "price": 780
+          },
+          {
+            "name": "Cheesy Stun",
+            "price": 780
+          },
+          {
+            "name": "Tower",
+            "price": 850
+          },
+          {
+            "name": "Grill Chicken",
+            "price": 700
+          },
+          {
+            "name": "Golden Star",
+            "price": 700
+          },
+          {
+            "name": "Chef's Special",
+            "price": 900
+          }
+        ]
+      },
+      {
+        "id": "burgers-beef",
+        "name": "Burgers — Beef",
+        "note": null,
+        "items": [
+          {
+            "name": "Apache",
+            "price": 850
+          },
+          {
+            "name": "Smoked",
+            "price": 920
+          },
+          {
+            "name": "Smash",
+            "price": 800
+          }
+        ]
+      },
+      {
+        "id": "pasta",
+        "name": "Pasta",
+        "note": null,
+        "items": [
+          {
+            "name": "Alfredo",
+            "price": 830
+          },
+          {
+            "name": "Oven Baked",
+            "price": 920
+          },
+          {
+            "name": "Jalapeno",
+            "price": 850
+          },
+          {
+            "name": "Rigatoni",
+            "price": 760
+          },
+          {
+            "name": "Penne Arrabiata",
+            "price": 830
+          },
+          {
+            "name": "Chicken Mushroom Lasagna",
+            "price": 950
+          }
+        ]
+      },
+      {
+        "id": "steaks",
+        "name": "Steaks",
+        "note": "Choose chicken or beef.",
+        "items": [
+          {
+            "name": "Rocket",
+            "options": [
+              {
+                "option": "Chicken",
+                "price": 1650
+              },
+              {
+                "option": "Beef",
+                "price": 2000
+              }
+            ]
+          },
+          {
+            "name": "BBQ",
+            "options": [
+              {
+                "option": "Chicken",
+                "price": 1550
+              },
+              {
+                "option": "Beef",
+                "price": 1800
+              }
+            ]
+          },
+          {
+            "name": "Mexican",
+            "options": [
+              {
+                "option": "Chicken",
+                "price": 1650
+              },
+              {
+                "option": "Beef",
+                "price": 1800
+              }
+            ]
+          },
+          {
+            "name": "Twin Grill",
+            "options": [
+              {
+                "option": "Chicken",
+                "price": 1700
+              },
+              {
+                "option": "Beef",
+                "price": 1900
+              }
+            ]
+          },
+          {
+            "name": "Mushroom",
+            "options": [
+              {
+                "option": "Chicken",
+                "price": 1750
+              },
+              {
+                "option": "Beef",
+                "price": 1800
+              }
+            ]
+          },
+          {
+            "name": "Pepper",
+            "options": [
+              {
+                "option": "Chicken",
+                "price": 1600
+              },
+              {
+                "option": "Beef",
+                "price": 1800
+              }
+            ]
+          },
+          {
+            "name": "Rosemary",
+            "options": [
+              {
+                "option": "Beef",
+                "price": 2250
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "grilled-rice",
+        "name": "Grilled chicken with rice",
+        "note": null,
+        "items": [
+          {
+            "name": "Chicken Cheese Volvo",
+            "price": 1020
+          },
+          {
+            "name": "Teriyaki",
+            "price": 1190
+          },
+          {
+            "name": "Creamy Chicken Tarragon",
+            "price": 1190
+          },
+          {
+            "name": "Moroccan",
+            "price": 1190
+          },
+          {
+            "name": "Parmigiana with Spaghetti",
+            "price": 1250
+          }
+        ]
+      },
+      {
+        "id": "twisters",
+        "name": "Twisters",
+        "note": null,
+        "items": [
+          {
+            "name": "Crunch Wrap",
+            "price": 600
+          },
+          {
+            "name": "Spicy Wrap",
+            "price": 550
+          },
+          {
+            "name": "BBQ Wrap",
+            "price": 600
+          },
+          {
+            "name": "Chef's Special Roll",
+            "price": 650
+          }
+        ]
+      },
+      {
+        "id": "fish",
+        "name": "Special fish",
+        "note": null,
+        "items": [
+          {
+            "name": "Crispy Fried Fish with Pasta",
+            "price": 1200
+          }
+        ]
+      },
+      {
+        "id": "pizza",
+        "name": "Pizza",
+        "note": "Small, medium or large.",
+        "items": [
+          {
+            "name": "Thin Crust",
+            "options": [
+              {
+                "option": "Small",
+                "price": 700
+              },
+              {
+                "option": "Medium",
+                "price": 1200
+              },
+              {
+                "option": "Large",
+                "price": 1850
+              }
+            ]
+          },
+          {
+            "name": "Chicken Tikka",
+            "options": [
+              {
+                "option": "Small",
+                "price": 700
+              },
+              {
+                "option": "Medium",
+                "price": 1200
+              },
+              {
+                "option": "Large",
+                "price": 1850
+              }
+            ]
+          },
+          {
+            "name": "Chicken BBQ",
+            "options": [
+              {
+                "option": "Small",
+                "price": 700
+              },
+              {
+                "option": "Medium",
+                "price": 1200
+              },
+              {
+                "option": "Large",
+                "price": 1850
+              }
+            ]
+          },
+          {
+            "name": "Chicken Tandoori",
+            "options": [
+              {
+                "option": "Small",
+                "price": 700
+              },
+              {
+                "option": "Medium",
+                "price": 1200
+              },
+              {
+                "option": "Large",
+                "price": 1850
+              }
+            ]
+          },
+          {
+            "name": "Chicken Fajita",
+            "options": [
+              {
+                "option": "Small",
+                "price": 700
+              },
+              {
+                "option": "Medium",
+                "price": 1200
+              },
+              {
+                "option": "Large",
+                "price": 1850
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "signature-pizza",
+        "name": "Signature pizza",
+        "note": "Medium or large.",
+        "items": [
+          {
+            "name": "Deep Dish",
+            "options": [
+              {
+                "option": "Medium",
+                "price": 1400
+              },
+              {
+                "option": "Large",
+                "price": 2000
+              }
+            ]
+          },
+          {
+            "name": "Crown Crust",
+            "options": [
+              {
+                "option": "Medium",
+                "price": 1400
+              },
+              {
+                "option": "Large",
+                "price": 2000
+              }
+            ]
+          },
+          {
+            "name": "Calzone",
+            "options": [
+              {
+                "option": "Medium",
+                "price": 1400
+              },
+              {
+                "option": "Large",
+                "price": 2000
+              }
+            ]
+          },
+          {
+            "name": "Creamy Melt",
+            "options": [
+              {
+                "option": "Medium",
+                "price": 1400
+              },
+              {
+                "option": "Large",
+                "price": 2000
+              }
+            ]
+          },
+          {
+            "name": "Chef's Special",
+            "options": [
+              {
+                "option": "Medium",
+                "price": 1400
+              },
+              {
+                "option": "Large",
+                "price": 2000
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "chinese",
+        "name": "Chinese",
+        "note": null,
+        "items": [
+          {
+            "name": "Chicken Shashlick with Rice",
+            "price": 700
+          },
+          {
+            "name": "Chicken Manchurian",
+            "price": 650
+          },
+          {
+            "name": "Spicy Panako",
+            "price": 750
+          },
+          {
+            "name": "Cashew Nut Chicken",
+            "price": 800
+          },
+          {
+            "name": "Stroganoff",
+            "price": 800
+          },
+          {
+            "name": "Chicken Fried Rice",
+            "price": 500
+          },
+          {
+            "name": "Chicken Chilli Dry",
+            "price": 800
+          },
+          {
+            "name": "Beef Chilli Dry",
+            "price": 900
+          },
+          {
+            "name": "Special Chowmein",
+            "price": 650
+          }
+        ]
+      },
+      {
+        "id": "hot-drinks",
+        "name": "Hot beverages",
+        "note": null,
+        "items": [
+          {
+            "name": "Affogato",
+            "price": 500
+          },
+          {
+            "name": "Cappuccino",
+            "price": 550
+          },
+          {
+            "name": "Cafe Latte",
+            "price": 550
+          },
+          {
+            "name": "Cafe Mocha",
+            "price": 600
+          },
+          {
+            "name": "Espresso",
+            "price": 250
+          },
+          {
+            "name": "Flat White",
+            "price": 500
+          },
+          {
+            "name": "Macchiato",
+            "price": 550
+          },
+          {
+            "name": "Hot Chocolate",
+            "price": 650
+          },
+          {
+            "name": "Flavored Coffee",
+            "price": 600
+          }
+        ]
+      },
+      {
+        "id": "cold-coffee",
+        "name": "Cold coffee",
+        "note": null,
+        "items": [
+          {
+            "name": "Flavored Coffee",
+            "price": 700
+          },
+          {
+            "name": "Ice Latte",
+            "price": 800
+          },
+          {
+            "name": "Ice Americano",
+            "price": 500
+          }
+        ]
+      },
+      {
+        "id": "tea",
+        "name": "Tea",
+        "note": null,
+        "items": [
+          {
+            "name": "Cardamom",
+            "price": 150
+          },
+          {
+            "name": "Green",
+            "price": 80
+          },
+          {
+            "name": "Milk",
+            "price": 100
+          }
+        ]
+      },
+      {
+        "id": "ice-tea",
+        "name": "Ice tea",
+        "note": null,
+        "items": [
+          {
+            "name": "Lemon",
+            "price": 500
+          },
+          {
+            "name": "Passion Fruit",
+            "price": 600
+          },
+          {
+            "name": "Peach",
+            "price": 600
+          }
+        ]
+      },
+      {
+        "id": "shakes",
+        "name": "Shakes",
+        "note": null,
+        "items": [
+          {
+            "name": "Chocolate",
+            "price": 500
+          },
+          {
+            "name": "Strawberry",
+            "price": 400
+          },
+          {
+            "name": "Vanilla",
+            "price": 500
+          },
+          {
+            "name": "Kitkat",
+            "price": 500
+          },
+          {
+            "name": "Nutella",
+            "price": 500
+          },
+          {
+            "name": "Oreo",
+            "price": 500
+          },
+          {
+            "name": "Mint Oreo",
+            "price": 550
+          },
+          {
+            "name": "Lotus",
+            "price": 650
+          },
+          {
+            "name": "Protein",
+            "price": 500
+          }
+        ]
+      },
+      {
+        "id": "mocktails",
+        "name": "Mocktails",
+        "note": null,
+        "items": [
+          {
+            "name": "Green Flash",
+            "price": 250
+          },
+          {
+            "name": "Sour Hour",
+            "price": 250
+          },
+          {
+            "name": "Red Lime Affair",
+            "price": 300
+          },
+          {
+            "name": "Midnight Berry",
+            "price": 350
+          },
+          {
+            "name": "Sunkissed Pina",
+            "price": 400
+          },
+          {
+            "name": "Lady N Rose",
+            "price": 300
+          },
+          {
+            "name": "Blue Pineapple",
+            "price": 300
+          },
+          {
+            "name": "Blue Lagoon",
+            "price": 400
+          },
+          {
+            "name": "Coconut Kiss",
+            "price": 450
+          },
+          {
+            "name": "Sunrise",
+            "price": 300
+          },
+          {
+            "name": "Fresh Lime",
+            "price": 150
+          }
+        ]
+      },
+      {
+        "id": "mojitos",
+        "name": "Mojitos",
+        "note": "Every flavour is PKR 450.",
+        "items": [
+          {
+            "name": "Mojito",
+            "options": [
+              {
+                "option": "Strawberry",
+                "price": 450
+              },
+              {
+                "option": "Raspberry",
+                "price": 450
+              },
+              {
+                "option": "Mango",
+                "price": 450
+              },
+              {
+                "option": "Pineapple",
+                "price": 450
+              },
+              {
+                "option": "Watermelon",
+                "price": 450
+              },
+              {
+                "option": "Classic",
+                "price": 450
+              },
+              {
+                "option": "Passion Fruit",
+                "price": 450
+              },
+              {
+                "option": "Coconut",
+                "price": 450
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
   "counts": {
     "dishes": 14,
     "vegetarian": 6,

@@ -31,7 +31,7 @@ DirectoryIndex index.html
 
   RewriteCond %{HTTP_ACCEPT} text/markdown [NC]
   RewriteCond %{DOCUMENT_ROOT}/$1.md -f
-  RewriteRule ^(index|about|contact|terms)(?:\.html)?/?$ $1.md [L]
+  RewriteRule ^(index|about|contact|terms|cafe)(?:\.html)?/?$ $1.md [L]
 
   # --- tidy addresses: /about instead of /about.html -------------------
   RewriteCond %{REQUEST_FILENAME} !-f
@@ -90,6 +90,10 @@ DirectoryIndex index.html
   <Files "terms.html">
     Header always add Link '</terms.md>; rel="alternate"; type="text/markdown"; title="Markdown version"'
     Header always add Link '<https://khurak.co/terms>; rel="canonical"'
+  </Files>
+  <Files "cafe.html">
+    Header always add Link '</cafe.md>; rel="alternate"; type="text/markdown"; title="Markdown version"'
+    Header always add Link '<https://khurak.co/cafe>; rel="canonical"'
   </Files>
 
   # --- the Markdown copies point back at the HTML ----------------------

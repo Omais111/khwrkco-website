@@ -46,6 +46,14 @@ const w = (f, s) => { fs.writeFileSync(path.join(ROOT, f), s); console.log('wrot
 
 /* --- load the menu ------------------------------------------------ */
 eval(r('menu.js'));                       // defines PLANS and MENU
+eval(r('cafe-menu.js'));                  // defines CAFE, the cafe card
+const CAFE_ITEMS  = CAFE.sections.reduce((n, s) => n + s.items.length, 0);
+const CAFE_PRICES = CAFE.sections.reduce((n, s) =>
+  n + s.items.reduce((m, i) => m + (i.v ? i.v.length : 1), 0), 0);
+const cafePrices  = CAFE.sections.reduce((all, s) =>
+  all.concat(s.items.reduce((m, i) => m.concat(i.v ? i.v.map(v => v.p) : [i.p]), [])), []);
+const CAFE_LOW = Math.min.apply(null, cafePrices);
+const CAFE_HIGH = Math.max.apply(null, cafePrices);
 const DAYS = ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
 const SCHEMA_DAY = {Monday:'Monday',Tuesday:'Tuesday',Wednesday:'Wednesday',Thursday:'Thursday',Friday:'Friday',Saturday:'Saturday',Sunday:'Sunday'};
 const bySlot = (day, slot) => MENU.find(m => m.day === day && m.slot === slot);
@@ -69,6 +77,7 @@ const today = new Date().toISOString().slice(0, 10);
 const pages = [
   { loc: SITE + '/',        pri: '1.0', freq: 'weekly'  },
   { loc: SITE + '/order',   pri: '0.9', freq: 'monthly' },
+  { loc: SITE + '/cafe',    pri: '0.9', freq: 'weekly'  },
   { loc: SITE + '/about',   pri: '0.7', freq: 'yearly'  },
   { loc: SITE + '/contact', pri: '0.8', freq: 'monthly' },
   { loc: SITE + '/terms',   pri: '0.3', freq: 'yearly'  }
@@ -103,6 +112,15 @@ w('llms.txt',
 > morning and delivered in sealed containers. The same kitchen has been in the
 > food business in Nowshera since 2008 and also runs HFC Nowshera and
 > Leaguer Cafe.
+
+The same kitchen also runs a cafe, and its full card is a separate thing you can
+order from: ${CAFE_ITEMS} items across ${CAFE.sections.length} sections (burgers, steaks, pizza, pasta,
+Chinese, wings, coffee, shakes, mojitos), PKR ${CAFE_LOW} to PKR ${CAFE_HIGH}, with no minimum
+order and no plan needed. Read it at ${SITE}/cafe or, as plain Markdown with every
+dish and price, at ${SITE}/cafe.md. Cafe hours are ${CAFE.hours.from}:00 to ${CAFE.hours.to}:00 every day,
+Pakistan Standard Time. Cafe delivery is free inside ${CAFE.delivery.freeIn} and
+PKR ${CAFE.delivery.min} to PKR ${CAFE.delivery.max} elsewhere in ${CAFE.delivery.town}, with the exact charge
+confirmed by phone before cooking; cafe orders are paid in cash to the rider.
 
 Orders are taken three ways: the order form at ${SITE}/order, on WhatsApp, or
 by phone. The form asks for the plan, the number of people, a start date and a
@@ -310,6 +328,37 @@ function pageToMarkdown(file) {
 w('about.md',   pageToMarkdown('about.html'));
 w('contact.md', pageToMarkdown('contact.html'));
 w('terms.md',   pageToMarkdown('terms.html'));
+
+/* The cafe page draws itself from cafe-menu.js in the browser, so there
+   is no menu in its HTML to convert. The Markdown copy is written from
+   the same data instead, which is the only way an assistant reading
+   cafe.md sees the actual dishes and prices. */
+w('cafe.md',
+`# The cafe menu — Khurak Co, Nowshera Cantt
+
+> ${CAFE_ITEMS} items across ${CAFE.sections.length} sections, from PKR ${CAFE_LOW} to PKR ${CAFE_HIGH}.
+> This is the Leaguer Cafe card, cooked in the same Nowshera Cantt kitchen as the
+> Khurak Co meal plans. Single orders, no minimum.
+
+Kitchen hours: ${CAFE.hours.from}:00 to ${CAFE.hours.to}:00, every day (Pakistan Standard Time).
+Delivery: free inside ${CAFE.delivery.freeIn}; PKR ${CAFE.delivery.min} to PKR ${CAFE.delivery.max}
+elsewhere in ${CAFE.delivery.town}, with the exact charge confirmed by phone before cooking.
+Minimum order: none.
+Payment: cash to the rider on delivery.
+Ordering: ${SITE}/cafe builds the order on the page and hands it to WhatsApp; nothing is
+charged on the website and no card is taken. Orders are also taken on WhatsApp or by phone.
+All prices are in Pakistani rupees (PKR) and include tax.
+
+${CAFE.sections.map(sec => `## ${sec.name}${sec.note ? '\n\n' + sec.note : ''}
+
+${sec.items.map(i => i.v
+  ? `- ${i.n} — ` + i.v.map(v => `${v.l} PKR ${v.p}`).join(', ')
+  : `- ${i.n} — PKR ${i.p}`).join('\n')}`).join('\n\n')}
+
+---
+
+[Home](${SITE}/) · [Order a meal plan](${SITE}/order) · [About](${SITE}/about) · [Contact](${SITE}/contact) · [Terms and privacy](${SITE}/terms)
+`);
 
 /* ============================================================
    4. JSON-LD, written into index.html between the markers
@@ -533,12 +582,125 @@ const ld = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph },
 const block = '<!-- JSONLD:START -->\n<script type="application/ld+json">\n' + ld + '\n</script>\n<!-- JSONLD:END -->';
 
 let page = html;
+/* The two numbers in the cafe card on the home page come from the real
+   card, so nobody has to remember to update them by hand. */
+page = page.replace(/(<b data-cafe-count>)[^<]*(<\/b>)/, `$1${CAFE_ITEMS}$2`)
+           .replace(/(<b data-cafe-secs>)[^<]*(<\/b>)/, `$1${CAFE.sections.length}$2`);
 if (page.includes('<!-- JSONLD:START -->')) {
   page = page.replace(/<!-- JSONLD:START -->[\s\S]*?<!-- JSONLD:END -->/, block);
 } else {
   page = page.replace('</head>', block + '\n</head>');
 }
 w('index.html', page);
+
+/* ============================================================
+   4b. JSON-LD for the cafe page
+   The dishes only exist in cafe-menu.js, so without this an
+   assistant asked "what does the cafe sell" has nothing to read
+   but the Markdown copy. Written between the markers in cafe.html.
+   ============================================================ */
+const cafeGraph = [
+  {
+    '@type': 'WebPage',
+    '@id': `${SITE}/cafe#webpage`,
+    url: `${SITE}/cafe`,
+    name: 'Cafe menu — Khurak Co, Nowshera Cantt',
+    description: `The full cafe card from the Khurak Co kitchen in Nowshera Cantt: ` +
+      `${CAFE_ITEMS} items across ${CAFE.sections.length} sections, PKR ${CAFE_LOW} to PKR ${CAFE_HIGH}. ` +
+      `Single orders with no minimum, delivered across Nowshera.`,
+    isPartOf: { '@id': `${SITE}/#website` },
+    about: { '@id': `${SITE}/#org` },
+    publisher: { '@id': `${SITE}/#org` },
+    primaryImageOfPage: { '@id': `${SITE}/#logo` },
+    inLanguage: 'en-PK',
+    encoding: [
+      { '@type': 'MediaObject', encodingFormat: 'text/markdown', contentUrl: SITE + '/cafe.md' }
+    ],
+    breadcrumb: { '@id': `${SITE}/cafe#breadcrumb` },
+    mainEntity: { '@id': `${SITE}/cafe#menu` }
+  },
+  {
+    '@type': 'BreadcrumbList',
+    '@id': `${SITE}/cafe#breadcrumb`,
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: SITE + '/' },
+      { '@type': 'ListItem', position: 2, name: 'Cafe menu', item: SITE + '/cafe' }
+    ]
+  },
+  {
+    '@type': 'Menu',
+    '@id': `${SITE}/cafe#menu`,
+    name: 'Leaguer Cafe menu',
+    description: 'Cooked to order in the Khurak Co kitchen, Nowshera Cantt, and delivered ' +
+      'across Nowshera. No minimum order.',
+    inLanguage: 'en-PK',
+    url: `${SITE}/cafe`,
+    provider: { '@id': `${SITE}/#org` },
+    hasMenuSection: CAFE.sections.map(sec => ({
+      '@type': 'MenuSection',
+      '@id': `${SITE}/cafe#sec-${sec.id}`,
+      name: sec.name,
+      description: sec.note || undefined,
+      hasMenuItem: sec.items.map(i => ({
+        '@type': 'MenuItem',
+        name: i.n,
+        offers: (i.v || [{ l: null, p: i.p }]).map(v => ({
+          '@type': 'Offer',
+          name: v.l || undefined,
+          price: String(v.p),
+          priceCurrency: 'PKR',
+          availability: 'https://schema.org/InStock',
+          availableAtOrFrom: { '@id': `${SITE}/#kitchen` },
+          eligibleQuantity: { '@type': 'QuantitativeValue', minValue: 1, unitText: 'item' }
+        }))
+      }))
+    }))
+  },
+  {
+    '@type': 'FoodEstablishment',
+    '@id': `${SITE}/cafe#cafe`,
+    name: 'Leaguer Cafe',
+    description: 'The cafe side of the same Nowshera Cantt kitchen that cooks the Khurak Co ' +
+      'meal plans. Delivery across Nowshera, 11am to 11pm.',
+    parentOrganization: { '@id': `${SITE}/#org` },
+    hasMenu: { '@id': `${SITE}/cafe#menu` },
+    servesCuisine: ['Fast food', 'Continental', 'Chinese', 'Pakistani', 'Cafe'],
+    priceRange: `PKR ${CAFE_LOW}-${CAFE_HIGH}`,
+    openingHoursSpecification: [{
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'],
+      opens: String(CAFE.hours.from).padStart(2, '0') + ':00',
+      closes: String(CAFE.hours.to).padStart(2, '0') + ':00'
+    }],
+    areaServed: { '@type': 'City', name: CAFE.delivery.town },
+    hasDeliveryMethod: 'http://purl.org/goodrelations/v1#DeliveryModeOwnFleet',
+    potentialAction: {
+      '@type': 'OrderAction',
+      target: { '@type': 'EntryPoint', urlTemplate: `${SITE}/cafe`,
+                actionPlatform: ['https://schema.org/DesktopWebPlatform',
+                                 'https://schema.org/MobileWebPlatform'] },
+      deliveryMethod: 'http://purl.org/goodrelations/v1#DeliveryModeOwnFleet',
+      priceSpecification: {
+        '@type': 'DeliveryChargeSpecification',
+        description: `Free inside ${CAFE.delivery.freeIn}; PKR ${CAFE.delivery.min} to ` +
+          `PKR ${CAFE.delivery.max} elsewhere in ${CAFE.delivery.town}, confirmed by phone before cooking.`,
+        minPrice: 0, maxPrice: CAFE.delivery.max, priceCurrency: 'PKR'
+      }
+    }
+  }
+];
+const cafeLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': cafeGraph }, null, 2);
+let cafePage = r('cafe.html');
+const cafeBlock = '<!-- CAFEJSONLD:START -->\n<script type="application/ld+json">\n' +
+  cafeLd + '\n</script>\n<!-- CAFEJSONLD:END -->';
+if (cafePage.includes('<!-- CAFEJSONLD:START -->')) {
+  cafePage = cafePage.replace(/<!-- CAFEJSONLD:START -->[\s\S]*?<!-- CAFEJSONLD:END -->/, cafeBlock);
+} else {
+  cafePage = cafePage.replace('</head>', cafeBlock + '\n</head>');
+}
+w('cafe.html', cafePage);
+console.log('Cafe items in schema:', CAFE_ITEMS, '| prices:', CAFE_PRICES);
+
 console.log('\nFAQ questions in schema:', faq.length);
 console.log('Menu items in schema:', menuSections.reduce((n, s) => n + s.hasMenuItem.length, 0));
 
@@ -584,6 +746,33 @@ const mcpData = {
     allergens: (m.contains || '').trim() || 'None listed',
     portion: m.portion
   })),
+  cafe: {
+    name: 'Leaguer Cafe',
+    note: 'The cafe card from the same kitchen. Ordered item by item, with no minimum ' +
+      'and no plan. Separate from the monthly meal plan above.',
+    url: SITE + '/cafe',
+    markdown: SITE + '/cafe.md',
+    hours: { opens: String(CAFE.hours.from).padStart(2, '0') + ':00',
+             closes: String(CAFE.hours.to).padStart(2, '0') + ':00',
+             days: 'every day', timezone: 'Asia/Karachi' },
+    minimumOrder: null,
+    payment: 'Cash to the rider on delivery',
+    delivery: {
+      free: CAFE.delivery.freeIn,
+      elsewhere: { town: CAFE.delivery.town, min: CAFE.delivery.min, max: CAFE.delivery.max,
+                   currency: 'PKR',
+                   note: 'The exact charge depends on the area and is confirmed by phone before cooking.' }
+    },
+    currency: 'PKR',
+    priceRange: { min: CAFE_LOW, max: CAFE_HIGH },
+    counts: { sections: CAFE.sections.length, items: CAFE_ITEMS, pricePoints: CAFE_PRICES },
+    sections: CAFE.sections.map(sec => ({
+      id: sec.id, name: sec.name, note: sec.note || null,
+      items: sec.items.map(i => i.v
+        ? { name: i.n, options: i.v.map(v => ({ option: v.l, price: v.p })) }
+        : { name: i.n, price: i.p })
+    }))
+  },
   counts: { dishes: MENU.length, vegetarian: vegCount, chicken: MENU.length - vegCount },
   allergenNotice: 'The kitchen is not allergen-free. Gluten, dairy, egg and soy are handled every day and traces cannot be ruled out in any dish. Anyone with a diagnosed allergy must speak to the kitchen before starting a plan.'
 };
@@ -650,8 +839,8 @@ w('.well-known/mcp/server-card.json', JSON.stringify({
    This runs last, after everything else has been written.
    ============================================================ */
 const crypto = require('crypto');
-const ASSETS = ['styles.css', 'nav.js', 'menu.js', 'app.js', 'order.js', 'offer.js'];
-const PAGES  = ['index.html', 'about.html', 'contact.html', 'terms.html', 'order.html'];
+const ASSETS = ['styles.css', 'nav.js', 'menu.js', 'cafe-menu.js', 'app.js', 'order.js', 'offer.js', 'cafe.js'];
+const PAGES  = ['index.html', 'about.html', 'contact.html', 'terms.html', 'order.html', 'cafe.html'];
 
 const stamp = {};
 ASSETS.forEach(function (a) {

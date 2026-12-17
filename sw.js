@@ -6,7 +6,7 @@
    SHELL, or an installed phone will go on serving the old copy. Everything
    else is network-first, so a normal edit to index.html still shows up on the
    next visit without touching this file.                                   */
-var CACHE = 'khurak-v4';
+var CACHE = 'khurak-v5';   /* v5: the cafe menu page */
 
 /* Only things that rarely change and are needed to draw a first screen. */
 var SHELL = [
@@ -17,6 +17,7 @@ var SHELL = [
   '/logo-mark.svg',
   '/app-icons/icon-192.png',
   '/manifest.webmanifest',
+  '/cafe',
   '/offline'
 ];
 

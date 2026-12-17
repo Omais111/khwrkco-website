@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Order a meal plan — Khurak Co, Nowshera Cantt</title>
-<meta name="description" content="Order a Khurak Co daily meal plan online. Pick lunch only or lunch and dinner, say how many people and where to deliver, and pay by bank transfer. One person is enough to start.">
+<title>Order — a meal plan or the cafe menu | Khurak Co, Nowshera</title>
+<meta name="description" content="Order from Khurak Co in Nowshera: a monthly meal plan with lunch or lunch and dinner every day, or single dishes off the cafe menu with no minimum order. Delivery across Nowshera.">
 <link rel="canonical" href="https://khurak.co/order">
 <meta property="og:title" content="Order a meal plan — Khurak Co">
 <meta property="og:description" content="Pick your plan, tell us how many people and where, and pay by bank transfer. Nowshera Cantt.">
@@ -39,7 +39,7 @@
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@1,800&family=Barlow+Condensed:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@1,800&family=Barlow+Condensed:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" media="print" onload="this.media='all';this.onload=null">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@1,800&family=Barlow+Condensed:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap"></noscript>
-<link rel="stylesheet" href="styles.css?v=81687fdc">
+<link rel="stylesheet" href="styles.css?v=325cf693">
 <style>.page{padding:54px 0 64px}.page h1{color:var(--ink);max-width:22ch;font-size:clamp(2.2rem,5vw,3.2rem)}.page h2{margin-top:38px}.page p,.page li{max-width:68ch}.page p{margin:14px 0 0;color:var(--muted)}.page ul{color:var(--muted);margin:12px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:8px}.page .lead{font-size:var(--step-1);color:var(--ink)}.crumb{color:var(--muted);font-size:.9rem;margin:0 0 6px}.crumb a{color:var(--brand);text-decoration:none;font-weight:600}.page dl{margin:14px 0 0;display:grid;grid-template-columns:auto 1fr;gap:10px 20px;max-width:620px}.page dt{font-weight:600}.page dd{margin:0;color:var(--muted)}</style>
 <script type="application/ld+json">
 {
@@ -104,13 +104,14 @@
     <nav id="mainnav" aria-label="Main">
       <a href="/#plan">The plan</a>
       <a href="/#rotation">Weekly menu</a>
+      <a href="/cafe">Cafe menu</a>
       <a href="/#dishes">Dishes</a>
       <a href="/about">About</a>
       <a href="/contact">Contact</a>
       <a href="/order" aria-current="page">Order</a>
-      <a class="nav-cta btn btn-primary" href="/order">Order a plan</a>
+      <a class="nav-cta btn btn-primary" href="/order">Order now</a>
     </nav>
-    <a class="btn btn-primary" href="/order">Order a plan</a>
+    <a class="btn btn-primary" href="/order">Order now</a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mainnav" aria-label="Menu">
       <span></span><span></span><span></span>
     </button>
@@ -120,7 +121,32 @@
 <main id="main" class="page order-page">
   <div class="wrap">
     <p class="crumb"><a href="/">Home</a> &rsaquo; Order</p>
-    <h1>Order a plan</h1>
+    <h1>Order now</h1>
+
+    <!-- THE FORK.
+         Two different things live behind one "Order now" button: a
+         monthly plan, and a single order off the cafe card. This asks
+         which, once, and then gets out of the way. A link that already
+         names a plan (/order?plan=full from the plan cards) skips it. -->
+    <div id="pick" class="pick" hidden>
+      <p class="sec-intro">Two ways to eat with us. Which one is it today?</p>
+      <div class="pick-grid">
+        <button type="button" class="pick-card" id="pick-plan">
+          <span class="pick-kicker">Every day, sorted</span>
+          <b>A monthly meal plan</b>
+          <span class="pick-sub">Hot lunch &mdash; or lunch <i>and</i> dinner &mdash; at your door every single day of the month. From PKR 12,000.</span>
+          <span class="pick-go">Pick a plan &rarr;</span>
+        </button>
+        <a class="pick-card" href="/cafe">
+          <span class="pick-kicker">Hungry right now</span>
+          <b>Food off the cafe menu</b>
+          <span class="pick-sub">Burgers, steaks, pizza, pasta, Chinese, coffee, shakes. One dish or twenty &mdash; no minimum order.</span>
+          <span class="pick-go">See the menu &rarr;</span>
+        </a>
+      </div>
+    </div>
+
+    <div id="plan-flow">
     <p class="sec-intro">Four short steps. Nothing is charged here &mdash; at the end you get the bank transfer details and an order reference, and the plan starts the day after the transfer clears. One person is enough to start.</p>
 
     <ol class="order-steps" id="steps" aria-label="Order steps">
@@ -259,6 +285,7 @@
         <p class="form-error" id="form-error" role="alert" hidden></p>
       </fieldset>
     </form>
+    </div><!-- /plan-flow -->
 
     <!-- ---------- after submit ---------------------------------------- -->
     <section class="placed" id="placed" hidden aria-live="polite">
@@ -295,6 +322,23 @@
       <a href="https://wa.me/923233338936">Message us on WhatsApp</a> or
       <a href="tel:+923233338936">call 0323-3338936</a> and we will take the order down ourselves.</p>
   </div>
+<script>
+/* Which of the two the visitor gets. Kept inline and right here so the
+   page never flashes the wizard before hiding it. With JavaScript off
+   both are shown, which is the honest fallback: the plan form still
+   works and the cafe link still goes somewhere. */
+(function () {
+  var pick = document.getElementById('pick'), flow = document.getElementById('plan-flow');
+  if (!pick || !flow) return;
+  if (!/[?&]plan=/.test(location.search)) { pick.hidden = false; flow.hidden = true; }
+  var go = document.getElementById('pick-plan');
+  if (go) go.onclick = function () {
+    pick.hidden = true; flow.hidden = false;
+    var h = document.querySelector('#plan-flow .sec-intro');
+    if (h && h.scrollIntoView) h.scrollIntoView({ block: 'nearest' });
+  };
+})();
+</script>
 </main>
 
 <footer>

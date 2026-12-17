@@ -1,0 +1,206 @@
+# The cafe menu — Khurak Co, Nowshera Cantt
+
+> 117 items across 21 sections, from PKR 80 to PKR 2250.
+> This is the Leaguer Cafe card, cooked in the same Nowshera Cantt kitchen as the
+> Khurak Co meal plans. Single orders, no minimum.
+
+Kitchen hours: 11:00 to 23:00, every day (Pakistan Standard Time).
+Delivery: free inside Nowshera Cantt; PKR 50 to PKR 150
+elsewhere in Nowshera, with the exact charge confirmed by phone before cooking.
+Minimum order: none.
+Payment: cash to the rider on delivery.
+Ordering: https://khurak.co/cafe builds the order on the page and hands it to WhatsApp; nothing is
+charged on the website and no card is taken. Orders are also taken on WhatsApp or by phone.
+All prices are in Pakistani rupees (PKR) and include tax.
+
+## Soups
+
+- Fish Cracker — PKR 140
+- Chicken Soup — PKR 220
+- Hot & Sour — PKR 250
+- Thai Clear — PKR 250
+- Cream of Mushroom — PKR 350
+- Soup of the Day — PKR 360
+
+## Appetizers
+
+- Nachos — PKR 550
+- Chicken Bites — PKR 490
+- Crispy Wings — PKR 550
+- Buffalo Wings — PKR 550
+- BBQ Wings — PKR 600
+- Honey Chilli Wings — PKR 650
+- Finger Fish — PKR 650
+- Fish & Chips — PKR 800
+
+## Fries
+
+- Pizza Fries — PKR 580
+- Loaded Fries — PKR 480
+- Garlic Mayo — PKR 400
+- Masala — PKR 370
+- Plain — PKR 330
+
+## Sandwiches
+
+- Sicilian — PKR 850
+- Club — PKR 760
+- Grill Chicken — PKR 550
+- Chef's Special — PKR 750
+- Crunch Panini — PKR 600
+- Special Panini — PKR 650
+- Beef Panini — PKR 700
+
+## Burgers — Chicken
+
+- Two Cheese Melt — PKR 800
+- Crispy Jalapeno — PKR 780
+- Cheesy Stun — PKR 780
+- Tower — PKR 850
+- Grill Chicken — PKR 700
+- Golden Star — PKR 700
+- Chef's Special — PKR 900
+
+## Burgers — Beef
+
+- Apache — PKR 850
+- Smoked — PKR 920
+- Smash — PKR 800
+
+## Pasta
+
+- Alfredo — PKR 830
+- Oven Baked — PKR 920
+- Jalapeno — PKR 850
+- Rigatoni — PKR 760
+- Penne Arrabiata — PKR 830
+- Chicken Mushroom Lasagna — PKR 950
+
+## Steaks
+
+Choose chicken or beef.
+
+- Rocket — Chicken PKR 1650, Beef PKR 2000
+- BBQ — Chicken PKR 1550, Beef PKR 1800
+- Mexican — Chicken PKR 1650, Beef PKR 1800
+- Twin Grill — Chicken PKR 1700, Beef PKR 1900
+- Mushroom — Chicken PKR 1750, Beef PKR 1800
+- Pepper — Chicken PKR 1600, Beef PKR 1800
+- Rosemary — Beef PKR 2250
+
+## Grilled chicken with rice
+
+- Chicken Cheese Volvo — PKR 1020
+- Teriyaki — PKR 1190
+- Creamy Chicken Tarragon — PKR 1190
+- Moroccan — PKR 1190
+- Parmigiana with Spaghetti — PKR 1250
+
+## Twisters
+
+- Crunch Wrap — PKR 600
+- Spicy Wrap — PKR 550
+- BBQ Wrap — PKR 600
+- Chef's Special Roll — PKR 650
+
+## Special fish
+
+- Crispy Fried Fish with Pasta — PKR 1200
+
+## Pizza
+
+Small, medium or large.
+
+- Thin Crust — Small PKR 700, Medium PKR 1200, Large PKR 1850
+- Chicken Tikka — Small PKR 700, Medium PKR 1200, Large PKR 1850
+- Chicken BBQ — Small PKR 700, Medium PKR 1200, Large PKR 1850
+- Chicken Tandoori — Small PKR 700, Medium PKR 1200, Large PKR 1850
+- Chicken Fajita — Small PKR 700, Medium PKR 1200, Large PKR 1850
+
+## Signature pizza
+
+Medium or large.
+
+- Deep Dish — Medium PKR 1400, Large PKR 2000
+- Crown Crust — Medium PKR 1400, Large PKR 2000
+- Calzone — Medium PKR 1400, Large PKR 2000
+- Creamy Melt — Medium PKR 1400, Large PKR 2000
+- Chef's Special — Medium PKR 1400, Large PKR 2000
+
+## Chinese
+
+- Chicken Shashlick with Rice — PKR 700
+- Chicken Manchurian — PKR 650
+- Spicy Panako — PKR 750
+- Cashew Nut Chicken — PKR 800
+- Stroganoff — PKR 800
+- Chicken Fried Rice — PKR 500
+- Chicken Chilli Dry — PKR 800
+- Beef Chilli Dry — PKR 900
+- Special Chowmein — PKR 650
+
+## Hot beverages
+
+- Affogato — PKR 500
+- Cappuccino — PKR 550
+- Cafe Latte — PKR 550
+- Cafe Mocha — PKR 600
+- Espresso — PKR 250
+- Flat White — PKR 500
+- Macchiato — PKR 550
+- Hot Chocolate — PKR 650
+- Flavored Coffee — PKR 600
+
+## Cold coffee
+
+- Flavored Coffee — PKR 700
+- Ice Latte — PKR 800
+- Ice Americano — PKR 500
+
+## Tea
+
+- Cardamom — PKR 150
+- Green — PKR 80
+- Milk — PKR 100
+
+## Ice tea
+
+- Lemon — PKR 500
+- Passion Fruit — PKR 600
+- Peach — PKR 600
+
+## Shakes
+
+- Chocolate — PKR 500
+- Strawberry — PKR 400
+- Vanilla — PKR 500
+- Kitkat — PKR 500
+- Nutella — PKR 500
+- Oreo — PKR 500
+- Mint Oreo — PKR 550
+- Lotus — PKR 650
+- Protein — PKR 500
+
+## Mocktails
+
+- Green Flash — PKR 250
+- Sour Hour — PKR 250
+- Red Lime Affair — PKR 300
+- Midnight Berry — PKR 350
+- Sunkissed Pina — PKR 400
+- Lady N Rose — PKR 300
+- Blue Pineapple — PKR 300
+- Blue Lagoon — PKR 400
+- Coconut Kiss — PKR 450
+- Sunrise — PKR 300
+- Fresh Lime — PKR 150
+
+## Mojitos
+
+Every flavour is PKR 450.
+
+- Mojito — Strawberry PKR 450, Raspberry PKR 450, Mango PKR 450, Pineapple PKR 450, Watermelon PKR 450, Classic PKR 450, Passion Fruit PKR 450, Coconut PKR 450
+
+---
+
+[Home](https://khurak.co/) · [Order a meal plan](https://khurak.co/order) · [About](https://khurak.co/about) · [Contact](https://khurak.co/contact) · [Terms and privacy](https://khurak.co/terms)

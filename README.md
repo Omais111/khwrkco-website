@@ -5,7 +5,11 @@ THE PAGES
   index.html        The home page. You should not need to open this.
   about.html        About us.
   contact.html      Phone, WhatsApp, email, hours.
-  order.html        The order form. Four steps, ending in bank transfer.
+  order.html        Order now. First it asks which of the two: a monthly
+                    meal plan, or food off the cafe card. The plan side is
+                    four steps, ending in bank transfer.
+  cafe.html         The cafe menu, with the basket and the single-order
+                    form. Drawn from cafe-menu.js.
   terms.html        Terms, allergen policy and privacy.
   offline.html      Shown if someone opens the app with no signal.
   styles.css        How everything looks. Every page shares it.
@@ -31,15 +35,20 @@ THE PAGES
                     this town" band. Swap a file for a better one of the
                     same name and the band updates itself.
 
-THE ONE FILE YOU EDIT
-  menu.js           Dishes, prices, photo names, AND your bank details.
+THE TWO FILES YOU EDIT
+  menu.js           The MEAL PLAN: its dishes, prices, photo names, AND
+                    your bank details.
+  cafe-menu.js      The CAFE CARD: every item and price on it, the cafe
+                    hours and the delivery charges.
 
 FILES FOR GOOGLE AND FOR AI ASSISTANTS  (generated — do not hand-edit)
   sitemap.xml                         List of pages, for search engines.
   robots.txt                          Rules for crawlers.
   llms.txt                            Plain-text summary for AI assistants.
   index.md about.md contact.md
-    terms.md                          Markdown copies of the four pages.
+    terms.md cafe.md                  Markdown copies of the pages. cafe.md
+                                      is written from cafe-menu.js, so the
+                                      prices in it are always the real ones.
   .well-known/mcp/server-card.json    Tells AI tools about the lookup service.
   mcp-server/server.php               The lookup service itself (see below).
   mcp-server/data.json                What it answers from.
@@ -47,7 +56,8 @@ FILES FOR GOOGLE AND FOR AI ASSISTANTS  (generated — do not hand-edit)
 
 THE BUILDER
   tools/build-agent-files.js          Rebuilds everything in the two
-                                      sections above from menu.js.
+                                      sections above from menu.js and
+                                      cafe-menu.js.
 
 
 CHANGING THE MENU OR THE PRICES
@@ -77,6 +87,84 @@ prices. Whoever manages the site runs this once, from this folder:
 
 Then upload every file it says it wrote. If nobody can run that,
 send the changed menu.js to your web person and ask them to run it.
+
+
+CHANGING THE CAFE MENU OR ITS PRICES
+  Open cafe-menu.js. It is a long list, in the same order as the printed
+  card, and each line is one thing you sell:
+
+      { n: "Chicken Soup", p: 220 },
+
+  n is the name. p is the price in rupees: write 220, not "220" and not
+  "PKR 220". Change the number, save, and that is the price everywhere on
+  the site.
+
+  Something that comes in sizes or kinds looks like this instead:
+
+      { n: "Rocket", v: [ { l: "Chicken", p: 1650 },
+                          { l: "Beef",    p: 2000 } ] },
+
+  l is the word the customer picks. Steaks, pizzas and the mojito flavours
+  all work this way. To add a size, copy one of those lines and change the
+  two values. To drop one, delete its line.
+
+  TO ADD A NEW DISH
+    Copy a whole line, paste it under, and change the name and the price.
+    Keep the comma at the end of every line except the last one in a
+    section.
+
+  TO TAKE A DISH OFF FOR A WHILE
+    Put // at the very start of its line. Nobody sees it. Take the // away
+    when it is back.
+
+  TO ADD A WHOLE NEW SECTION
+    Copy a short one — "Tea" is the shortest — from its opening { to the
+    line ending ]}, paste it where you want it in the order, and change
+    the name, the id (lower case, no spaces) and the items.
+
+  THE HOURS AND THE DELIVERY CHARGES
+    At the top of the same file:
+
+      hours: { from: 11, to: 23 }
+
+    11 is 11am and 23 is 11pm. The page checks the time in Pakistan, so it
+    says "open now" or "we cook it when we open at 11am" correctly however
+    the customer's phone is set.
+
+      delivery: { freeIn: "Nowshera Cantt", min: 50, max: 150,
+                  town: "Nowshera" }
+
+    Free inside freeIn, and between min and max everywhere else in town.
+    The website never adds delivery to the total — it says the exact
+    charge is confirmed on the phone — so these two numbers are only what
+    the customer is told to expect.
+
+  AFTER ANY CHANGE
+    Run the builder (see above) and upload. The menu page, the Markdown
+    copy, the search-engine data and the AI lookup service all follow by
+    themselves.
+
+HOW A CAFE ORDER REACHES YOU
+  The customer taps + on whatever they want, and a black bar at the bottom
+  keeps a running total. "See your order" opens the list, asks for a name,
+  a phone number and an address, and whether they are inside Nowshera
+  Cantt or not.
+
+  "Send the order" does NOT send anything to us or to any server. It opens
+  WhatsApp on their phone with the whole order already typed out — every
+  item, the quantities, the total, their address — and they press send.
+  It arrives on 0323 3338936 as an ordinary WhatsApp message.
+
+  There is also an email link and a "copy the order" button for anyone
+  without WhatsApp, and the phone number is on the same screen.
+
+  Every order gets a reference like KC-261217-4821. Meal-plan orders start
+  KH-, cafe orders start KC-, so you can tell them apart at a glance.
+
+  THERE IS NO "PREPARING / ON THE WAY / DELIVERED" TRACKING YET.
+  That needs a small program running on the Hostinger server to remember
+  orders, and a password-protected page for the kitchen to tap the status
+  on. It is not built. Say the word and it can be.
 
 
 ADDING PHOTOS
