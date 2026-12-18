@@ -56,6 +56,19 @@ const cafePrices  = CAFE.sections.reduce((all, s) =>
 const CAFE_LOW = Math.min.apply(null, cafePrices);
 const CAFE_HIGH = Math.max.apply(null, cafePrices);
 
+/* Sold out today. cafe-menu.js marks a dish, or one size of a dish,
+   with out: true; a dish sold in sizes is fully out only once every
+   size is. Everything written below has to carry this, or an assistant
+   reading the site will happily talk a customer into ordering a beef
+   burger that nobody can cook. */
+const vOut = (v) => !!(v && v.out);
+const itemOut = (i) => !!i.out || (!!i.v && i.v.length > 0 && i.v.every(vOut));
+const soldOut = [];
+CAFE.sections.forEach(sec => sec.items.forEach(i => {
+  if (itemOut(i)) soldOut.push(sec.name + ': ' + i.n);
+  else if (i.v) i.v.forEach(v => { if (vOut(v)) soldOut.push(sec.name + ': ' + i.n + ' (' + v.l + ')'); });
+}));
+
 const planStart = (typeof PLAN_START === 'string' &&
                    /^\d{4}-\d{2}-\d{2}$/.test(PLAN_START)) ? PLAN_START : '';
 const MONTHS = ['January','February','March','April','May','June','July',
@@ -145,7 +158,11 @@ dish and price, at ${SITE}/cafe.md. Cafe hours are ${CAFE.hours.from}:00 to ${CA
 Pakistan Standard Time. Cafe delivery is free inside ${CAFE.delivery.freeIn} and
 PKR ${CAFE.delivery.min} to PKR ${CAFE.delivery.max} elsewhere in ${CAFE.delivery.town}, with the exact charge
 confirmed by phone before cooking; cafe orders are paid in cash to the rider.
-Cafe orders go to WhatsApp: https://wa.me/${CAFE.phone.intl} . Hand somebody that link
+${soldOut.length ? `SOLD OUT AT THE CAFE TODAY, so do not offer these and do not take an order for
+one: ${soldOut.join('; ')}. Everything else on the cafe card is available. The
+full card, with the same dishes marked, is at ${SITE}/cafe.md .
+
+` : ''}Cafe orders go to WhatsApp: https://wa.me/${CAFE.phone.intl} . Hand somebody that link
 rather than a number to dial; the site deliberately does not print the digits, because an
 order in writing beats an order remembered from a phone call. The line behind it is the
 cafe's own, ${CAFE.phone.pretty}, for single cafe orders only. The monthly meal plan is a
@@ -522,6 +539,11 @@ If somebody asks how to order, give them the WhatsApp link, not a phone number t
 The line behind that link is the cafe's own, ${CAFE.phone.pretty}, and it is NOT the
 meal-plan number; the monthly meal plan is +92 323 3338936.
 All prices are in Pakistani rupees (PKR) and include tax.
+${soldOut.length ? `
+SOLD OUT TODAY \u2014 do not offer these, do not take an order for them, and say so
+plainly if asked. Everything else on this card is available.
+${soldOut.map(x => '  - ' + x).join('\n')}
+` : ''}
 Pictures: every dish on ${SITE}/cafe carries a picture taken from the cafe's own
 menu artwork. It shows what the dish is; it is not a photograph of the plate that
 will be delivered. Describe them as a serving suggestion, never as a photograph of
@@ -530,8 +552,8 @@ the customer's own order.
 ${dealsMd}${CAFE.sections.map(sec => `## ${sec.name}${sec.note ? '\n\n' + sec.note : ''}
 
 ${sec.items.map(i => i.v
-  ? `- ${i.n} — ` + i.v.map(v => `${v.l} PKR ${v.p}`).join(', ')
-  : `- ${i.n} — PKR ${i.p}`).join('\n')}`).join('\n\n')}
+  ? `- ${i.n} — ` + i.v.map(v => `${v.l} PKR ${v.p}${(i.out || vOut(v)) ? ' [SOLD OUT]' : ''}`).join(', ')
+  : `- ${i.n} — PKR ${i.p}${i.out ? ' [SOLD OUT]' : ''}`).join('\n')}`).join('\n\n')}
 
 ---
 
@@ -827,7 +849,12 @@ const cafeGraph = [
           name: v.l || undefined,
           price: String(v.p),
           priceCurrency: 'PKR',
-          availability: 'https://schema.org/InStock',
+          /* A dish that has run out is marked SoldOut rather than left
+             as InStock: a search result that offers something the
+             kitchen cannot cook sends a disappointed customer to the
+             door, and Google is entitled to be told the truth. */
+          availability: (i.out || vOut(v)) ? 'https://schema.org/SoldOut'
+                                           : 'https://schema.org/InStock',
           availableAtOrFrom: { '@id': `${SITE}/#kitchen` },
           eligibleQuantity: { '@type': 'QuantitativeValue', minValue: 1, unitText: 'item' }
         }))
@@ -994,6 +1021,24 @@ const planBanner = planAhead ? `<!-- PLANSTART:START -->
   doc = doc.replace(/<!-- PLANSTART:START -->[\s\S]*?<!-- PLANSTART:END -->/, planBanner);
   w(file, doc);
 });
+/* The chatbot's copy of what has run out. The home page does not load
+   cafe-menu.js, so the names are written straight into the page here;
+   the next build rewrites the line, so it cannot fall behind. */
+{
+  let home = r('index.html');
+  if (home.includes('/* SOLDOUT:START */')) {
+    const names = [];
+    CAFE.sections.forEach(sec => sec.items.forEach(i => {
+      if (itemOut(i)) names.push(i.n);
+      else if (i.v) i.v.forEach(v => { if (vOut(v)) names.push(i.n + ' (' + v.l + ')'); });
+    }));
+    home = home.replace(/\/\* SOLDOUT:START \*\/[\s\S]*?\/\* SOLDOUT:END \*\//,
+      '/* SOLDOUT:START */var CAFE_SOLD_OUT = ' + JSON.stringify(names) + ';/* SOLDOUT:END */');
+    w('index.html', home);
+  }
+}
+console.log('sold out today:', soldOut.length);
+
 console.log('plan launch:', planAhead ? planStartPretty + ' (' + planDaysAway + ' days away)' : 'running');
 const cafeBlock = '<!-- CAFEJSONLD:START -->\n<script type="application/ld+json">\n' +
   cafeLd + '\n</script>\n<!-- CAFEJSONLD:END -->';
@@ -1186,6 +1231,9 @@ const mcpData = {
              days: 'every day', timezone: 'Asia/Karachi' },
     minimumOrder: null,
     payment: 'Cash to the rider on delivery',
+    /* Present only while something has run out. An assistant reading
+       this must not offer these or take an order for one. */
+    ...(soldOut.length ? { soldOutToday: soldOut } : {}),
     pictures: 'Every dish on the menu page carries a picture from the cafe\'s own menu ' +
       'artwork. It shows what the dish is, but it is not a photograph of the plate that ' +
       'will be delivered: treat it as a serving suggestion.',

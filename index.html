@@ -40,7 +40,7 @@
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@1,800&family=Barlow+Condensed:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@1,800&family=Barlow+Condensed:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" media="print" onload="this.media='all';this.onload=null">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@1,800&family=Barlow+Condensed:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap"></noscript>
-<link rel="stylesheet" href="styles.css?v=9d3a47b0">
+<link rel="stylesheet" href="styles.css?v=4ab8cf42">
 <!-- JSONLD:START -->
 <script type="application/ld+json">
 {
@@ -767,7 +767,7 @@
         "@id": "https://khurak.co/#logo"
       },
       "inLanguage": "en-PK",
-      "dateModified": "2026-12-17",
+      "dateModified": "2026-12-18",
       "encoding": [
         {
           "@type": "MediaObject",
@@ -805,7 +805,7 @@
       "width": 720,
       "height": 1280,
       "duration": "PT42S",
-      "uploadDate": "2026-12-17",
+      "uploadDate": "2026-12-18",
       "inLanguage": "ur-PK",
       "isFamilyFriendly": true,
       "publisher": {
@@ -1941,6 +1941,8 @@
       'then. Hungry tonight? The <a href="/cafe">cafe is cooking today</a>.</p>';
   }
 
+  /* SOLDOUT:START */var CAFE_SOLD_OUT = ["Beef Panini","Apache","Smoked","Smash","Rocket (Beef)","BBQ (Beef)","Mexican (Beef)","Twin Grill (Beef)","Mushroom (Beef)","Pepper (Beef)","Rosemary","Beef Chilli Dry","Blue Pineapple","Blue Lagoon"];/* SOLDOUT:END */
+
   var answers = {
     price: function () {
       return 'Two plans, priced per person per month. One person or forty, the rate is the same:<ul>' +
@@ -2091,7 +2093,17 @@
         waLink('Assalam o Alaikum, I found you on Instagram.', 'Message us on WhatsApp');
     },
     cafe: function () {
-      return 'Yes \u2014 you do <b>not</b> need a plan to eat with us. The cafe card is open to anyone, ' +
+      /* What has run out today. The home page does not load the cafe
+         menu -- 117 dishes for one sentence would be a waste on every
+         visit -- so the builder writes just the names into the line
+         below, straight from cafe-menu.js. It cannot drift: the next
+         build rewrites it. */
+      var gone = CAFE_SOLD_OUT;
+      var soldNote = gone.length
+        ? '<p class="bot-note"><b>Sold out today:</b> ' + esc(gone.join(', ')) +
+          '. Everything else on the card is on.</p>'
+        : '';
+      return soldNote + 'Yes \u2014 you do <b>not</b> need a plan to eat with us. The cafe card is open to anyone, ' +
         'one dish or twenty:<ul>' +
         '<li>Burgers, steaks, pizza, pasta, wings, Chinese, sandwiches, wraps</li>' +
         '<li>Coffee, tea, shakes, mojitos, mocktails, ice tea</li>' +

@@ -220,6 +220,45 @@ exactly what arrives at the door, and nobody else on the internet has
 it.
 
 
+WHEN SOMETHING RUNS OUT
+-----------------------
+Open cafe-menu.js and add  out: true  to whatever has gone:
+
+    { n: "Beef Panini", p: 700, out: true },
+
+For a dish sold in sizes or kinds, put it on the one that has run out
+and the rest stay on sale:
+
+    { n: "Rocket", v: [ { l: "Chicken", p: 1650 },
+                        { l: "Beef",    p: 2000, out: true } ] }
+
+Run the builder. That is the whole job. Take the  out: true  away when
+it is back and run the builder again.
+
+WHAT HAPPENS THEN
+  * the dish stays on the menu, greyed, with SOLD OUT TODAY across the
+    picture and no way to add it to an order;
+  * a size that has run out is struck through and the others still
+    work, so a chicken steak sells while the beef one does not;
+  * anything already sitting in a customer's basket from an earlier
+    visit is taken out of it, and the basket says so rather than
+    emptying itself in silence;
+  * the chatbot names what is off before it recommends anything;
+  * cafe.md, llms.txt and the MCP data say SOLD OUT, so ChatGPT and
+    the rest do not talk somebody into ordering it;
+  * the search-engine data marks it SoldOut instead of InStock.
+
+WHY IT IS NOT JUST HIDDEN
+  Hiding a dish makes a customer think you never had it, and they stop
+  looking for it. Greying it says "we have this, just not today",
+  which is true and brings them back tomorrow. It also saves the phone
+  call asking whether the beef burger still exists.
+
+OFF TODAY VERSUS OFF FOR GOOD
+  out: true  means "we are out today".
+  // at the start of the line means "we do not sell this any more".
+
+
 WHEN THE MEAL PLAN STARTS
 -------------------------
 The plan is cooked in batches. The date of the next one is written in

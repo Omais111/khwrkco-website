@@ -1855,3 +1855,24 @@ html.cm-open,html.cm-open body{overflow:hidden}
 /* The line under the first-delivery date box. */
 .field-note{margin:7px 0 0;font-size:.86rem;color:var(--muted);line-height:1.45}
 .field-note b{color:var(--ink)}
+
+/* ---- sold out ------------------------------------------------------
+   The dish stays on the menu, visibly. Hiding it makes a customer
+   think it was never there and stop looking for it; greying it says
+   "we have this, just not today", which is the truth and brings them
+   back. The picture is dimmed rather than removed so the card still
+   reads as food. */
+.cafe-page .cm-card.cm-sold{opacity:.72}
+.cafe-page .cm-card.cm-sold .cm-shot img{filter:grayscale(.72) brightness(.9)}
+.cafe-page .cm-card.cm-sold:hover{transform:none;box-shadow:none}
+.cafe-page .cm-card.cm-sold .cm-shot img{transform:none}
+.cm-sold-flag{position:absolute;z-index:2;left:50%;top:50%;transform:translate(-50%,-50%);
+  padding:6px 12px;border-radius:999px;white-space:nowrap;
+  background:rgba(14,10,11,.78);color:#fff;backdrop-filter:blur(3px);
+  font-size:.72rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+.cm-size-no{flex:none;color:var(--muted);font-size:.78rem;font-weight:600;
+  letter-spacing:.03em;text-transform:uppercase;white-space:nowrap}
+.cm-size-out .cm-sl,.cm-size-out .cm-price{opacity:.55}
+.cm-size-out .cm-price{text-decoration:line-through}
+.cm-dropped{list-style:none;margin:10px 0 0;padding:10px 12px;border-radius:10px;
+  background:var(--brand-soft);color:var(--ink);font-size:.88rem;line-height:1.5}

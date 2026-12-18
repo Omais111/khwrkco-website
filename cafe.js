@@ -64,6 +64,38 @@
 
   function label(line) { return line.l ? line.n + ' (' + line.l + ')' : line.n; }
 
+  /* Has this run out? cafe-menu.js marks a dish, or one size of a
+     dish, with out: true. A dish sold in sizes is only fully out once
+     every size is, which is how Rosemary goes when the beef does:
+     it is the one steak with no chicken version. */
+  function vOut(v) { return !!(v && v.out); }
+  function itemOut(item) {
+    if (item.out) return true;
+    if (item.v && item.v.length) {
+      for (var i = 0; i < item.v.length; i++) if (!vOut(item.v[i])) return false;
+      return true;
+    }
+    return false;
+  }
+
+  /* Every key on the menu that cannot be ordered right now. Built once
+     from the menu itself, so there is no second list to keep in step. */
+  function soldOutKeys() {
+    var out = {};
+    CAFE.sections.forEach(function (sec) {
+      sec.items.forEach(function (item) {
+        if (item.v && item.v.length) {
+          item.v.forEach(function (v) {
+            if (item.out || vOut(v)) out[keyFor(sec, item, v.l)] = true;
+          });
+        } else if (item.out) {
+          out[keyFor(sec, item, '')] = true;
+        }
+      });
+    });
+    return out;
+  }
+
   function count() { var n = 0; for (var k in cart) n += cart[k].q; return n; }
   function total() { var t = 0; for (var k in cart) t += cart[k].q * cart[k].p; return t; }
 
@@ -95,7 +127,22 @@
       var was = JSON.parse(localStorage.getItem('khurak-cafe-cart') || 'null');
       if (was && was.cart && was.order) { cart = was.cart; order = was.order; }
     } catch (err) {}
+    /* A basket survives closing the page, so one filled yesterday can
+       hold something that has run out since. Drop those lines now,
+       before anything is drawn: the alternative is a customer paying
+       for a beef burger we cannot make and finding out at the door. */
+    var gone = soldOutKeys(), dropped = 0;
+    order = order.filter(function (key) {
+      if (!gone[key]) return true;
+      delete cart[key]; dropped++; return false;
+    });
+    for (var key in cart) {
+      if (cart.hasOwnProperty(key) && gone[key]) { delete cart[key]; dropped++; }
+    }
+    if (dropped) save();
+    droppedFromBasket = dropped;
   }
+  var droppedFromBasket = 0;
 
   /* ---------------------------------------------------------------- */
   /* Drawing the menu                                                   */
@@ -258,7 +305,8 @@
 
       var ul = el('ul', 'cm-items');
       sec.items.forEach(function (item) {
-        var li = el('li', item.v ? 'cm-card cm-card-v' : 'cm-card');
+        var gone = itemOut(item);
+        var li = el('li', (item.v ? 'cm-card cm-card-v' : 'cm-card') + (gone ? ' cm-sold' : ''));
 
         /* the picture, or the drawn tile standing in for it */
         var shot = el('span', 'cm-shot');
@@ -290,6 +338,7 @@
         use.setAttribute('href', '#ic-' + (ICONS[sec.id] || 'bowl'));
         ico.appendChild(use);
         shot.appendChild(ico);
+        if (gone) shot.appendChild(el('span', 'cm-sold-flag', 'Sold out today'));
         li.appendChild(shot);
 
         var body = el('span', 'cm-body');
@@ -298,17 +347,23 @@
         if (item.v) {
           var sizes = el('span', 'cm-sizes');
           item.v.forEach(function (v) {
-            var one = el('span', 'cm-size');
+            var vGone = item.out || vOut(v);
+            var one = el('span', vGone ? 'cm-size cm-size-out' : 'cm-size');
             one.appendChild(el('span', 'cm-sl', v.l));
             one.appendChild(el('span', 'cm-price', money(v.p)));
-            one.appendChild(addButton(keyFor(sec, item, v.l), item.n, v.l, v.p));
+            /* No button at all rather than a dead one. A disabled
+               control that looks like the live one beside it is a tap
+               that does nothing and no reason given. */
+            one.appendChild(vGone ? el('span', 'cm-size-no', 'Sold out')
+                                  : addButton(keyFor(sec, item, v.l), item.n, v.l, v.p));
             sizes.appendChild(one);
           });
           body.appendChild(sizes);
         } else {
           var foot = el('span', 'cm-foot');
           foot.appendChild(el('span', 'cm-price', money(item.p)));
-          foot.appendChild(addButton(keyFor(sec, item, ''), item.n, '', item.p));
+          foot.appendChild(gone ? el('span', 'cm-size-no', 'Sold out')
+                                : addButton(keyFor(sec, item, ''), item.n, '', item.p));
           body.appendChild(foot);
         }
         li.appendChild(body);
@@ -397,6 +452,19 @@
       lines.appendChild(li);
     });
     document.getElementById('cm-food').textContent = 'PKR ' + money(total());
+    /* If we quietly emptied part of their basket on load, say so here,
+       the first time they open it. Taking something out of somebody's
+       basket without a word is how a customer ends up believing they
+       ordered it. */
+    if (droppedFromBasket) {
+      var lines = document.getElementById('cm-lines');
+      var note = el('li', 'cm-dropped',
+        droppedFromBasket === 1
+          ? 'One thing from your last visit has sold out, so it is no longer in your order.'
+          : droppedFromBasket + ' things from your last visit have sold out, so they are no longer in your order.');
+      if (lines && lines.parentNode) lines.parentNode.insertBefore(note, lines.nextSibling);
+      droppedFromBasket = 0;
+    }
     /* Taking the last thing out of the basket closes the sheet, because
        an empty basket has nothing to show.
 

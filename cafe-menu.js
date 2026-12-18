@@ -20,8 +20,30 @@
    beef), for pizzas (small, medium, large) and for anything else where
    one name has several prices.
 
-   To take an item off the menu for a while, put // at the start of its
-   line. To put it back, take the // away.
+   SOMETHING RUN OUT? Add  out: true  to it:
+
+       { n: "Beef Panini", p: 700, out: true },
+
+   The dish stays on the menu where people can see it, greyed, with
+   SOLD OUT across the picture and no way to add it to an order. That
+   is deliberate: hiding it makes customers think you never had it,
+   and they stop looking. Take the  out: true  away when it is back.
+
+   For something sold in sizes or kinds, put it on the one that has
+   run out and the rest stay on sale:
+
+       { n: "Rocket", v: [ { l: "Chicken", p: 1650 },
+                           { l: "Beef",    p: 2000, out: true } ] }
+
+   If every size is out, the whole dish shows as sold out by itself.
+
+   Anything already sitting in a customer's basket from an earlier
+   visit is taken out of it the next time they open the page, so
+   nobody can check out with something you cannot cook.
+
+   To take an item off the menu ALTOGETHER, put // at the start of its
+   line. To put it back, take the // away. Use  out: true  for "we are
+   out today" and // for "we do not sell this any more".
 
    After any change here, the menu page and the order page both update
    themselves. Nothing else needs touching.
@@ -139,7 +161,7 @@ var CAFE = {
       { n: "Chef's Special", p: 750 },
       { n: "Crunch Panini",  p: 600 },
       { n: "Special Panini", p: 650 },
-      { n: "Beef Panini",    p: 700 }
+      { n: "Beef Panini",    p: 700, out: true }
     ]},
 
     { id: "burgers-chicken", name: "Burgers — Chicken", items: [
@@ -153,9 +175,9 @@ var CAFE = {
     ]},
 
     { id: "burgers-beef", name: "Burgers — Beef", items: [
-      { n: "Apache", p: 850 },
-      { n: "Smoked", p: 920 },
-      { n: "Smash",  p: 800 }
+      { n: "Apache", p: 850, out: true },
+      { n: "Smoked", p: 920, out: true },
+      { n: "Smash",  p: 800, out: true }
     ]},
 
     { id: "pasta", name: "Pasta", items: [
@@ -167,15 +189,15 @@ var CAFE = {
       { n: "Chicken Mushroom Lasagna", p: 950 }
     ]},
 
-    { id: "steaks", name: "Steaks", note: "Choose chicken or beef.", items: [
-      { n: "Rocket",     v: [ { l: "Chicken", p: 1650 }, { l: "Beef", p: 2000 } ] },
-      { n: "BBQ",        v: [ { l: "Chicken", p: 1550 }, { l: "Beef", p: 1800 } ] },
-      { n: "Mexican",    v: [ { l: "Chicken", p: 1650 }, { l: "Beef", p: 1800 } ] },
-      { n: "Twin Grill", v: [ { l: "Chicken", p: 1700 }, { l: "Beef", p: 1900 } ] },
-      { n: "Mushroom",   v: [ { l: "Chicken", p: 1750 }, { l: "Beef", p: 1800 } ] },
-      { n: "Pepper",     v: [ { l: "Chicken", p: 1600 }, { l: "Beef", p: 1800 } ] },
+    { id: "steaks", name: "Steaks", note: "Chicken only at the moment \u2014 beef is out of stock.", items: [
+      { n: "Rocket",     v: [ { l: "Chicken", p: 1650 }, { l: "Beef", p: 2000, out: true } ] },
+      { n: "BBQ",        v: [ { l: "Chicken", p: 1550 }, { l: "Beef", p: 1800, out: true } ] },
+      { n: "Mexican",    v: [ { l: "Chicken", p: 1650 }, { l: "Beef", p: 1800, out: true } ] },
+      { n: "Twin Grill", v: [ { l: "Chicken", p: 1700 }, { l: "Beef", p: 1900, out: true } ] },
+      { n: "Mushroom",   v: [ { l: "Chicken", p: 1750 }, { l: "Beef", p: 1800, out: true } ] },
+      { n: "Pepper",     v: [ { l: "Chicken", p: 1600 }, { l: "Beef", p: 1800, out: true } ] },
       /* Rosemary is on the card as beef only; there is no chicken price. */
-      { n: "Rosemary",   v: [ { l: "Beef", p: 2250 } ] }
+      { n: "Rosemary",   v: [ { l: "Beef", p: 2250, out: true } ] }
     ]},
 
     { id: "grilled-rice", name: "Grilled chicken with rice", items: [
@@ -221,7 +243,7 @@ var CAFE = {
       { n: "Stroganoff",                  p: 800 },
       { n: "Chicken Fried Rice",          p: 500 },
       { n: "Chicken Chilli Dry",          p: 800 },
-      { n: "Beef Chilli Dry",             p: 900 },
+      { n: "Beef Chilli Dry",             p: 900, out: true },
       { n: "Special Chowmein",            p: 650 }
     ]},
 
@@ -274,8 +296,8 @@ var CAFE = {
       { n: "Midnight Berry",  p: 350 },
       { n: "Sunkissed Pina",  p: 400 },
       { n: "Lady N Rose",     p: 300 },
-      { n: "Blue Pineapple",  p: 300 },
-      { n: "Blue Lagoon",     p: 400 },
+      { n: "Blue Pineapple",  p: 300, out: true },
+      { n: "Blue Lagoon",     p: 400, out: true },
       { n: "Coconut Kiss",    p: 450 },
       { n: "Sunrise",         p: 300 },
       { n: "Fresh Lime",      p: 150 }

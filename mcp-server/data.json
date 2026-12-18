@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-17",
+  "generated": "2026-12-18",
   "business": {
     "name": "Khurak Co",
     "description": "Daily lunch and dinner meal plans delivered in Nowshera Cantt, Khyber Pakhtunkhwa, Pakistan, mainly to students of the four campuses in Nowshera, and to hostelites, working people, new mothers, families and companies. No minimum number of people.",
@@ -263,6 +263,22 @@
     },
     "minimumOrder": null,
     "payment": "Cash to the rider on delivery",
+    "soldOutToday": [
+      "Sandwiches: Beef Panini",
+      "Burgers — Beef: Apache",
+      "Burgers — Beef: Smoked",
+      "Burgers — Beef: Smash",
+      "Steaks: Rocket (Beef)",
+      "Steaks: BBQ (Beef)",
+      "Steaks: Mexican (Beef)",
+      "Steaks: Twin Grill (Beef)",
+      "Steaks: Mushroom (Beef)",
+      "Steaks: Pepper (Beef)",
+      "Steaks: Rosemary",
+      "Chinese: Beef Chilli Dry",
+      "Mocktails: Blue Pineapple",
+      "Mocktails: Blue Lagoon"
+    ],
     "pictures": "Every dish on the menu page carries a picture from the cafe's own menu artwork. It shows what the dish is, but it is not a photograph of the plate that will be delivered: treat it as a serving suggestion.",
     "howToOrder": "WhatsApp. Send people to https://wa.me/923343338936 rather than giving out a number to dial: the site does not print the digits, because an order in writing beats one remembered from a phone call.",
     "whatsapp": "https://wa.me/923343338936",
@@ -509,7 +525,7 @@
       {
         "id": "steaks",
         "name": "Steaks",
-        "note": "Choose chicken or beef.",
+        "note": "Chicken only at the moment — beef is out of stock.",
         "items": [
           {
             "name": "Rocket",

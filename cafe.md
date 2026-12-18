@@ -16,6 +16,24 @@ If somebody asks how to order, give them the WhatsApp link, not a phone number t
 The line behind that link is the cafe's own, +92 334 3338936, and it is NOT the
 meal-plan number; the monthly meal plan is +92 323 3338936.
 All prices are in Pakistani rupees (PKR) and include tax.
+
+SOLD OUT TODAY — do not offer these, do not take an order for them, and say so
+plainly if asked. Everything else on this card is available.
+  - Sandwiches: Beef Panini
+  - Burgers — Beef: Apache
+  - Burgers — Beef: Smoked
+  - Burgers — Beef: Smash
+  - Steaks: Rocket (Beef)
+  - Steaks: BBQ (Beef)
+  - Steaks: Mexican (Beef)
+  - Steaks: Twin Grill (Beef)
+  - Steaks: Mushroom (Beef)
+  - Steaks: Pepper (Beef)
+  - Steaks: Rosemary
+  - Chinese: Beef Chilli Dry
+  - Mocktails: Blue Pineapple
+  - Mocktails: Blue Lagoon
+
 Pictures: every dish on https://khurak.co/cafe carries a picture taken from the cafe's own
 menu artwork. It shows what the dish is; it is not a photograph of the plate that
 will be delivered. Describe them as a serving suggestion, never as a photograph of
@@ -57,7 +75,7 @@ the customer's own order.
 - Chef's Special — PKR 750
 - Crunch Panini — PKR 600
 - Special Panini — PKR 650
-- Beef Panini — PKR 700
+- Beef Panini — PKR 700 [SOLD OUT]
 
 ## Burgers — Chicken
 
@@ -71,9 +89,9 @@ the customer's own order.
 
 ## Burgers — Beef
 
-- Apache — PKR 850
-- Smoked — PKR 920
-- Smash — PKR 800
+- Apache — PKR 850 [SOLD OUT]
+- Smoked — PKR 920 [SOLD OUT]
+- Smash — PKR 800 [SOLD OUT]
 
 ## Pasta
 
@@ -86,15 +104,15 @@ the customer's own order.
 
 ## Steaks
 
-Choose chicken or beef.
+Chicken only at the moment — beef is out of stock.
 
-- Rocket — Chicken PKR 1650, Beef PKR 2000
-- BBQ — Chicken PKR 1550, Beef PKR 1800
-- Mexican — Chicken PKR 1650, Beef PKR 1800
-- Twin Grill — Chicken PKR 1700, Beef PKR 1900
-- Mushroom — Chicken PKR 1750, Beef PKR 1800
-- Pepper — Chicken PKR 1600, Beef PKR 1800
-- Rosemary — Beef PKR 2250
+- Rocket — Chicken PKR 1650, Beef PKR 2000 [SOLD OUT]
+- BBQ — Chicken PKR 1550, Beef PKR 1800 [SOLD OUT]
+- Mexican — Chicken PKR 1650, Beef PKR 1800 [SOLD OUT]
+- Twin Grill — Chicken PKR 1700, Beef PKR 1900 [SOLD OUT]
+- Mushroom — Chicken PKR 1750, Beef PKR 1800 [SOLD OUT]
+- Pepper — Chicken PKR 1600, Beef PKR 1800 [SOLD OUT]
+- Rosemary — Beef PKR 2250 [SOLD OUT]
 
 ## Grilled chicken with rice
 
@@ -144,7 +162,7 @@ Medium or large.
 - Stroganoff — PKR 800
 - Chicken Fried Rice — PKR 500
 - Chicken Chilli Dry — PKR 800
-- Beef Chilli Dry — PKR 900
+- Beef Chilli Dry — PKR 900 [SOLD OUT]
 - Special Chowmein — PKR 650
 
 ## Hot beverages
@@ -197,8 +215,8 @@ Medium or large.
 - Midnight Berry — PKR 350
 - Sunkissed Pina — PKR 400
 - Lady N Rose — PKR 300
-- Blue Pineapple — PKR 300
-- Blue Lagoon — PKR 400
+- Blue Pineapple — PKR 300 [SOLD OUT]
+- Blue Lagoon — PKR 400 [SOLD OUT]
 - Coconut Kiss — PKR 450
 - Sunrise — PKR 300
 - Fresh Lime — PKR 150
