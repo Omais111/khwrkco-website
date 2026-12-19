@@ -1876,3 +1876,11 @@ html.cm-open,html.cm-open body{overflow:hidden}
 .cm-size-out .cm-price{text-decoration:line-through}
 .cm-dropped{list-style:none;margin:10px 0 0;padding:10px 12px;border-radius:10px;
   background:var(--brand-soft);color:var(--ink);font-size:.88rem;line-height:1.5}
+
+/* A section with nothing left on it. Said once at the top rather than
+   leaving the customer to work it out from a column of grey cards. */
+.cm-sec-off{margin:0 0 4px;padding:11px 13px;border-radius:11px;
+  border:1px solid color-mix(in srgb,var(--brand) 30%,var(--line));
+  background:var(--brand-soft);color:var(--ink);font-size:.92rem;
+  line-height:1.5;max-width:60ch}
+.cafe-page .cm-sec-out h2{opacity:.78}

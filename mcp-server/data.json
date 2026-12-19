@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-18",
+  "generated": "2026-12-19",
   "business": {
     "name": "Khurak Co",
     "description": "Daily lunch and dinner meal plans delivered in Nowshera Cantt, Khyber Pakhtunkhwa, Pakistan, mainly to students of the four campuses in Nowshera, and to hostelites, working people, new mothers, families and companies. No minimum number of people.",
@@ -276,8 +276,20 @@
       "Steaks: Pepper (Beef)",
       "Steaks: Rosemary",
       "Chinese: Beef Chilli Dry",
+      "Ice tea: Lemon",
+      "Ice tea: Passion Fruit",
+      "Ice tea: Peach",
+      "Mocktails: Green Flash",
+      "Mocktails: Sour Hour",
+      "Mocktails: Red Lime Affair",
+      "Mocktails: Midnight Berry",
+      "Mocktails: Sunkissed Pina",
       "Mocktails: Blue Pineapple",
-      "Mocktails: Blue Lagoon"
+      "Mocktails: Blue Lagoon",
+      "Mocktails: Coconut Kiss",
+      "Mocktails: Sunrise",
+      "Mocktails: Fresh Lime",
+      "Mojitos: Mojito"
     ],
     "pictures": "Every dish on the menu page carries a picture from the cafe's own menu artwork. It shows what the dish is, but it is not a photograph of the plate that will be delivered: treat it as a serving suggestion.",
     "howToOrder": "WhatsApp. Send people to https://wa.me/923343338936 rather than giving out a number to dial: the site does not print the digits, because an order in writing beats one remembered from a phone call.",

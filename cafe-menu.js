@@ -272,9 +272,9 @@ var CAFE = {
     ]},
 
     { id: "ice-tea", name: "Ice tea", items: [
-      { n: "Lemon",         p: 500 },
-      { n: "Passion Fruit", p: 600 },
-      { n: "Peach",         p: 600 }
+      { n: "Lemon",         p: 500, out: true },
+      { n: "Passion Fruit", p: 600, out: true },
+      { n: "Peach",         p: 600, out: true }
     ]},
 
     { id: "shakes", name: "Shakes", items: [
@@ -290,21 +290,23 @@ var CAFE = {
     ]},
 
     { id: "mocktails", name: "Mocktails", items: [
-      { n: "Green Flash",     p: 250 },
-      { n: "Sour Hour",       p: 250 },
-      { n: "Red Lime Affair", p: 300 },
-      { n: "Midnight Berry",  p: 350 },
-      { n: "Sunkissed Pina",  p: 400 },
+      { n: "Green Flash",     p: 250, out: true },
+      { n: "Sour Hour",       p: 250, out: true },
+      { n: "Red Lime Affair", p: 300, out: true },
+      { n: "Midnight Berry",  p: 350, out: true },
+      { n: "Sunkissed Pina",  p: 400, out: true },
       { n: "Lady N Rose",     p: 300 },
       { n: "Blue Pineapple",  p: 300, out: true },
       { n: "Blue Lagoon",     p: 400, out: true },
-      { n: "Coconut Kiss",    p: 450 },
-      { n: "Sunrise",         p: 300 },
-      { n: "Fresh Lime",      p: 150 }
+      { n: "Coconut Kiss",    p: 450, out: true },
+      { n: "Sunrise",         p: 300, out: true },
+      { n: "Fresh Lime",      p: 150, out: true }
     ]},
 
     { id: "mojitos", name: "Mojitos", note: "Every flavour is PKR 450.", items: [
-      { n: "Mojito", v: [
+      /* Every flavour is fruit, so the line goes as a whole
+         rather than eight separate out: true marks. */
+      { n: "Mojito", out: true, v: [
         { l: "Strawberry",   p: 450 },
         { l: "Raspberry",    p: 450 },
         { l: "Mango",        p: 450 },

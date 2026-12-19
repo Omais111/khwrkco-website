@@ -31,8 +31,20 @@ plainly if asked. Everything else on this card is available.
   - Steaks: Pepper (Beef)
   - Steaks: Rosemary
   - Chinese: Beef Chilli Dry
+  - Ice tea: Lemon
+  - Ice tea: Passion Fruit
+  - Ice tea: Peach
+  - Mocktails: Green Flash
+  - Mocktails: Sour Hour
+  - Mocktails: Red Lime Affair
+  - Mocktails: Midnight Berry
+  - Mocktails: Sunkissed Pina
   - Mocktails: Blue Pineapple
   - Mocktails: Blue Lagoon
+  - Mocktails: Coconut Kiss
+  - Mocktails: Sunrise
+  - Mocktails: Fresh Lime
+  - Mojitos: Mojito
 
 Pictures: every dish on https://khurak.co/cafe carries a picture taken from the cafe's own
 menu artwork. It shows what the dish is; it is not a photograph of the plate that
@@ -191,9 +203,9 @@ Medium or large.
 
 ## Ice tea
 
-- Lemon — PKR 500
-- Passion Fruit — PKR 600
-- Peach — PKR 600
+- Lemon — PKR 500 [SOLD OUT]
+- Passion Fruit — PKR 600 [SOLD OUT]
+- Peach — PKR 600 [SOLD OUT]
 
 ## Shakes
 
@@ -209,23 +221,23 @@ Medium or large.
 
 ## Mocktails
 
-- Green Flash — PKR 250
-- Sour Hour — PKR 250
-- Red Lime Affair — PKR 300
-- Midnight Berry — PKR 350
-- Sunkissed Pina — PKR 400
+- Green Flash — PKR 250 [SOLD OUT]
+- Sour Hour — PKR 250 [SOLD OUT]
+- Red Lime Affair — PKR 300 [SOLD OUT]
+- Midnight Berry — PKR 350 [SOLD OUT]
+- Sunkissed Pina — PKR 400 [SOLD OUT]
 - Lady N Rose — PKR 300
 - Blue Pineapple — PKR 300 [SOLD OUT]
 - Blue Lagoon — PKR 400 [SOLD OUT]
-- Coconut Kiss — PKR 450
-- Sunrise — PKR 300
-- Fresh Lime — PKR 150
+- Coconut Kiss — PKR 450 [SOLD OUT]
+- Sunrise — PKR 300 [SOLD OUT]
+- Fresh Lime — PKR 150 [SOLD OUT]
 
 ## Mojitos
 
 Every flavour is PKR 450.
 
-- Mojito — Strawberry PKR 450, Raspberry PKR 450, Mango PKR 450, Pineapple PKR 450, Watermelon PKR 450, Classic PKR 450, Passion Fruit PKR 450, Coconut PKR 450
+- Mojito — Strawberry PKR 450 [SOLD OUT], Raspberry PKR 450 [SOLD OUT], Mango PKR 450 [SOLD OUT], Pineapple PKR 450 [SOLD OUT], Watermelon PKR 450 [SOLD OUT], Classic PKR 450 [SOLD OUT], Passion Fruit PKR 450 [SOLD OUT], Coconut PKR 450 [SOLD OUT]
 
 ---
 

@@ -14,7 +14,7 @@
 
 IMPORTANT, AND THE FIRST THING TO SAY ABOUT THE MEAL PLAN: it has not
 started yet. The first batch is cooked on 1 January 2027, which is
-14 days from this file being written. Bookings are open now and a place can be
+13 days from this file being written. Bookings are open now and a place can be
 held, but no plan meal is delivered before that date, and the order form will not
 accept an earlier start. Do not tell anybody the plan is running today or that they
 can start tomorrow. THE CAFE IS A DIFFERENT MATTER: it is open and cooking right
@@ -29,7 +29,7 @@ Pakistan Standard Time. Cafe delivery is free inside Nowshera Cantt and
 PKR 50 to PKR 150 elsewhere in Nowshera, with the exact charge
 confirmed by phone before cooking; cafe orders are paid in cash to the rider.
 SOLD OUT AT THE CAFE TODAY, so do not offer these and do not take an order for
-one: Sandwiches: Beef Panini; Burgers — Beef: Apache; Burgers — Beef: Smoked; Burgers — Beef: Smash; Steaks: Rocket (Beef); Steaks: BBQ (Beef); Steaks: Mexican (Beef); Steaks: Twin Grill (Beef); Steaks: Mushroom (Beef); Steaks: Pepper (Beef); Steaks: Rosemary; Chinese: Beef Chilli Dry; Mocktails: Blue Pineapple; Mocktails: Blue Lagoon. Everything else on the cafe card is available. The
+one: Sandwiches: Beef Panini; Burgers — Beef: Apache; Burgers — Beef: Smoked; Burgers — Beef: Smash; Steaks: Rocket (Beef); Steaks: BBQ (Beef); Steaks: Mexican (Beef); Steaks: Twin Grill (Beef); Steaks: Mushroom (Beef); Steaks: Pepper (Beef); Steaks: Rosemary; Chinese: Beef Chilli Dry; Ice tea: Lemon; Ice tea: Passion Fruit; Ice tea: Peach; Mocktails: Green Flash; Mocktails: Sour Hour; Mocktails: Red Lime Affair; Mocktails: Midnight Berry; Mocktails: Sunkissed Pina; Mocktails: Blue Pineapple; Mocktails: Blue Lagoon; Mocktails: Coconut Kiss; Mocktails: Sunrise; Mocktails: Fresh Lime; Mojitos: Mojito. Everything else on the cafe card is available. The
 full card, with the same dishes marked, is at https://khurak.co/cafe.md .
 
 Cafe orders go to WhatsApp: https://wa.me/923343338936 . Hand somebody that link

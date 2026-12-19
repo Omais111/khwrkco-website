@@ -298,9 +298,20 @@
 
   function drawMenu() {
     CAFE.sections.forEach(function (sec) {
-      var block = el('section', 'cm-sec');
+      /* A section where every single dish has run out. Three of them
+         can happen at once -- lose the beef and Burgers, Beef goes
+         whole -- and a column of grey cards with no word of
+         explanation reads as a broken page rather than a sold-out
+         one. Say it at the top, once, before they scroll. */
+      var secGone = sec.items.length > 0 && sec.items.every(itemOut);
+      var block = el('section', secGone ? 'cm-sec cm-sec-out' : 'cm-sec');
       block.id = 'sec-' + sec.id;
       block.appendChild(el('h2', null, sec.name));
+      if (secGone) {
+        block.appendChild(el('p', 'cm-sec-off',
+          'All off today. We are out of stock on everything in this section \u2014 ' +
+          'it comes back as soon as we restock.'));
+      }
       if (sec.note) block.appendChild(el('p', 'cm-note', sec.note));
 
       var ul = el('ul', 'cm-items');
